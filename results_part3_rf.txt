@@ -1,0 +1,42 @@
+
+=== VAL  rows=562,170  macro-F1=0.9575  false-alarm rate on benign=0.0008
+              precision    recall  f1-score   support
+
+      Benign     0.9992    0.9992    0.9992    452624
+         DoS     0.9954    0.9943    0.9949     49545
+        DDoS     0.9990    0.9997    0.9994     25405
+    PortScan     0.9998    1.0000    0.9999     31561
+  BruteForce     0.9966    0.9992    0.9979      2366
+   WebAttack     0.9530    0.9885    0.9705       349
+       Other     0.7232    0.7594    0.7409       320
+
+    accuracy                         0.9987    562170
+   macro avg     0.9523    0.9629    0.9575    562170
+weighted avg     0.9987    0.9987    0.9987    562170
+
+
+=== TEST  rows=563,863  macro-F1=0.8434  false-alarm rate on benign=0.0010
+              precision    recall  f1-score   support
+
+      Benign     0.9970    0.9990    0.9980    453427
+         DoS     0.9933    0.9466    0.9694     49947
+        DDoS     0.9989    0.9977    0.9983     25505
+    PortScan     0.9447    0.9973    0.9703     31661
+  BruteForce     0.9965    0.9860    0.9912      2567
+   WebAttack     0.9572    0.9620    0.9596       395
+       Other     0.0381    0.0111    0.0172       361
+
+    accuracy                         0.9935    563863
+   macro avg     0.8465    0.8428    0.8434    563863
+weighted avg     0.9932    0.9935    0.9932    563863
+
+Confusion matrix (rows=true, cols=pred, order ['Benign', 'DoS', 'DDoS', 'PortScan', 'BruteForce', 'WebAttack', 'Other']):
+[[452972    316     15      5      9      9    101]
+ [   809  47280     13   1843      0      2      0]
+ [    58      0  25447      0      0      0      0]
+ [    81      0      0  31575      0      5      0]
+ [    34      1      0      0   2531      1      0]
+ [    13      1      0      1      0    380      0]
+ [   357      0      0      0      0      0      4]]
+
+Done in 23 s
