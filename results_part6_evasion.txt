@@ -1,0 +1,49 @@
+DoS         test flows:  49,947   mean calibrated attack prob 0.952
+DDoS        test flows:  25,505   mean calibrated attack prob 0.997
+PortScan    test flows:  31,661   mean calibrated attack prob 0.989
+BruteForce  test flows:   2,567   mean calibrated attack prob 0.992
+WebAttack   test flows:     395   mean calibrated attack prob 0.989
+Other       test flows:     361   mean calibrated attack prob 0.004
+
+Benign-only entity (f=0): probability it is wrongly blocked within 1000 flows = 0.000
+
+P(entity blocked within 1000 flows)  -- rows: attack type, columns: attack fraction f
+f            0.00  0.01  0.02  0.05  0.10  0.20  0.30  0.50  1.00
+attack type                                                      
+DoS           0.0   0.0   0.0  0.23   1.0   1.0   1.0   1.0   1.0
+DDoS          0.0   0.0   0.0  0.31   1.0   1.0   1.0   1.0   1.0
+PortScan      0.0   0.0   0.0  0.25   1.0   1.0   1.0   1.0   1.0
+BruteForce    0.0   0.0   0.0  0.26   1.0   1.0   1.0   1.0   1.0
+WebAttack     0.0   0.0   0.0  0.32   1.0   1.0   1.0   1.0   1.0
+Other         0.0   0.0   0.0  0.00   0.0   0.0   0.0   0.0   0.0
+
+Median attack flows that got through before the block (entity trust)
+f            0.00  0.01  0.02  0.05   0.10   0.20   0.30   0.50    1.00
+attack type                                                            
+DoS           0.0  10.0  20.0  47.0   18.0    9.0    8.0    7.0     6.0
+DDoS          0.0  10.0  20.0  46.0   14.0    8.0    7.0    6.0     6.0
+PortScan      0.0  10.0  19.0  47.0   14.0    8.0    7.0    7.0     6.0
+BruteForce    0.0  10.0  20.0  45.0   14.0    8.0    7.0    6.0     6.0
+WebAttack     0.0   9.0  20.0  45.0   14.0    8.0    7.0    7.0     6.0
+Other         0.0  10.0  20.0  49.0  102.0  200.0  300.0  501.0  1000.0
+
+Attack flows that get through with plain per-flow blocking (never blocks the source; leaks the missed fraction of every attack flow)
+f            0.00  0.01  0.02  0.05   0.10   0.20   0.30   0.50    1.00
+attack type                                                            
+DoS           0.0   0.0   1.0   2.0    4.0    8.0   12.0   20.0    40.0
+DDoS          0.0   0.0   0.0   0.0    0.0    0.0    1.0    1.0     2.0
+PortScan      0.0   0.0   0.0   0.0    0.0    1.0    1.0    2.0     3.0
+BruteForce    0.0   0.0   0.0   0.0    1.0    1.0    2.0    3.0     6.0
+WebAttack     0.0   0.0   0.0   0.0    1.0    2.0    3.0    5.0    10.0
+Other         0.0  10.0  20.0  50.0  100.0  200.0  300.0  500.0  1000.0
+
+Evasion frontier f*: smallest attack fraction that is blocked with probability >= 0.9
+  DoS         f* = 0.10
+  DDoS        f* = 0.10
+  PortScan    f* = 0.10
+  BruteForce  f* = 0.10
+  WebAttack   f* = 0.10
+  Other       never blocked (even at f=1.00)
+Assumptions: flows are drawn independently from the real test score distributions; real traffic has more structure.
+saved docs/evasion_frontier.png
+Done in 5 s
