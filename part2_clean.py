@@ -22,7 +22,7 @@ for f in sorted(folder.glob("*.csv")):
     df[ports] = df[ports].astype("int32")
     for c in ["Flow ID", "Source IP", "Destination IP", "Label"]:
         df[c] = df[c].astype("category")
-    df = df.sort_values("Timestamp").reset_index(drop=True)
+    df = df.sort_values("Timestamp", kind="stable").reset_index(drop=True)
     name = f.name.split(".")[0]
     df.to_pickle(outdir / f"{name}.pkl")
     print(f"{name}: raw {n0:,} | after empty-row drop {n1:,} | after inf/NaN drop {n2:,} | after dedup {n3:,}")

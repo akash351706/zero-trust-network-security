@@ -1,0 +1,17 @@
+split                         train     val    test   gap
+Label                                                    
+BENIGN                      1361867  452624  453427  3200
+Bot                            1134     313     353   156
+DDoS                          76715   25405   25505   400
+DoS GoldenEye                  6075    1859    1959   400
+DoS Hulk                     137973   45825   45925   400
+DoS Slowhttptest               3199     900    1000   400
+DoS slowloris                  3377     959    1060   400
+FTP-Patator                    4661    1387    1487   400
+Heartbleed                        6       2       3     0
+Infiltration                     21       7       8     0
+PortScan                      95182   31561   31661   400
+SSH-Patator                    3438     979    1080   400
+Web Attack - Brute Force        874     241     272   120
+Web Attack - Sql Injection       12       4       5     0
+Web Attack - XSS                378     104     118    52
