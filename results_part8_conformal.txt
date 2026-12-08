@@ -1,0 +1,21 @@
+Measured coverage of conformal prediction sets (target = 1 - alpha)
+                     period  alpha  coverage  cov benign  cov attack  singleton  both (ambiguous)  empty
+val, same period (2nd half) 0.0100    0.9894      0.9907      0.9840     0.9901            0.0000 0.0099
+         TEST, later period 0.0100    0.9825      0.9902      0.9508     0.9839            0.0000 0.0161
+val, same period (2nd half) 0.0500    0.9474      0.9483      0.9437     0.9481            0.0000 0.0519
+         TEST, later period 0.0500    0.9479      0.9510      0.9351     0.9492            0.0000 0.0508
+val, same period (2nd half) 0.1000    0.9069      0.9043      0.9174     0.9075            0.0000 0.0925
+         TEST, later period 0.1000    0.9066      0.9021      0.9251     0.9079            0.0000 0.0921
+
+TEST coverage per traffic type at alpha = 0.05 (target 0.95); a low value means the model is trusted on traffic it does not know
+             flows  coverage  ambiguous
+grp                                    
+Benign      453427    0.9510     0.0000
+DoS          49947    0.9180     0.0000
+DDoS         25505    0.9973     0.0000
+PortScan     31661    0.9175     0.0000
+BruteForce    2567    0.9887     0.0000
+WebAttack      395    0.9823     0.0000
+Other          361    0.0000     0.0000
+
+Done in 1 s
