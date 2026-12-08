@@ -3,3 +3,4 @@ __pycache__/
 KDDTrain+.txt
 KDDTest+.txt
 data/
+sessions/
