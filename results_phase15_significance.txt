@@ -1,0 +1,16 @@
+seed 0: RF alone 0.4996 | stacked 0.5559 | diff +0.0563  (32 s)
+seed 1: RF alone 0.5105 | stacked 0.5527 | diff +0.0422  (60 s)
+seed 2: RF alone 0.5025 | stacked 0.5457 | diff +0.0432  (97 s)
+seed 3: RF alone 0.4977 | stacked 0.5608 | diff +0.0632  (148 s)
+seed 4: RF alone 0.4896 | stacked 0.5581 | diff +0.0685  (190 s)
+seed 5: RF alone 0.4848 | stacked 0.5652 | diff +0.0804  (237 s)
+seed 6: RF alone 0.5049 | stacked 0.5779 | diff +0.0730  (282 s)
+seed 7: RF alone 0.4918 | stacked 0.5595 | diff +0.0676  (327 s)
+
+KDDTest+ macro-F1 over 8 seeds: RF alone 0.4977 +/- 0.0085 | stacked 0.5595 +/- 0.0094
+Mean difference (stacked - RF): +0.0618  (stacked better in 8/8 seeds)
+Paired Wilcoxon over seeds: p = 0.0078
+Bootstrap 95% CI of macro-F1 difference over test rows: [+0.0372, +0.0777] (excludes zero)
+Note: seeds change the models, not the test set; the bootstrap covers test-set sampling only.
+
+Done in 382 s
