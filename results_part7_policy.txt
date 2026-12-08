@@ -1,0 +1,34 @@
+Computing entity states (val and test)...
+
+TEST results for each false-block budget B (settings chosen on VAL)  [42 s]
+ budget      policy                                 setting  attack blocked  benign wrongly blocked  innocent IPs
+0.00010    Per-flow                             theta=0.999         0.43205                 0.00002             3
+0.00010 Entity only                lam_down=0.95, tau_l=0.4         0.99413                 0.00000             0
+0.00010      Hybrid lam_down=0.95, tau_l=0.4, drop p>=0.999         0.99437                 0.00002             3
+0.00050    Per-flow                             theta=0.999         0.43205                 0.00002             3
+0.00050 Entity only                lam_down=0.95, tau_l=0.4         0.99413                 0.00000             0
+0.00050      Hybrid lam_down=0.95, tau_l=0.4, drop p>=0.999         0.99437                 0.00002             3
+0.00100    Per-flow                               theta=0.5         0.97691                 0.00099            17
+0.00100 Entity only                lam_down=0.85, tau_l=0.4         0.99510                 0.00000             0
+0.00100      Hybrid   lam_down=0.95, tau_l=0.4, drop p>=0.9         0.99456                 0.00060             6
+0.00500    Per-flow                               theta=0.5         0.97691                 0.00099            17
+0.00500 Entity only                 lam_down=0.5, tau_l=0.2         0.99526                 0.00153             4
+0.00500      Hybrid    lam_down=0.5, tau_l=0.2, drop p>=0.9         0.99533                 0.00207             6
+
+Stealthy attacker (attack flows = f of 1000 flows): median attack flows that get through; lower is better
+Hybrid uses the hybrid setting chosen for budget 0.001. Per-flow uses its budget-0.001 theta.
+attack type    f  Per-flow  Entity only  Hybrid
+        DoS 0.02       1.0         19.0     1.0
+        DoS 0.05       2.0         50.0     4.0
+        DoS 0.10       4.0         69.0     8.0
+       DDoS 0.02       0.0         20.0     0.0
+       DDoS 0.05       0.0         48.0     0.0
+       DDoS 0.10       0.0         61.5     0.0
+   PortScan 0.02       0.0         20.0     0.0
+   PortScan 0.05       0.0         50.0     0.0
+   PortScan 0.10       0.0         63.0     1.0
+ BruteForce 0.02       0.0         20.0     0.0
+ BruteForce 0.05       0.0         48.0     0.0
+ BruteForce 0.10       1.0         62.5     1.0
+
+Done in 43 s
