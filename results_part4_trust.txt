@@ -1,0 +1,33 @@
+rows 2,820,945  features 79
+out-of-fold 1/5 done (12 s)
+out-of-fold 2/5 done (15 s)
+out-of-fold 3/5 done (19 s)
+out-of-fold 4/5 done (23 s)
+out-of-fold 5/5 done (27 s)
+
+Attack-vs-benign probability quality (p = P(attack); trust T = 1 - p)
+method                  ECE val  ECE test  Brier test  AUROC test
+RF alone (raw)           0.0055    0.0063      0.0032      0.9980
+RF alone + isotonic      0.0000    0.0041      0.0032      0.9982
+raw meta-learner         0.0147    0.0136      0.0045      0.9983
+Platt (fit on val)       0.0008    0.0032      0.0036      0.9983
+isotonic (fit on val)    0.0000    0.0046      0.0044      0.9988
+(ECE on val is optimistic for the calibrated rows because they were fitted on val; test is the honest number.)
+
+Detection at calibrated p >= 0.5 on test (what fraction of each true class is flagged as attack):
+            fraction flagged   flows
+y                                   
+Benign                0.0010  453427
+DoS                   0.9595   49947
+DDoS                  0.9978   25505
+PortScan              0.9971   31661
+BruteForce            0.9938    2567
+WebAttack             0.9899     395
+Other                 0.0000     361
+(Benign row = false-alarm rate. 'Other' = Bot+Infiltration: later flows look unlike the training ones.)
+Binary attack-vs-benign F1 on test: 0.9862
+
+saved data/scores/scores_valtest.pkl
+saved docs/reliability_test.png
+
+Done in 51 s
