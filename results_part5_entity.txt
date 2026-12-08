@@ -1,0 +1,28 @@
+Tuning on VAL (grid over lambda_down and block threshold tau_l); budget: wrongly blocked benign flows <= 0.10%
+ lam_down  tau_l  atk blocked  atk blk|lim  benign wrong  innocent IPs
+      0.5    0.2       0.9991       0.9995       0.00228             9
+      0.5    0.3       0.9991       0.9995       0.00228             9
+      0.5    0.4       0.9991       0.9995       0.00228             9
+      0.7    0.2       0.9988       0.9994       0.00112             8
+      0.7    0.3       0.9990       0.9994       0.00153             9
+      0.7    0.4       0.9991       0.9994       0.00196             9
+     0.85    0.2       0.9982       0.9992       0.00062             5
+     0.85    0.3       0.9985       0.9992       0.00062             5
+     0.85    0.4       0.9987       0.9992       0.00090             8
+
+Chosen on VAL: lambda_down=0.85, tau_l=0.4  (6 s)
+
+=== TEST results ===
+                                                 Per-flow block (p>=0.5)  Entity trust (ours)
+attack flows blocked                                             0.97691              0.99510
+attack flows blocked or limited                                  0.97691              0.99584
+benign flows wrongly blocked (non-attacker IPs)                  0.00099              0.00000
+innocent IPs ever blocked                                       17.00000              0.00000
+(attacker IPs in test: ['172.16.0.1'])
+
+First-block timing for each attacker IP (test). Later attack types are already covered because the IP stays blocked.
+172.16.0.1: first attack flow at 2017-07-04 10:09:00, first block at 2017-07-04 10:09:00; 5 attack flows passed before the block (0.0045% of its 110,075 attack flows)
+   benign flows from this IP dropped as collateral: 178 of 292
+Caveat: CICIDS2017 has one attacker IP in this period, so this timing is a single data point; the Mininet testbed (many attackers, slow attacks) tests it properly.
+
+Done in 8 s
