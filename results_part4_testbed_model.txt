@@ -1,0 +1,52 @@
+flows 544,505  features 78  sessions 122
+train sessions 86, test sessions 36
+generators: benign=21, synflood=21, ddos=20, httpflood=20, portscan=20, slowloris=20
+
+A. SEEN generators, UNSEEN sessions (honest in-domain test)
+AUROC 0.9999   F1 0.9999   attack recall 0.9999   false-alarm rate 0.0004
+(y=0 rows: false alarms; y=1 rows: detection)
+             fraction flagged  flows
+Orig      y                         
+benign    0            0.0004   7481
+ddos      1            0.9998  37642
+httpflood 1            0.9998  22748
+portscan  1            1.0000  24000
+slowloris 1            0.9963   1879
+synflood  1            1.0000  53686
+
+B. HELD-OUT generator: synflood (never seen in training)
+AUROC nan   F1 1.0000   attack recall 1.0000   false-alarm rate nan
+(y=0 rows: false alarms; y=1 rows: detection)
+            fraction flagged   flows
+Orig     y                          
+synflood 1               1.0  203074
+
+B. HELD-OUT generator: httpflood (never seen in training)
+AUROC nan   F1 0.9999   attack recall 0.9998   false-alarm rate nan
+(y=0 rows: false alarms; y=1 rows: detection)
+             fraction flagged  flows
+Orig      y                         
+httpflood 1            0.9998  93826
+
+B. HELD-OUT generator: slowloris (never seen in training)
+AUROC nan   F1 0.0000   attack recall 0.0000   false-alarm rate nan
+(y=0 rows: false alarms; y=1 rows: detection)
+             fraction flagged  flows
+Orig      y                         
+slowloris 1               0.0   6259
+
+B. HELD-OUT generator: ddos (never seen in training)
+AUROC nan   F1 0.9999   attack recall 0.9998   false-alarm rate nan
+(y=0 rows: false alarms; y=1 rows: detection)
+        fraction flagged   flows
+Orig y                          
+ddos 1            0.9998  136029
+
+B. HELD-OUT generator: portscan (never seen in training)
+AUROC nan   F1 0.0741   attack recall 0.0385   false-alarm rate nan
+(y=0 rows: false alarms; y=1 rows: detection)
+            fraction flagged  flows
+Orig     y                         
+portscan 1            0.0385  80000
+
+Done in 14 s
