@@ -1,0 +1,17 @@
+done synflood (10 s)
+done httpflood (11 s)
+done ddos (13 s)
+done slowloris (14 s)
+done portscan (16 s)
+
+DETECTION of an attack type neither branch was trained on (supervised branch never saw it; anomaly branch never sees any attack)
+                flows  supervised only  anomaly only  COMBINED (either)  false alarm: supervised  false alarm: COMBINED
+hidden attack                                                                                                          
+synflood       203074           1.0000        0.0000             1.0000                   0.0001                 0.0152
+httpflood       93826           0.9998        0.0361             0.9998                   0.0005                 0.0152
+ddos           136029           0.9997        0.0473             0.9999                   0.0007                 0.0152
+slowloris        6259           0.0000        0.9586             0.9586                   0.0005                 0.0154
+portscan        80000           0.0007        0.8342             0.8349                   0.0005                 0.0154
+
+unseen normal flows used for false-alarm rate: 7,481
+Done in 16 s
