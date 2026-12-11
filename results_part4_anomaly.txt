@@ -1,0 +1,18 @@
+IsolationForest trained on 17,836 normal flows only (never saw any attack). Threshold = 99th percentile of normal.
+false-alarm rate on unseen normal flows: 0.0151   (7,481 flows)
+
+fraction of attack flows flagged, per generator (all sessions, the detector never saw any attack):
+           fraction flagged   flows
+Orig                               
+ddos                 0.0473  136029
+httpflood            0.0361   93826
+portscan             0.8342   80000
+slowloris            0.9586    6259
+synflood             0.0000  203074
+AUROC ddos vs normal: 0.7957
+AUROC httpflood vs normal: 0.8230
+AUROC portscan vs normal: 0.9865
+AUROC slowloris vs normal: 0.9904
+AUROC synflood vs normal: 0.9789
+
+Done in 10 s
