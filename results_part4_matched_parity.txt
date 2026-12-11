@@ -1,0 +1,16 @@
+MATCHED PARITY (benign, TCP port 80 only)
+features with KS > 0.5: 35 of 77;  KS > 0.3: 59;  median KS 0.493
+most different 12:
+                feature    KS
+         ACK Flag Count 0.871
+         SYN Flag Count 0.864
+   min_seg_size_forward 0.864
+         FIN Flag Count 0.863
+          Bwd PSH Flags 0.863
+         PSH Flag Count 0.863
+          Fwd PSH Flags 0.860
+Init_Win_bytes_backward 0.842
+ Init_Win_bytes_forward 0.795
+          Bwd Packets/s 0.788
+          Flow IAT Mean 0.782
+         Flow Packets/s 0.772
