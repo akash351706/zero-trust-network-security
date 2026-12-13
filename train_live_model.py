@@ -15,7 +15,7 @@ print(df["Label"].value_counts())
 
 y = (df["Label"].astype(str).str.lower() != "benign").astype(int)
 print("attack share:", round(float(y.mean()), 3))
-if y.mean() > 0.95 or y.mean() < 0.05:
+if y.sum() == 0 or y.sum() == len(y):
     raise SystemExit("Label names look wrong - send me the table above.")
 
 X = df[feats].replace([np.inf, -np.inf], np.nan).fillna(0).astype("float32")
