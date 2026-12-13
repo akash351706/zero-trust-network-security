@@ -5,3 +5,4 @@ KDDTest+.txt
 data/
 sessions/
 data_testbed/
+audit_log.jsonl
