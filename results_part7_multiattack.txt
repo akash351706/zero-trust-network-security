@@ -1,0 +1,25 @@
+PART 7 - MULTI-ATTACK LIVE MODEL (15 Dec 2026)
+
+Training data (recorded through the live capture path, record_live.py):
+  Attack: full-speed SYN flood 6,460 flows; UDP flood 15,000 flows
+          (capture cap 5,000 packets per window); low-rate SYN flood
+          (about 500 packets/s) 1,664 flows.
+  Benign: 192 flows (slow curl from h1 and h3).
+  Failed recordings (HTTP flood with ab against a single-threaded
+  python http.server) produced only 1-2 flows and are ignored.
+
+Held-out test (last 30% in time of each recording):
+  Attack recall at 0.5: 1.000   (SYN 1.000, UDP 0.996, slow SYN 0.939 mean score)
+  Benign false alarm at 0.5: 0.0167 (1 of 60 flows, max score 0.527)
+
+Live closed-loop test with the retrained model:
+  UDP flood (10 s): RATELIMIT and BLOCK 3.74 s after flood start
+  (start 1797324737.299, action 1797324741.038). Same 2.3-3.8 s range
+  as the SYN-flood runs (mean over the 4 runs: 3.1 s).
+  Normal browsing (h1 and h3, about 3.5 min): no RATELIMIT or BLOCK;
+  trust Te stayed at 1.00 and state=ok.
+
+Limits: benign set is small (192 flows, one traffic type: curl);
+test split is within the same recording sessions; only flood-type
+attacks; one VM. Next: more varied benign traffic, slow attacks
+(slowloris, scan), and a harder held-out test.
