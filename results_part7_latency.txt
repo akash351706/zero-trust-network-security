@@ -1,0 +1,21 @@
+PART 7 - DETECTION-TO-BLOCK LATENCY (15 Dec 2026)
+
+Setup: Mininet single,3 topology, os-ken controller, live scorer
+(2 s tcpdump window), retrained live model, trust engine.
+Attack: hping3 SYN flood from h1 to h2 (10 s), started from clean
+trust state (scorer restarted before each run).
+Latency = audit-log timestamp of first action minus flood start time.
+
+Run 1: RATELIMIT 2.29 s, BLOCK 2.29 s
+Run 2: RATELIMIT 2.64 s, BLOCK 2.64 s
+Run 3: RATELIMIT 3.79 s, BLOCK 3.79 s
+Mean: 2.9 s   Range: 2.3 - 3.8 s
+
+Notes:
+- Includes the full 2 s capture window, so this is conservative.
+- Variation comes from where the flood starts inside the window.
+- RATELIMIT and BLOCK fire within 1 ms in every run.
+- Recovery after the flood stops: UNBLOCK about 108-125 s after block,
+  then step-down to RATELIMIT, then UNLIMIT after about 30 s.
+- Limits: 3 runs, one attack type (SYN flood), one VM, small benign set.
+  Proper harness with more runs and shorter windows is planned (27 Dec).
