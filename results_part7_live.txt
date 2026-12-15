@@ -1,0 +1,22 @@
+Part 7 - live closed-loop test (15 Dec 2026)
+Setup: Mininet single switch, 3 hosts (h1 attacker, h2 web server, h3 normal client), os-ken OpenFlow 1.3 controller,
+live_scorer.py (2 s tcpdump windows -> extract_flows features -> RandomForest -> per-source trust engine -> controller commands).
+
+1. Controller actions (earlier, manual commands): BLOCK/UNBLOCK proven (ping 100% loss, then 0%);
+   RATELIMIT via OpenFlow meter proven (iperf 54.6 Gbit/s -> 1.06 Mbit/s with a 1000 kbit/s limit, back to 42.3 after UNLIMIT).
+2. Trust engine demo with scripted scores: RATELIMIT at Te<0.7, BLOCK at Te<0.4 with gate, step-down at Te>=0.6, free at Te>=0.7.
+   Measured effect: 48 of 244 pings lost during a 27 s block (19.7 percent).
+3. Domain gap found: the model trained on server-side testbed captures scored a live SYN flood at only about 0.45 (flows with mean p 0.45).
+   Fix: record labelled flows through the same live capture path (record_live.py) and retrain (train_live_model2.py).
+4. Retrained on live-captured flows: 57 benign + 6460 SYN-flood flows. Later 30 percent of each recording:
+   benign mean p 0.000 (max 0.000), attack mean p 1.000 (min 0.890), false alarm 0.0, recall 1.0.
+   CAVEAT: one attack type, one session, tiny benign set. Not a general accuracy claim.
+5. Live run with the retrained model:
+   - 20 slow normal requests from h1: state stayed ok; one normal flow scored high, trust dipped to 0.85 and recovered.
+   - 10 s SYN flood from h1 (hping3 -S --flood -p 80): RATELIMIT (Te=0.67) then BLOCK (Te=0.35) within the same second.
+     h1 curl returned 000 (blocked); h3 curl returned 200 (server and other hosts unaffected).
+   - After the flood stopped, trust recovered on its own: UNBLOCK at Te=0.61 (125 s after the block), RATELIMIT, then UNLIMIT at Te=0.70 (29 s later).
+     All actions recorded in audit_log.jsonl with reasons.
+6. Bugs found and fixed during testing: server replies were scored as attacks (server briefly blocked) -> only flows toward the server are scored;
+   weak scores below 0.5 now count as normal; /tmp command file permission rule (fs.protected_regular) set to 0 for the scorer run.
+Limits: virtual testbed, one attack type in the live test, small benign set, capture capped at 5000 packets per 2 s window.
