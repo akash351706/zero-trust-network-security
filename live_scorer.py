@@ -16,6 +16,8 @@ IFACES = {"s1-eth1": "10.0.0.1", "s1-eth2": "10.0.0.2", "s1-eth3": "10.0.0.3"}
 WINDOW = 2          # seconds per capture window
 MAX_PKTS = 5000     # packet cap per interface per window (keeps floods manageable)
 MAX_FEED = 50       # flows per source fed to the engine per window
+SERVERS = {"10.0.0.2"}   # protected servers: only flows sent TO a server are scored
+MIN_P = 0.5         # scores below this count as normal (ignore weak scores)
 
 
 def capture(tmpdir):
@@ -31,11 +33,11 @@ def capture(tmpdir):
 
 
 def read_flows(files):
-    """Keep only flows started by the host that owns the interface (no duplicates)."""
+    """Keep only flows started by the host that owns the interface, toward a server."""
     rows = []
     for ifc, path in files:
         for f in flows_from_pcap(path):
-            if f["SrcIP"] == IFACES[ifc]:
+            if f["SrcIP"] == IFACES[ifc] and f["DstIP"] in SERVERS:
                 rows.append(f)
     return pd.DataFrame(rows)
 
@@ -59,7 +61,8 @@ def process_window(bundle, engine, df):
             ps = [0.0]          # silence counts as weak good evidence (lets trust recover)
         out = None
         for p in ps:
-            te, st, o = engine.update(ip, float(p))
+            p_eff = float(p) if p >= MIN_P else 0.0
+            te, st, o = engine.update(ip, p_eff)
             out = o or out
         mean_p = float(np.mean(ps)) if n else 0.0
         lines.append(f"  {ip}: flows={n:5d}  mean_p={mean_p:.2f}  Te={te:.2f}  state={st:8s} {out or ''}")
