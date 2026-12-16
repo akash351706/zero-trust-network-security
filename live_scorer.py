@@ -15,9 +15,9 @@ from zt_engine import TrustEngine
 IFACES = {"s1-eth1": "10.0.0.1", "s1-eth2": "10.0.0.2", "s1-eth3": "10.0.0.3"}
 WINDOW = 2          # seconds per capture window
 MAX_PKTS = 5000     # packet cap per interface per window (keeps floods manageable)
-MAX_FEED = 50       # flows per source fed to the engine per window
+MAX_FEED = 50       # confident flows per source fed to the engine per window
 SERVERS = {"10.0.0.2"}   # protected servers: only flows sent TO a server are scored
-MIN_P = 0.5         # scores below this count as normal (ignore weak scores)
+MIN_P = 0.5         # scores below this are ignored (not evidence of an attack)
 
 
 def capture(tmpdir):
@@ -48,23 +48,24 @@ def score(bundle, df):
 
 
 def process_window(bundle, engine, df):
-    """Feed one window of flows into the engine. Returns a list of printable lines."""
+    """Feed one window of flows into the engine. Returns a list of printable lines.
+    Only confident flows (p >= MIN_P) are evidence. A window with none of them gives
+    exactly ONE recovery step, so recovery depends on time, not on how many flows a source has."""
     lines = []
     if len(df):
         df = df.assign(p=score(bundle, df)).sort_values("Time")
     for ip in IFACES.values():
-        ps = df.loc[df["SrcIP"] == ip, "p"].values if len(df) else np.array([])
-        n = len(ps)
-        if n > MAX_FEED:
-            ps = ps[np.linspace(0, n - 1, MAX_FEED).astype(int)]
-        if n == 0:
-            ps = [0.0]          # silence counts as weak good evidence (lets trust recover)
+        raw = df.loc[df["SrcIP"] == ip, "p"].values if len(df) else np.array([])
+        n = len(raw)
+        strong = raw[raw >= MIN_P]
+        if len(strong) > MAX_FEED:
+            strong = strong[np.linspace(0, len(strong) - 1, MAX_FEED).astype(int)]
+        feed = list(strong) if len(strong) else [0.0]
         out = None
-        for p in ps:
-            p_eff = float(p) if p >= MIN_P else 0.0
-            te, st, o = engine.update(ip, p_eff)
+        for p in feed:
+            te, st, o = engine.update(ip, float(p))
             out = o or out
-        mean_p = float(np.mean(ps)) if n else 0.0
+        mean_p = float(np.mean(raw)) if n else 0.0
         lines.append(f"  {ip}: flows={n:5d}  mean_p={mean_p:.2f}  Te={te:.2f}  state={st:8s} {out or ''}")
     return lines
 
