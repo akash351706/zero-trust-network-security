@@ -1,0 +1,28 @@
+PART 7 - HEAVY NORMAL TRAFFIC TEST (16 Dec 2026)
+
+Test: 3 parallel curl loops on each of h1 and h3, no pause, about 2 minutes.
+  h1 sent 4,861 flows, up to 468 flows in one 2 s window (about 230/s).
+  The model's normal training data was slow browsing (1-2 flows/s).
+
+Result:
+  No BLOCK. Only RATELIMIT: h1 (Te=0.66), h3 twice (Te=0.68, 0.64).
+  Lowest h1 trust: 0.39 (below the 0.4 block line) but no BLOCK,
+  because blocking also needs 3 confident attack flows (score >= 0.9)
+  in the last 20; normal flows scored in the middle range.
+  h1 stayed limited about 6 minutes (slow, time-based recovery).
+  Server stayed up (HTTP 200 after the load).
+
+Interpretation: one source sending over about 100 requests/s is hard to
+tell from an HTTP flood by rate alone. The response is graduated:
+rate-limit (1 Mbit/s, host still reachable) for ambiguous behaviour,
+block only when confident. Limit: heavy legitimate users get limited
+for minutes. Possible future work: record heavy normal traffic as
+training data, or per-source rate features.
+
+Correction: earlier result files call the test web server
+"single-threaded python http.server". That is wrong for Python 3.10
+(it is threaded). The server hung after every heavy test while its
+request log printed to the terminal. After sending the log to a file
+(python3 -m http.server 80 > /tmp/h2_server.log 2>&1) it stayed up
+through the heavy load. Likely cause: terminal logging backpressure.
+Supported by one run, not proven.
