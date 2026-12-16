@@ -1,0 +1,40 @@
+PART 7 - UNSEEN ATTACKS AND ENGINE FIX (16 Dec 2026)
+
+Live model (before retraining) trained on floods only. Live tests:
+  Port scan (nmap -sS, 2000 ports): detected. 2000 flows in one window,
+    mean score 0.95, BLOCK issued. (Scan packets arrived late in the
+    13.4 s nmap run, so the 18.7 s from command start is not a fair
+    latency; needs timing from the first scan packet.)
+  Slowloris (slowhttptest, 200 connections): MISSED. Flows seen every
+    window (about 200) but scored 0.13-0.42, below the 0.5 line.
+    Normal browsing scored up to 0.28.
+
+Retraining (added slowloris 624 flows and varied normal flows, 282 total):
+  Held-out later part of each run: benign false alarm 0.0 (88 flows,
+  max 0.471); attack recall 1.0 (7126 flows, min 0.901); slowloris run
+  mean 0.998. Caveat: held-out part comes from the same sessions.
+
+Engine weakness found: every flow scored below 0.5 counted as a recovery
+step, up to 50 per window. A source with 200 flows recovered about 65% of
+the way in one 2 s window, so the host was UNBLOCKED while slowloris was
+still running (BLOCK at +9.7 s, then 3 UNBLOCKs; blocked about 35% of the
+attack). Server was knocked out.
+
+Fix (live_scorer.py): only flows with score >= 0.5 are evidence. A
+window with none gives exactly ONE recovery step. Recovery is now
+time-based, not flow-count-based. Checked on simulated data first.
+
+Live slowloris test with the fix:
+  One BLOCK at Te=0.35, no UNBLOCK during the attack, 113 of 200 attack
+  connections never established, a normal host (h3) still got HTTP 200.
+  Block came about 2 s after the start (estimated from clocks; the
+  start timestamp was not captured, +/- 2 s).
+  Recovery: step-down about 89 s after the block, full release about
+  119 s after the block.
+Normal traffic re-check (2 min, h1 and h3): no engine action; Te stayed
+  0.83-0.96, state=ok.
+
+Limits: one run per attack type after the fix; single host attacker;
+about 1 in 60 normal flows scores above 0.5, so heavy normal traffic
+could cause slow trust drift (to test next); test web server is
+single-threaded python http.server.
