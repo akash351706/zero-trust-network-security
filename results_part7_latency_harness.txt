@@ -1,0 +1,51 @@
+PART 7 - LATENCY MEASUREMENT (latency harness, quick mode)
+Date: 19 Dec 2026 (7 runs) plus 1 earlier run from 16 Dec 2026 = 8 runs per attack
+
+WHAT WAS MEASURED
+Seconds from the start of an attack (command launched inside Mininet host h1)
+to the first RATELIMIT or BLOCK for 10.0.0.1 in the controller audit log.
+The delay includes up to 0.2 s of controller command polling.
+Capture window: 2 s (tcpdump, max 5000 packets). Time-out: 25 s (counted as MISS).
+Attacks: SYN flood and UDP flood (hping3, 15 s), slowloris (slowhttptest, 200
+connections), port scan (nmap -sS, ports 1-2000, -T4).
+Each run used a fresh trust engine; the attacker was unlimited and unblocked
+before every run.
+
+RESULTS (window = 2 s, 8 runs per attack)
+attack       runs  detected  mean_s  median_s  min_s  max_s
+syn_flood      8      7       3.77     3.23     2.77   5.77
+udp_flood      8      8       3.89     3.18     3.04   8.53
+slowloris      8      8       7.93     2.45     2.13  22.36
+port_scan      8      8      15.76    15.36    14.96  18.27
+
+OBSERVATIONS
+1. SYN and UDP floods: usually about 3 s. UDP had one slow run (8.53 s).
+2. SYN flood: detected 7 of 8 runs. One run was a MISS (no reaction in 25 s).
+   The controller audit log has no entry at all during that run, so the trust
+   engine never acted. The cause is not known yet. The miss came after about
+   7 minutes of idle time; whether that matters is not known.
+3. Slowloris: detected 8 of 8 but the time varies. 5 runs took 2.13 to 2.68 s,
+   3 runs took 12.58, 17.17 and 22.36 s. The mean (7.93 s) is therefore not a
+   good single number; report the median (2.45 s) together with the range.
+   The cause of the spread is not known yet.
+4. Port scan: 14.96 to 18.27 s in every run. This is mostly the time nmap takes
+   before its probes are sent, so it is not a fair measure of detection speed.
+
+CORRECTIONS TO EARLIER RESULT FILES
+- results_part7_unseen_attacks.txt says the slowloris block came "about 2 s
+  after start (estimated from clocks)". That was a rough estimate. Measured
+  over 8 runs: median 2.45 s, range 2.13 to 22.36 s.
+- results_part7_multiattack.txt and results_part7_unseen_attacks.txt say the
+  web server was single-threaded. That was wrong (Python 3.10 http.server is
+  threaded). See the correction note in results_part7_heavy_load.txt.
+
+LIMITS
+- Only 2 s windows were run (quick mode). The 1 s window runs were not done.
+- One attacker host (h1), one VM, one trained model, small number of runs.
+- The 5-run full harness was not completed: the VM froze during it on 16 Dec.
+- Raw rows are in latency_runs.csv inside the VM (not in git).
+
+NEXT
+- Add a per-window printout (flows seen, highest score) to the harness so a
+  slow or missed run can be explained.
+- Repeat SYN flood and slowloris runs with that printout to find the cause.
