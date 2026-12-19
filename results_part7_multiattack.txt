@@ -23,3 +23,6 @@ Limits: benign set is small (192 flows, one traffic type: curl);
 test split is within the same recording sessions; only flood-type
 attacks; one VM. Next: more varied benign traffic, slow attacks
 (slowloris, scan), and a harder held-out test.
+CORRECTION (19 Dec 2026):
+- The statement that the web server is single-threaded is wrong (Python 3.10
+  http.server is threaded). See results_part7_heavy_load.txt.

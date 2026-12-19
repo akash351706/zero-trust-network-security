@@ -38,3 +38,9 @@ Limits: one run per attack type after the fix; single host attacker;
 about 1 in 60 normal flows scores above 0.5, so heavy normal traffic
 could cause slow trust drift (to test next); test web server is
 single-threaded python http.server.
+CORRECTION (19 Dec 2026):
+- The slowloris block time of "about 2 s" was a rough clock estimate. The latency
+  harness measured a median of 2.45 s and a range of 2.13 to 22.36 s over 8 runs
+  (see results_part7_latency_harness.txt).
+- The statement that the web server is single-threaded is wrong (Python 3.10
+  http.server is threaded). See results_part7_heavy_load.txt.
