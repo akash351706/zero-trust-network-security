@@ -1,6 +1,6 @@
-AI-Powered Zero Trust Network Security System on Cloud
+﻿AI-Powered Zero Trust Network Security System on Cloud
 A Trust-Score-Based Adaptive Zero Trust Framework for Real-Time Intrusion Detection
-Final-year ME (Communication Systems) project | Akash B | Reg. No: 2508110001 | Rajalakshmi Engineering College, Dept. of ECE | Guide: Dr. A. Asha
+Final-year ME (Communication Systems) project | Akash B | Rajalakshmi Engineering College, Dept. of ECE | Guide: Dr. A. Asha
 Status: Phase 1 (Detection Engine) — Complete. IEEE conference paper based on this work has been accepted for publication.
 ---
 Project Overview
