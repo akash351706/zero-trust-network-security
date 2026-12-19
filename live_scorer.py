@@ -1,4 +1,4 @@
-"""Live scorer: capture packets -> flows -> model -> trust engine -> controller commands.
+﻿"""Live scorer: capture packets -> flows -> model -> trust engine -> controller commands.
 Run in the VM (tcpdump needs root), in the repo folder:
     sudo ~/score-env/bin/python live_scorer.py
 Every WINDOW seconds it captures the traffic that each host sends into the switch,
@@ -25,7 +25,7 @@ def capture(tmpdir):
     procs = []
     for ifc in IFACES:
         path = os.path.join(tmpdir, ifc + ".pcap")
-        cmd = ["timeout", "-s", "INT", str(WINDOW), "tcpdump", "-n", "-U", "-s", "128",
+        cmd = ["timeout", "-k", "1", "-s", "INT", str(WINDOW), "tcpdump", "-n", "-U", "-s", "128",
                "-c", str(MAX_PKTS), "-i", ifc, "-w", path]
         procs.append((ifc, path, subprocess.Popen(cmd, stdout=DEVNULL, stderr=DEVNULL)))
     for _, _, p in procs:
