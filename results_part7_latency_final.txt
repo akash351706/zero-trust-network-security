@@ -1,0 +1,35 @@
+PART 7 - LATENCY HARNESS, FINAL RESULTS (19 Dec 2026)
+Supersedes results_part7_latency_harness.txt (see "Why the old numbers changed").
+
+WHAT IS MEASURED
+Seconds from the start of an attack (tool started inside Mininet host h1) until the trust engine first
+issues RATELIMIT or BLOCK for h1. Capture window 2 s, 1 attacker, 1 web server (h2). Timing uses the
+monotonic clock (clock_jump_s = 0.0 in every run). Harness: latency_harness.py, 10-15 runs per attack.
+
+FINAL RESULTS (current system, all three fixes applied where noted)
+attack      runs  detected  median   slowest   notes
+slowloris   10    10        2.20 s   2.25 s    measured after fix 1
+port_scan   10    10        14.96 s  15.41 s   time is nmap's own scan duration, not detector delay
+syn_flood   15    14        2.74 s   7.70 s    after fixes 1+2; 1 miss = tcpdump hang of 40 s
+udp_flood   15    14        3.37 s   3.79 s    after fixes 1+2; 1 run INVALID (attack tool sent no
+                                                packets, all windows had 0 flows) -> 14 of 14 valid
+Earlier SYN batch after fix 1 only: 10 of 10 detected, median 2.84 s, slowest 4.3 s.
+
+THREE MEASUREMENT FIXES MADE TODAY
+1. Timing now uses the monotonic clock plus per-window stage timers (capture / flow extraction / scoring).
+2. tcpdump is force-killed 1 s after its stop signal (timeout -k 1). Before this, capture windows
+   sometimes lasted 50-57 s.
+3. The random forest now scores with 1 thread (n_jobs=1). Before this, scoring sometimes took 10-21 s
+   while the attack tool was using the CPU. After it, scoring takes 0.05 s or less in every window.
+
+WHY THE OLD NUMBERS CHANGED
+The old slowloris result (median 2.45 s, range 2.13-22.36 s) and the old SYN 58.6 s result were caused by
+the capture and scoring stalls above, not by the attacks. Slowloris reacts in about 2.2 s in every run.
+
+OPEN LIMITS (not hidden)
+- Capture hang: about 2 windows in 80 runs after fix 2 still took 40-47 s in tcpdump. Cause unknown
+  (VM load was low during these). They show up as rare misses.
+- Flow extraction sometimes takes 2.5-5.6 s, which explains the SYN runs of 6-8 s.
+- Slowloris and port scan were measured before fix 3; they showed no stalls, but one re-run is planned.
+- One virtual machine, one attacker, one server: these are testbed latencies, not production figures.
+- The harness does not yet detect an attack tool that fails to start; such a run is excluded by hand.
