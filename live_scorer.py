@@ -18,6 +18,7 @@ MAX_PKTS = 5000     # packet cap per interface per window (keeps floods manageab
 MAX_FEED = 50       # confident flows per source fed to the engine per window
 SERVERS = {"10.0.0.2"}   # protected servers: only flows sent TO a server are scored
 MIN_P = 0.5         # scores below this are ignored (not evidence of an attack)
+STATS = {}          # latest per-source numbers from process_window (used by latency_harness.py)
 
 
 def capture(tmpdir):
@@ -58,6 +59,7 @@ def process_window(bundle, engine, df):
         raw = df.loc[df["SrcIP"] == ip, "p"].values if len(df) else np.array([])
         n = len(raw)
         strong = raw[raw >= MIN_P]
+        n_strong = len(strong)
         if len(strong) > MAX_FEED:
             strong = strong[np.linspace(0, len(strong) - 1, MAX_FEED).astype(int)]
         feed = list(strong) if len(strong) else [0.0]
@@ -66,6 +68,8 @@ def process_window(bundle, engine, df):
             te, st, o = engine.update(ip, float(p))
             out = o or out
         mean_p = float(np.mean(raw)) if n else 0.0
+        STATS[ip] = {"flows": n, "strong": int(n_strong), "max_p": round(float(raw.max()), 3) if n else 0.0,
+                     "mean_p": round(mean_p, 3), "Te": round(float(te), 3), "state": st}
         lines.append(f"  {ip}: flows={n:5d}  mean_p={mean_p:.2f}  Te={te:.2f}  state={st:8s} {out or ''}")
     return lines
 

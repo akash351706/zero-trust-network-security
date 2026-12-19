@@ -3,6 +3,9 @@ Run in the VM as root, in the repo folder, with Mininet (tab 2) and the controll
 and the normal live scorer (tab 3) STOPPED:
     sudo ~/score-env/bin/python latency_harness.py quick     # 1 run per attack, 2 s window (about 3 min)
     sudo ~/score-env/bin/python latency_harness.py           # 5 runs per attack, windows 2 s and 1 s
+    sudo ~/score-env/bin/python latency_harness.py slowloris syn_flood runs=5 debug
+        # only the named attacks, 5 runs each, 2 s window, print one line per capture window
+Every capture window is also saved to latency_windows.csv (flows seen, scores, trust, attack tool alive?).
 Delay = controller audit-log time of the first RATELIMIT/BLOCK for h1 minus the time the attack process was started.
 The controller polls its command file every 0.2 s, so delays include up to 0.2 s of that."""
 import json, os, subprocess, sys, tempfile, time
@@ -15,6 +18,7 @@ from zt_engine import TrustEngine
 ATTACKER = "10.0.0.1"
 CMD_FILE = "/tmp/zt_cmds.txt"
 AUDIT = "audit_log.jsonl"
+WINDOWS_CSV = "latency_windows.csv"
 TIMEOUT = 25     # seconds to wait for a reaction before calling the run a miss
 COOL = 8         # seconds of quiet between runs
 ATTACKS = {
@@ -57,17 +61,30 @@ def first_action(t0, audit=AUDIT):
     return best
 
 
-def one_run(bundle, attack, window, pid):
+def one_run(bundle, attack, window, pid, debug=False):
     ls.WINDOW = window
     engine = TrustEngine()                      # fresh trust = 1.00 for every run
     t0 = time.time()
     proc = subprocess.Popen(["mnexec", "-a", pid] + ATTACKS[attack], stdout=DEVNULL, stderr=DEVNULL)
     hit = None
+    wins = []
     while time.time() - t0 < TIMEOUT:
         with tempfile.TemporaryDirectory() as td:
             files = ls.capture(td)
+            sizes = {i: os.path.getsize(p) for i, p in files}
             df = ls.read_flows(files)
             ls.process_window(bundle, engine, df)
+        st = ls.STATS.get(ATTACKER, {})
+        w = {"win": len(wins) + 1, "t_s": round(time.time() - t0, 2), "total_flows": len(df),
+             "h1_pcap_bytes": sizes.get("s1-eth1", 0), "h1_flows": st.get("flows", 0),
+             "h1_strong": st.get("strong", 0), "h1_max_p": st.get("max_p", 0.0),
+             "h1_mean_p": st.get("mean_p", 0.0), "Te": st.get("Te", 1.0), "state": st.get("state", ""),
+             "attack_poll": proc.poll()}           # None = attack tool still running
+        wins.append(w)
+        if debug:
+            print(f"      win {w['win']:2d} t={w['t_s']:5.1f}s pcap={w['h1_pcap_bytes']:7d}B flows={w['h1_flows']:5d} "
+                  f"strong={w['h1_strong']:5d} max_p={w['h1_max_p']:.2f} Te={w['Te']:.2f} {w['state']} "
+                  f"tool={'running' if w['attack_poll'] is None else 'exit ' + str(w['attack_poll'])}", flush=True)
         hit = first_action(t0)
         if hit:
             break
@@ -76,7 +93,7 @@ def one_run(bundle, attack, window, pid):
         subprocess.call(["pkill", "-f", name], stdout=DEVNULL, stderr=DEVNULL)
     clean()
     time.sleep(COOL)
-    return t0, hit
+    return t0, hit, wins
 
 
 def summary(df):
@@ -88,29 +105,37 @@ def summary(df):
 
 
 def main():
-    quick = len(sys.argv) > 1 and sys.argv[1] == "quick"
-    runs = 1 if quick else 5
-    windows = [2] if quick else [2, 1]
+    args = sys.argv[1:]
+    quick = "quick" in args
+    debug = "debug" in args
+    names = [a for a in args if a in ATTACKS] or list(ATTACKS)
+    runs_arg = [a for a in args if a.startswith("runs=")]
+    custom = bool(runs_arg) or names != list(ATTACKS)
+    runs = int(runs_arg[0].split("=")[1]) if runs_arg else (1 if quick else 5)
+    windows = [2] if (quick or custom) else [2, 1]
     bundle = joblib.load("live_model.joblib")
     pid = host_pid("h1")
-    print("h1 pid:", pid, " runs per attack:", runs, " windows:", windows, flush=True)
+    print("h1 pid:", pid, " attacks:", names, " runs per attack:", runs, " windows:", windows, flush=True)
     clean()
     time.sleep(2)
-    rows = []
+    rows, wrows = [], []
     for window in windows:
-        for attack in ATTACKS:
+        for attack in names:
             for i in range(1, runs + 1):
-                t0, hit = one_run(bundle, attack, window, pid)
+                t0, hit, wins = one_run(bundle, attack, window, pid, debug)
                 delay = round(hit["t"] - t0, 2) if hit else None
                 rows.append({"attack": attack, "window_s": window, "run": i, "delay_s": delay,
                              "action": hit["action"] if hit else "MISS", "t0": round(t0, 3)})
+                for w in wins:
+                    wrows.append({"attack": attack, "window_s": window, "run": i, "t0": round(t0, 3), **w})
                 print(f"  {attack:10s} window={window}s run {i}: " +
                       (f"{delay} s ({hit['action']})" if hit else "MISS (no reaction in %d s)" % TIMEOUT), flush=True)
     df = pd.DataFrame(rows)
     df.to_csv("latency_runs.csv", mode="a", header=not os.path.exists("latency_runs.csv"), index=False)
+    pd.DataFrame(wrows).to_csv(WINDOWS_CSV, mode="a", header=not os.path.exists(WINDOWS_CSV), index=False)
     print("\nSUMMARY (seconds from attack start to first RATELIMIT/BLOCK)")
     print(summary(df).to_string())
-    print("\nsaved to latency_runs.csv")
+    print("\nsaved to latency_runs.csv and " + WINDOWS_CSV)
 
 
 if __name__ == "__main__":
