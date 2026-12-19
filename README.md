@@ -65,3 +65,47 @@ python train_stacked_ensemble.py
 python significance_testing.py
 python shap_explainability.py
 ```
+
+
+---
+Phase 2: Live Zero Trust Testbed
+
+Phase 2 turns the detector into a closed loop that runs on live traffic. Packets are captured from a software-defined network, converted to flows, scored by a model, turned into a trust value per host, and the controller then rate-limits or blocks the host.
+
+Architecture (5 stages)
+1. Network: Mininet with one Open vSwitch (OpenFlow 1.3) and three hosts. h1 is the attacker, h2 is a web server, h3 is a normal client.
+2. Capture: tcpdump on each switch port, in windows of 2 seconds.
+3. Flows and model: packets become flow features, then a Random Forest scores each flow (live_scorer.py, live_model.joblib).
+4. Trust engine (zt_engine.py): trust T(x) = 1 - p_attack(x). Each host keeps a smoothed trust Te that falls fast on bad flows and recovers slowly: Te = lam*Te + (1-lam)*T, with lam = 0.85 if T < Te, else 0.98.
+5. Enforcement (zt_controller.py, os-ken): Te < 0.7 gives RATELIMIT (1000 kbps meter). Te < 0.4 together with at least 3 confident attack flows in the last 20 gives BLOCK. A blocked host is unblocked at Te >= 0.6 and its rate limit is lifted at Te >= 0.7. Every action is written to an audit log.
+
+Attacks handled live (from the attacker host h1 to the web server)
+SYN flood (hping3), UDP flood (hping3), slowloris (slowhttptest), port scan (nmap).
+
+Measured reaction time (seconds from attack start to the first RATELIMIT or BLOCK, 2 s window)
+- slowloris: median 2.20 s (10 of 10 detected)
+- SYN flood: median 2.74 s (14 of 15 detected)
+- UDP flood: median 3.37 s (14 of 14 valid runs detected)
+- port scan: median 14.96 s (10 of 10 detected; this is nmap's own scan time)
+Full table, method, fixes and open limits: results_part7_latency_final.txt
+
+Honest findings from the testbed
+- A model trained only on CICIDS2017 does not transfer to the testbed (zero-shot AUROC 0.5875), so a model trained on testbed traffic is used live.
+- The supervised model missed slowloris and port scans, while the Isolation Forest caught them.
+- Rare capture stalls (about 2 in 80 runs) remain unexplained and are reported in the results file.
+
+Phase 2 files
+- zt_controller.py: os-ken controller with block, rate-limit and audit log
+- zt_engine.py: trust engine
+- live_scorer.py: capture, flows, scoring, controller commands
+- latency_harness.py: automated reaction-time measurement
+- train_live_model.py, train_live_model2.py, record_live.py: live model training and traffic recording
+- zt_demo.py: demo script
+- part6_evasion.py, part7_policy.py, part8_conformal.py: evasion, policy and calibration experiments
+- results_part7_*.txt: measured results of the testbed
+
+How to run (Ubuntu 22.04 VM; Mininet and os-ken installed)
+1. Terminal 1: python -m os_ken.cmd.manager zt_controller
+2. Terminal 2: sudo mn --topo single,3 --controller remote --switch ovs,protocols=OpenFlow13
+3. Terminal 3: sudo python live_scorer.py
+4. In Mininet: start the web server on h2, then start an attack from h1.
