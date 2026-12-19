@@ -5,7 +5,8 @@ and the normal live scorer (tab 3) STOPPED:
     sudo ~/score-env/bin/python latency_harness.py           # 5 runs per attack, windows 2 s and 1 s
     sudo ~/score-env/bin/python latency_harness.py slowloris syn_flood runs=5 debug
         # only the named attacks, 5 runs each, 2 s window, print one line per capture window
-Every capture window is also saved to latency_windows_v2.csv (flows seen, scores, trust, attack tool alive?).
+Every capture window is also saved to latency_windows_v3.csv (flows seen, scores, trust, attack tool alive?,
+seconds spent in capture / flow extraction / scoring, VM load average).
 Results go to latency_runs_v2.csv. Two numbers per run:
   delay_s    = controller audit-log time of the first RATELIMIT/BLOCK for h1 minus the attack start (wall clock).
                The controller polls its command file every 0.2 s, so this includes up to 0.2 s of that.
@@ -23,7 +24,7 @@ from zt_engine import TrustEngine
 ATTACKER = "10.0.0.1"
 CMD_FILE = "/tmp/zt_cmds.txt"
 AUDIT = "audit_log.jsonl"
-WINDOWS_CSV = "latency_windows_v2.csv"
+WINDOWS_CSV = "latency_windows_v3.csv"
 RUNS_CSV = "latency_runs_v2.csv"
 TIMEOUT = 25     # seconds to wait for a reaction before calling the run a miss
 COOL = 8         # seconds of quiet between runs
@@ -78,15 +79,20 @@ def one_run(bundle, attack, window, pid, debug=False):
     decision = None
     while time.monotonic() - m0 < TIMEOUT:
         with tempfile.TemporaryDirectory() as td:
+            c0 = time.monotonic()
             files = ls.capture(td)
+            c1 = time.monotonic()
             sizes = {i: os.path.getsize(p) for i, p in files}
             df = ls.read_flows(files)
+            c2 = time.monotonic()
             ls.process_window(bundle, engine, df)
+            c3 = time.monotonic()
         mono = time.monotonic() - m0
         wall = time.time() - t0
         st = ls.STATS.get(ATTACKER, {})
         w = {"win": len(wins) + 1, "t_s": round(mono, 2), "wall_s": round(wall, 2),
-             "clock_skew_s": round(wall - mono, 2), "total_flows": len(df),
+             "clock_skew_s": round(wall - mono, 2), "cap_s": round(c1 - c0, 2), "read_s": round(c2 - c1, 2),
+             "score_s": round(c3 - c2, 2), "load1": round(os.getloadavg()[0], 2), "total_flows": len(df),
              "h1_pcap_bytes": sizes.get("s1-eth1", 0), "h1_flows": st.get("flows", 0),
              "h1_strong": st.get("strong", 0), "h1_max_p": st.get("max_p", 0.0),
              "h1_mean_p": st.get("mean_p", 0.0), "Te": st.get("Te", 1.0), "state": st.get("state", ""),
@@ -95,7 +101,7 @@ def one_run(bundle, attack, window, pid, debug=False):
         if decision is None and w["state"] in ("limited", "blocked"):
             decision = w["t_s"]
         if debug:
-            print(f"      win {w['win']:2d} t={w['t_s']:5.1f}s skew={w['clock_skew_s']:5.1f}s pcap={w['h1_pcap_bytes']:7d}B "
+            print(f"      win {w['win']:2d} t={w['t_s']:5.1f}s cap={w['cap_s']:4.1f} read={w['read_s']:4.1f} score={w['score_s']:4.1f} load={w['load1']:4.1f} pcap={w['h1_pcap_bytes']:7d}B "
                   f"flows={w['h1_flows']:5d} strong={w['h1_strong']:5d} max_p={w['h1_max_p']:.2f} Te={w['Te']:.2f} "
                   f"{w['state']} tool={'running' if w['attack_poll'] is None else 'exit ' + str(w['attack_poll'])}", flush=True)
         hit = first_action(t0)
