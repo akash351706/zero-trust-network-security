@@ -45,7 +45,7 @@ def read_flows(files):
 
 def score(bundle, df):
     X = df[bundle["features"]].replace([np.inf, -np.inf], np.nan).fillna(0).astype("float32")
-    return bundle["model"].predict_proba(X)[:, 1]
+    return bundle["model"].set_params(n_jobs=1).predict_proba(X)[:, 1]
 
 
 def process_window(bundle, engine, df):
