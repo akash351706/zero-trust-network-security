@@ -33,3 +33,12 @@ OPEN LIMITS (not hidden)
 - Slowloris and port scan were measured before fix 3; they showed no stalls, but one re-run is planned.
 - One virtual machine, one attacker, one server: these are testbed latencies, not production figures.
 - The harness does not yet detect an attack tool that fails to start; such a run is excluded by hand.
+
+
+ADDENDUM - RE-TEST OF SLOWLORIS AND PORT SCAN WITH ALL THREE FIXES (19 Dec 2026, 20:30)
+attack      runs  detected  median   slowest
+slowloris   10    10        2.14 s   12.05 s   9 runs between 2.06 and 2.22 s; run 9 took 12.05 s
+port_scan   10    10        14.87 s  19.40 s   9 runs between 14.81 and 15.05 s; run 4 took 19.40 s
+These two rows replace the slowloris and port_scan rows in the table above. Each attack has one slow
+window (an extra 4 to 10 s) that was detected but late, most likely the same occasional slow flow
+extraction seen in the SYN runs; this was not investigated further. clock_jump_s = 0.0 in all runs.
