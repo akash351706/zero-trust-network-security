@@ -158,3 +158,13 @@ Source: results\_part7\_policy.txt
 
 \- Planned and not finished: condition-aware conformal calibration under network impairment (N1), budget policy in the live system (N2), AWS deployment, resilience tests.
 
+
+## 8. Resilience (live testbed)
+
+| Failure | What happens | Source |
+|---|---|---|
+| Scorer crashes while a host is blocked | The block stays (fails closed) | results_part7_resilience_scorer_crash.txt |
+| Scorer restarts after that | Before the fix the block was orphaned and only a manual UNBLOCK released it. Fixed: the scorer resets all blocks and limits when it starts (10 s after restart, host reachable again). Trade-off: an ongoing attack is freed until re-detected (about 3 s). | results_part7_fix_orphaned_block.txt |
+| Controller crashes | Normal traffic also stops (single point of failure). It recovers by itself within about 15 s when the controller restarts. | results_part7_resilience_controller_crash.txt |
+
+Not yet tested: switch restart, a block that is active during a controller restart, two failures at once.
