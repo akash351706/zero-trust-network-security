@@ -1,0 +1,16 @@
+PART 7 - RESILIENCE TEST 2: CONTROLLER CRASH (20 Dec 2026)
+
+Steps: controller stopped with Ctrl+C. 5 s later h3 curl to the web server on h2: 000 (no reply).
+Controller started again (same command, network not deleted). About 15 s later h3 curl: 200.
+
+Findings:
+1. Single point of failure: with the controller down, normal traffic also stops (the switch
+   does not forward by itself).
+2. Self-recovery: when the controller came back, the switch reconnected and traffic worked again
+   within about 15 s without touching Mininet or the scorer. Exact recovery time not measured.
+
+Possible fix (not built yet, Phase 3): a second controller or a switch fail mode that keeps
+forwarding while still dropping blocked hosts.
+
+Limits: one run. Whether a block that was active during a controller restart survives it was NOT
+tested here. Switch restart not tested.
