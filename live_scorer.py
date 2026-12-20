@@ -77,6 +77,10 @@ def process_window(bundle, engine, df):
 def main():
     bundle = joblib.load("live_model.joblib")
     engine = TrustEngine()
+    with open('/tmp/zt_cmds.txt', 'a') as c:
+        for ip in IFACES.values():
+            c.write('UNBLOCK ' + ip + ' scorer start reset\n')
+            c.write('UNLIMIT ' + ip + ' scorer start reset\n')
     print("live scorer running. Ctrl+C to stop.", flush=True)
     while True:
         with tempfile.TemporaryDirectory() as td:
