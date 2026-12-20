@@ -1,0 +1,160 @@
+\# Results
+
+
+
+All numbers below come from files in this repository. Anything not measured yet says "not yet measured".
+
+Testbed: one Ubuntu VM, Mininet (1 switch, 3 hosts), os-ken OpenFlow 1.3 controller. Latency is measured on a quiet machine.
+
+
+
+\## 1. Live closed loop (Phase 2 testbed)
+
+
+
+Proven: BLOCK and UNBLOCK (ping 100% loss, then 0%), RATELIMIT with an OpenFlow meter (54.6 Gbit/s to 1.06 Mbit/s at a 1000 kbit/s limit), automatic recovery (UNBLOCK 125 s after a block, UNLIMIT 29 s later), other hosts unaffected during a block.
+
+Source: results\_part7\_live.txt
+
+
+
+Reaction time, attack start to first RATELIMIT or BLOCK (2 s window, median seconds):
+
+
+
+| Attack | Runs | Detected | Median | Notes |
+
+|---|---|---|---|---|
+
+| slowloris | 5 to 10 | all | 2.1 to 2.3 s | |
+
+| SYN flood | 5 to 15 | all but one stall | 2.6 to 2.7 s | one run stalled 40 s (capture) |
+
+| UDP flood | 5 to 15 | all valid runs | 3.1 to 3.4 s | |
+
+| port scan | 5 to 10 | all | 14.9 to 15.2 s | this is the scan tool's own duration |
+
+
+
+Known open limit: about 2 in 80 runs showed an unexplained capture stall of 40 to 47 s.
+
+Sources: results\_part7\_latency\_final.txt, results\_part7\_fix1\_final.txt
+
+
+
+\## 2. False alarms on normal traffic
+
+
+
+| Test | Result |
+
+|---|---|
+
+| Slow browsing, 3.5 min | no action, trust stayed 1.00 |
+
+| Large file downloads (30 MB, two hosts) | no action |
+
+| Heavy small requests, 3 loops for 60 s, old model | rate-limited 132 s or more, lowest trust 0.267, never blocked |
+
+| Same test after retraining on heavy normal traffic (Fix 1) | 0 s rate-limited, trust stayed 1.00 (the new run had fewer flows per window: 221 vs 405) |
+
+
+
+The block gate (3 confident attack flows in the last 20) prevented every wrong block.
+
+Sources: results\_part7\_multiattack.txt, results\_part7\_false\_alarm\_bigfile.txt, results\_part7\_heavy\_small\_requests.txt, results\_part7\_fix1\_final.txt
+
+
+
+\## 3. Detector quality
+
+
+
+\- Testbed model, unseen sessions of known attack types: attack recall 0.9999, false alarm rate 0.0004.
+
+\- Testbed model on a never-seen attack type: SYN flood, HTTP flood, DDoS recall about 1.0, but slowloris recall 0.0 (never seen in training). Live training with slowloris recordings fixed this for the live model.
+
+\- A model trained only on CICIDS2017 does not transfer to the testbed: AUROC 0.5875 zero-shot.
+
+\- Calibrated probabilities (conformal, time-based split, target coverage 0.95): measured coverage 0.9479 on the later test period. Per attack type coverage is lower for DoS (0.918) and port scan (0.918), and 0.0 for the "Other" class.
+
+Sources: results\_part4\_testbed\_model.txt, results\_part8\_conformal.txt
+
+
+
+\## 4. Stealthy attacker (evasion frontier, offline, CICIDS2017)
+
+
+
+Probability that an attacking source is blocked within 1000 flows, by the fraction f of its flows that are attacks:
+
+
+
+| f | 0.02 | 0.05 | 0.10 and above |
+
+|---|---|---|---|
+
+| DoS, DDoS, PortScan, BruteForce, WebAttack | 0 | 0.23 to 0.32 | 1.0 |
+
+
+
+At f = 0.05 about 46 to 47 attack flows get through before the block; at f of 0.3 and above only 6 to 8. The "Other" class (361 test flows, mean attack probability 0.004) is not detected at all.
+
+Source: results\_part6\_evasion.txt
+
+
+
+\## 5. Block budget policy (offline, CICIDS2017)
+
+
+
+At a false-block budget of 0.1% (settings chosen on validation, results on the later test period):
+
+
+
+| Policy | Attack blocked | Benign wrongly blocked | Innocent sources affected |
+
+|---|---|---|---|
+
+| Per-flow threshold | 97.7% | 0.099% | 17 |
+
+| Entity trust only | 99.5% | 0.000% | 0 |
+
+| Hybrid | 99.5% | 0.060% | 6 |
+
+
+
+Not yet built into the live system.
+
+Source: results\_part7\_policy.txt
+
+
+
+\## 6. Ablation (target table, partly measured)
+
+
+
+| Configuration | Attack recall | Heavy-load false rate-limit | Detect to rate-limit | Recovery |
+
+|---|---|---|---|---|
+
+| 1. Baseline random forest, uncalibrated | not yet measured live | not yet measured | not yet measured | not applicable (manual) |
+
+| 2. Calibrated model without trust engine | not yet measured live | not yet measured | not yet measured | not yet measured |
+
+| 3. Full framework (calibrated, trust engine, gate) | 1.0 held-out (optimistic) | 0 s after Fix 1 (132 s or more before) | 2.6 to 3.4 s for floods | UNBLOCK 125 s after block, UNLIMIT 29 s later |
+
+
+
+\## 7. Honest limits
+
+
+
+\- One VM, one attacker, one server, 5 to 15 runs per latency test.
+
+\- Live held-out numbers come from the same recording sessions and are optimistic.
+
+\- Heavy normal traffic is fixed in one test only; other heavy patterns are not yet tested.
+
+\- Planned and not finished: condition-aware conformal calibration under network impairment (N1), budget policy in the live system (N2), AWS deployment, resilience tests.
+
