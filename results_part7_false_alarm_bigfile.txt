@@ -1,0 +1,29 @@
+PART 7 - FALSE-ALARM TEST WITH A SECOND TYPE OF NORMAL TRAFFIC: LARGE FILE DOWNLOADS (20 Dec 2026)
+
+SETUP
+Live scorer and trust engine running (final system of 19 Dec). A second web server on h2 (port 8080)
+serves a 30 MB random file. Normal clients h1 and h3 download it repeatedly with curl.
+This is a different kind of normal traffic from the earlier many-small-requests loops.
+
+RESULTS
+Run 1: h3 and h1 each downloaded the file 15 times, one after the other.
+  No RATELIMIT or BLOCK. The controller audit log had no new entry (last entry was the harness reset of
+  19 Dec). h1 trust dipped slightly (Te about 0.96-0.97, seen while recovering) and returned to 1.00;
+  state stayed ok. The lowest value reached was not captured.
+Run 2: three parallel download loops per host. It is not confirmed that this run generated traffic
+  (the scorer showed 0 flows afterwards), so it is NOT counted.
+Run 3: h3 and h1 each downloaded the file 40 times, one after the other.
+  Scorer showed 5 and 8 flows from h1 in two windows (mean score 0.16-0.19, below the 0.5 evidence
+  threshold), Te = 1.00 and state = ok for all hosts. No action by the controller.
+
+CONCLUSION
+Large file downloads did not cause a rate-limit or block in 2 counted runs (about 55 downloads each
+direction in total). 
+
+LIMITS (not hidden)
+- Each download finishes in seconds on the virtual link and is one flow, so this tests a few long flows,
+  not high volume. Only 2 counted runs, one VM, one server.
+- The earlier heavy test (three parallel loops of many small requests per host) was rate-limited for
+  minutes; that remains the known false-positive weakness (see results_part7_heavy_load.txt).
+- The lowest trust value during the downloads was not recorded; the scorer only prints to the screen.
+  A later version should log per-window trust to a file.
