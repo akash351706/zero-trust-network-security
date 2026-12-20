@@ -1,0 +1,22 @@
+PART 7 - HEAVY NORMAL TRAFFIC OF MANY SMALL REQUESTS, MEASURED WITH PER-WINDOW LOG (20 Dec 2026)
+
+SETUP
+Final system with scorer_log.csv logging (every 2 s window, every host). From h3, three parallel loops
+of plain web requests (curl to the web server on h2, port 80) ran for 60 s. This is normal traffic.
+
+RESULTS FOR h3 (read from scorer_log.csv)
+- Windows with traffic: 29. Most flows in one window: 405 (about 200 flows per second).
+- Lowest trust Te: 0.267 (below the 0.4 block threshold).
+- States seen: ok and limited only. Never blocked. The 3-confident-flow gate stopped the block
+  (only 1 flow in a window scored 0.9 or higher; highest single flow score 0.78).
+- h3 was rate-limited (1000 kbps) for at least 132 s (66 windows of 2 s) after 60 s of normal traffic.
+  Recovery might still have been in progress when the log was read, so 132 s is a minimum.
+
+CONCLUSION
+Heavy but normal request traffic can still be rate-limited for minutes. The block gate protects against a
+wrong block, but not against a wrong rate-limit. This is the known false-positive weakness of the system.
+
+LIMITS (not hidden)
+- One run, one host, one traffic pattern, one VM. Recovery time was not measured to the end.
+- The model was trained on traffic of this kind only in small amounts; adding heavy normal traffic to
+  the training data and per-source rate features are the planned remedies.
