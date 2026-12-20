@@ -83,7 +83,7 @@ def main():
             files = capture(td)
             t0 = time.time()
             df = read_flows(files)
-            lines = process_window(bundle, engine, df)
+            lines = process_window(bundle, engine, df); open("scorer_log.csv", "a").write("".join(",".join(map(str, [round(time.time(), 1), ip, s["flows"], s["strong"], s["max_p"], s["mean_p"], s["Te"], s["state"]])) + "\n" for ip, s in STATS.items()))
         print(time.strftime("%H:%M:%S"), f"flows={len(df)}  ({time.time() - t0:.1f}s)", flush=True)
         for ln in lines:
             print(ln, flush=True)

@@ -6,3 +6,4 @@ data/
 sessions/
 data_testbed/
 audit_log.jsonl
+scorer_log.csv
