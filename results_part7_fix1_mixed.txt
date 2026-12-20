@@ -1,0 +1,16 @@
+PART 7 - FIX 1 MIXED TRAFFIC CHECK (20 Dec 2026)
+
+Test: on h1 one loop of 9000 small web requests to h2; 10 s later on h3 a loop of 40 downloads of
+the 30 MB file. New model after Fix 1, scorer running, read from scorer_log.csv.
+
+Result for h1 (about 20 windows with traffic):
+  Flows per window 18 to 24 (the request rate fell while the downloads ran, with one window at 221).
+  Highest single flow score 0.32; highest window mean 0.019; strong flows 0 in every window.
+  Trust Te stayed 1.00, state stayed ok. No RATELIMIT, no BLOCK.
+
+Result for h3: no rows with traffic were seen in the checked part of the log, so how h3 was
+scored during the overlap is NOT measured. A separate h3 download run before this showed
+one window with 5 flows, highest score 0.164, Te 1.00, state ok.
+
+Limits: one run, a loop slower than planned, h3 side not visible. A longer and better-timed
+mixed test is still open.
