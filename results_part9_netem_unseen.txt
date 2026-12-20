@@ -1,0 +1,16 @@
+PART 9 - N1 CHECK ON A NETWORK THE MODEL WAS NOT TRAINED ON (20 Dec 2026)
+
+Test: netem on h3 changed to delay 200 ms, jitter 40 ms, loss 10 percent (training used 100 ms, 20 ms, 5 percent).
+150 small web requests from h3 to h2, scorer running with the retrained model, read from scorer_log.csv.
+
+Result (h3): 27 windows with traffic, 98 flows in total (1 to 7 per window).
+  Highest single flow score 0.242; highest window mean 0.098; strong flows 0 in every window.
+  Trust Te stayed 1.00 and state stayed ok. No RATELIMIT, no BLOCK.
+
+Limits (not hidden):
+- The OLD model was not measured at this setting, so an improvement at 200 ms / 10 percent is NOT shown,
+  only that the new model does not raise a false alarm there.
+- One run, one setting, about 98 flows. Heavier impairment (for example 20 percent loss) is not tested.
+- The attack side under impairment is NOT measured: it is still unknown whether the retrained model detects
+  floods, slow attacks or scans as fast when the network is bad (the risk is that a model that tolerates
+  bad networks also tolerates attacks). This must be measured next.
