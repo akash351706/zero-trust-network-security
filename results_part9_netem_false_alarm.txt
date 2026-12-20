@@ -1,0 +1,18 @@
+PART 9 - FIRST N1 CHECK: NORMAL USER ON A BAD NETWORK (20 Dec 2026)
+
+Test: tc netem on h3 (delay 100 ms, jitter 20 ms, loss 5 percent), then 150 small web requests from h3 to h2,
+scorer running (new model after Fix 1), read from scorer_log.csv (last rows only, about 10 windows).
+
+Result (h3):
+  3 to 8 flows per window. Trust Te 0.45 to 0.61 and state=limited in every row shown.
+  Highest flow score 0.977 in two windows (1 strong flow each); window means 0.03 to 0.27.
+  Never blocked (Te stayed above 0.40 and the 3-strong-flow gate was not met).
+
+Meaning: the same normal traffic that scored mean 0.00 and Te 1.00 on a clean network (h1, h3 tests
+earlier today) is rate-limited when the network is slow and lossy. The model was trained on a clean
+network, so delay and loss move normal flows toward the attack side. This is the problem that N1
+(calibration that knows the network condition) is meant to fix. Baseline for N1 recorded.
+
+Limits: one run; only the last 10 windows were read, Te was already below 0.7 at the first of them, so the
+moment the rate limit started is not recorded; one setting (100 ms, 5 percent); retransmitted SYNs as the
+cause of the 0.977 scores is a guess, not checked.
