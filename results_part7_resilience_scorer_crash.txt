@@ -15,3 +15,29 @@ Possible fix (not built yet): give every block a time limit in the controller, o
 re-learn blocked hosts from the audit log when it starts.
 
 Limits: one run, one host, one switch. Controller crash and switch restart not tested yet.
+
+
+PART 7 - RESILIENCE TEST 1: SCORER CRASH WHILE A HOST IS BLOCKED (20 Dec 2026)
+Corrected version (see CORRECTION).
+
+First run (18:02 to 18:08): SYN flood from h1 until h1 was blocked (curl 000). Scorer stopped with Ctrl+C.
+20 s later h1 curl 000. Manual "UNBLOCK 10.0.0.1" in /tmp/zt_cmds.txt: h1 curl 200.
+
+Repeat run (18:33 to 18:37), with the scorer verified on screen:
+flood from h1 until blocked (curl 000); scorer stopped with Ctrl+C and started again; 60 s later the
+scorer screen showed h1 Te=1.00 state=ok while h1 curl from the network still returned 000.
+
+Findings:
+1. Fails closed: a dead scorer does not release a blocked attacker (the OpenFlow block stays in the switch).
+2. Orphaned block (confirmed in the repeat run): a restarted scorer starts with trust 1.00 and no memory of
+   the block, so nothing releases it automatically. Only a manual UNBLOCK worked (first run).
+3. The controller's manual command path works.
+
+CORRECTION
+The first version of this file said the scorer had been restarted in the first run. It had not: the scorer
+stayed off from 18:03 to 18:33, so finding 2 was not proven then. The repeat run above proves it.
+
+Possible fix (not built yet): give every block a time limit in the controller, or let the scorer re-learn
+blocked hosts from the audit log when it starts.
+
+Limits: one repeat, one host, one switch. Controller crash is in results_part7_resilience_controller_crash.txt.
