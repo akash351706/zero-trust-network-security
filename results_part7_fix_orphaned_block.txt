@@ -1,0 +1,16 @@
+PART 7 - FIX FOR THE ORPHANED BLOCK (20 Dec 2026)
+
+Problem (results_part7_resilience_scorer_crash.txt): after a scorer restart a blocked host stayed
+blocked with nothing to release it.
+
+Fix (live_scorer.py, commit aa47dbe): when the scorer starts it writes UNBLOCK and UNLIMIT for every host
+into /tmp/zt_cmds.txt, so the switch and the scorer start from the same clean state.
+
+Test: flood from h1 until blocked (curl 000); scorer stopped and started again; 10 s later h1 curl 200.
+The block can only have been released by the start-up reset (same steps with the old scorer: still 000).
+
+Trade-off (not hidden): a scorer restart briefly frees a host that is attacking right now. The scorer
+re-detects an ongoing flood within about 3 s, but that window exists. A time limit on blocks in the
+controller, or reading the audit log at start, would keep the block instead (not built).
+
+Limits: one run, one host. The re-detection of an ongoing flood after the reset was not measured.
