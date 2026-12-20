@@ -1,0 +1,15 @@
+PART 7 - FIX 1 CHECK FROM A SECOND HOST (h1) (20 Dec 2026)
+
+Test: 1 request loop on h1 (3000 small web requests to h2, no pause), new model after Fix 1,
+scorer running, measured from scorer_log.csv.
+
+Result:
+  17 windows with traffic, up to 222 flows in one 2 s window.
+  Highest single flow score 0.369; highest window mean 0.018.
+  Strong flows (score 0.9 or more): 0 in every window.
+  Trust Te stayed 1.00 and state stayed ok. No RATELIMIT, no BLOCK.
+
+Limits:
+  One loop only (the plan was three, the first attempt was lost to a bad paste), so the load
+  was lighter than the h3 test. Many windows had only 20 to 25 flows.
+  One run. Other request mixes (large files together with small requests) not yet tested.
