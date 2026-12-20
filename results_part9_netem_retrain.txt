@@ -1,0 +1,20 @@
+PART 9 - FIRST N1 FIX: RETRAIN WITH NORMAL TRAFFIC RECORDED UNDER A BAD NETWORK (20 Dec 2026)
+
+What was done: 227 normal flows recorded with record_live.py (Benign, 90 s) while h3 sent small web requests
+under tc netem (delay 100 ms, jitter 20 ms, loss 5 percent). Added to live_flows.csv (4825 normal, 23748 attack)
+and the live model retrained with train_live_model2.py. Previous model kept as live_model_before_n1fix.joblib.
+Held-out later part: false alarm 0.0, recall 1.0 at 0.5 (optimistic, same session); the bad-network run
+scored mean 0.031, max 0.27.
+
+Live check (same netem setting, 150 requests from h3, scorer running):
+                          before retraining      after retraining
+highest flow score        0.977                  0.098
+trust Te                  0.45 to 0.61           1.00
+state                     limited                ok
+
+Limits (not hidden):
+- Only 5 windows with traffic (22 flows) were read; one run.
+- The test used the SAME network setting as the training data, so this is optimistic. The real N1 test is a
+  DIFFERENT setting (for example 200 ms and 10 percent loss) and the attack side under impairment.
+- Attack detection speed and attack recall under the bad network were not re-measured after the retrain.
+- This is plain retraining with impaired normal traffic, not yet the condition-aware conformal calibration planned for N1.
