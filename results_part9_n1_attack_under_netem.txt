@@ -1,0 +1,21 @@
+PART 9 - ATTACK DETECTION UNDER A BAD ATTACKER NETWORK (21 Dec 2026)
+
+Setup: N1-retrained model (live_model.joblib). tc netem on the attacker h1: delay 100 ms (jitter 20 ms), 5 percent
+loss (h1 tc qdisc add dev h1-eth0 root netem delay 100ms 20ms loss 5%). Normal clients unaffected. 2 s window.
+Latency harness, 5 runs each, seconds from attack start to first RATELIMIT or BLOCK.
+
+attack      runs   detected   median   max     decision median / max
+syn_flood   5      5          2.87     17.32   2.77 / 17.13
+udp_flood   5      5          3.12     3.42    3.12 / 3.22
+
+Manual check before the timed runs: SYN flood from h1 under the same netem -> h1 Te 0.00, state blocked,
+about 4900 flows per window, mean score 0.98; h2 and h3 stayed ok; h1 curl returned 000 (blocked).
+
+Result: a bad network on the attacker does not stop detection. UDP is as fast as on a clean network (3.1 s vs 3.0 s).
+SYN median is 2.9 s (clean 2.7 s).
+
+OPEN LIMIT: one SYN run took 17.3 s while the other four took about 3 s. Cause not found. Earlier runs showed a
+similar rare slow first run. It was not investigated here, so it is reported as it happened.
+
+Limits: 5 runs per attack, one netem setting, attack side only (normal-user false alarm under the same netem
+was measured earlier, separate file). Slowloris and port scan under netem not measured. Single VM.
