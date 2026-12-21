@@ -19,3 +19,6 @@ similar rare slow first run. It was not investigated here, so it is reported as 
 
 Limits: 5 runs per attack, one netem setting, attack side only (normal-user false alarm under the same netem
 was measured earlier, separate file). Slowloris and port scan under netem not measured. Single VM.
+REPEAT (21 Dec 2026, same setup, netem still on h1): syn_flood 8 runs, 8 detected, median 2.86 s, max 3.05 s
+(decision median 2.74 s, max 2.91 s). The 17.3 s SYN run did not repeat. Over all 13 SYN runs under netem:
+12 took about 2.6 to 3.1 s and 1 took 17.3 s (cause still unknown, rare outlier, about 1 in 13).
