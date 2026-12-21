@@ -22,3 +22,11 @@ was measured earlier, separate file). Slowloris and port scan under netem not me
 REPEAT (21 Dec 2026, same setup, netem still on h1): syn_flood 8 runs, 8 detected, median 2.86 s, max 3.05 s
 (decision median 2.74 s, max 2.91 s). The 17.3 s SYN run did not repeat. Over all 13 SYN runs under netem:
 12 took about 2.6 to 3.1 s and 1 took 17.3 s (cause still unknown, rare outlier, about 1 in 13).
+
+SLOWLORIS AND PORT SCAN under the same attacker netem (21 Dec 2026, 5 runs each, harness):
+slowloris  5 of 5 detected, median 4.29 s, max 6.46 s (decision median 4.14, max 6.20). Clean network was 2.2 s median,
+           so detection is about 2 s slower under delay and loss. Not tested why; likely the attacker's slow
+           connections themselves are slowed by the delay and loss.
+port_scan  5 of 5 detected, median 15.55 s, max 16.60 s (clean: 15.1 s). Time is the scan tool's own duration.
+Summary: all four attack types detected in 28 of 28 timed runs under attacker netem 100 ms / 5 percent loss
+(syn 13/13, udp 5/5, slowloris 5/5, port_scan 5/5). Only one netem setting; heavier loss not tested.
