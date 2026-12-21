@@ -1,0 +1,25 @@
+PART 9 - ATTACK DETECTION UNDER A HEAVY ATTACKER NETWORK (21 Dec 2026)
+
+Setup: N1-retrained model (trained with normal flows under netem 100 ms / 5 percent loss only). Attacker h1 with
+tc netem delay 300 ms (jitter 60 ms), loss 20 percent. Latency harness, 5 runs each, 2 s window, 25 s give-up time.
+
+attack      runs   detected   median_s   max_s    decision median / max
+port_scan   5      3          17.26      19.33    18.08 / 25.36
+slowloris   5      5          4.23       4.34     4.12 / 4.17
+syn_flood   5      5          5.60       50.07    5.63 / 6.48
+udp_flood   5      5          3.21       7.65     3.21 / 7.51
+
+Findings:
+1. Floods and slowloris are still caught 15 of 15, but SYN is slower (5.6 s median vs 2.7 s clean) and UDP has a
+   7.7 s run.
+2. PORT SCAN IS MISSED 2 OF 5 under this heavy loss. Run 4 had no decision; run 5 was decided at 25.36 s, just after
+   the harness gave up at 25 s. The scan itself is slow under 20 percent loss, so a scan can finish or fade before the
+   model reacts. The model was never trained on scans or attacks under this impairment.
+3. UNEXPLAINED: one SYN run shows 50.07 s as the first RATELIMIT/BLOCK time, while its decision time was at most
+   6.48 s. The two measures disagree for that run. Cause not found; possibly a delay in the controller's command path
+   or the logging, not checked.
+
+Not fixed: this is a measured limit. A possible later step is to record attack flows under netem and retrain, then
+re-test, to see if the scan miss goes away. Not done yet.
+
+Limits: 5 runs per attack, one heavy setting, one VM, 25 s give-up time can turn a slow detection into a miss.
