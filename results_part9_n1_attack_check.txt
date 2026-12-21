@@ -1,0 +1,24 @@
+PART 9 - ATTACK DETECTION WITH THE N1-RETRAINED MODEL (21 Dec 2026)
+
+Model: live_model.joblib retrained with train_live_model2.py on 4825 normal flows (including 227 recorded under
+tc netem 100 ms / 5 percent loss) and 23748 attack flows, random_state=0. Quiet laptop, plugged in.
+Seconds from attack start to first RATELIMIT or BLOCK, 2 s window.
+
+attack      runs   detected   median    max      notes
+syn_flood   3      3          2.68      3.22
+udp_flood   8      7          3.0       3.8      batch of 3: one MISS, 2 of 3 (3.43 max); repeat of 5: 5 of 5 (median 2.97, max 3.82)
+slowloris   8      8          2.2       6.3      batch of 3: 3 of 3 (median 2.23); separate 5 runs: 5 of 5 (median 2.24, max 6.32)
+port_scan   3      3          15.1      17.7     time is the scan tool's own duration
+
+Conclusion: with the retrained model all four attacks are still detected at the same speed as before the retrain
+(syn 2.7 s, udp 3.0 s, slowloris 2.2 s, scan 15 s). No slowdown, no systematic miss.
+
+UNEXPLAINED (kept on purpose): on the evening of 20 Dec the first retrained model caught slowloris only 1 of 3
+times (2 misses) in a batch run. The same training script and data (random_state=0) were used again on
+21 Dec and gave 8 of 8. The 20 Dec model file was lost (copy failed, 0 bytes), so its identity with the new one
+cannot be checked. Most likely cause: the conditions of that run (batch order, load), not the model. Not proven.
+One UDP MISS in the 21 Dec batch is also unexplained (the same kind of one-off miss as the invalid UDP run on
+19 Dec); it did not recur in 5 repeats.
+
+Limits: 3 to 8 runs per attack, one VM. Slowloris and UDP misses of this kind occur about once in 8 to 16 runs,
+so the miss rate is not zero. Attack detection under a bad network (netem on the attacker) is NOT measured yet.
