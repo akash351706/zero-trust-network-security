@@ -1,0 +1,13 @@
+PART 9 - NORMAL USER ON A VERY BAD NETWORK, N1-RETRAINED MODEL (21 Dec 2026)
+
+Setup: N1-retrained model (trained with normal flows recorded under netem 100 ms / 5 percent loss only).
+Test: h3 (normal client) with tc netem delay 300 ms (jitter 60 ms), loss 20 percent. 40 curl requests, one per
+second, to the web server (timeout 5 s). Scorer running, 2 s window. This setting was NOT in the training data.
+
+Result (scorer_log.csv, 15 windows with h3 flows, about 40 s, about 20 flows in total):
+strong flows 0 in every window; highest flow score 0.202; Te 1.0; state ok in all windows. Never limited or blocked.
+Other hosts stayed ok.
+
+Limits: small sample (about 20 flows, one run, 40 s). Few flows complete per window because requests time out under
+20 percent loss, so the amount of evidence is low. Only plain web requests; no downloads or other traffic types
+under this setting. Attack detection under this heavier setting not measured. Single VM.
