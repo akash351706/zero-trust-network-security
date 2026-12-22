@@ -40,3 +40,10 @@ Limit: only 6 flows (each download is one long flow), one run.
 SUMMARY of the scan-fix model false-alarm checks: heavy lossy network (107 flows, max score 0.553, Te min 0.848),
 clean heavy small requests (922 flows, max 0.329, Te 1.0), big downloads (6 flows, max 0.096). No window was
 limited or blocked in any of them. Moderate netem (100 ms / 5 percent) and mixed traffic not re-measured.
+
+MODERATE BAD NETWORK, NORMAL USER, scan-fix model (22 Dec 2026): h3 with netem 100 ms (jitter 20 ms) / 5 percent
+loss, 90 requests, scorer running. scorer_log.csv for h3 over the last 3 minutes: 79 windows, 38 flows, lowest
+Te 1.0, highest flow score 0.111, 0 windows not ok. The N1 baseline (clean-trained model, same netem, 19-20 Dec)
+had Te 0.45 to 0.61 and state limited, highest flow score 0.977.
+Limit: one run, 38 flows. With this the false-alarm checks of the scan-fix model cover: clean heavy small requests,
+big downloads, moderate lossy network and heavy lossy network. Mixed traffic and other loss levels not measured.
