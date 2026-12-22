@@ -25,3 +25,10 @@ Limits: 5 attack runs each; 107 normal flows in one run at one netem setting; di
 and new model tests, so the score change is indicative only. NOT yet re-measured with the new model: normal users
 on a clean network, on the moderate netem (100 ms / 5 percent), and heavy normal traffic (many small requests, big
 downloads).
+
+CLEAN-NETWORK HEAVY NORMAL TRAFFIC with the scan-fix model (22 Dec 2026): h1 loop of small curl requests
+(up to 3000, about 1 minute used), no netem, scorer running. scorer_log.csv for h1 over the last 3 minutes:
+82 windows, 922 flows, lowest Te 1.0, highest flow score 0.329, 0 windows not ok (never limited or blocked).
+With the earlier model the same kind of test gave highest score 0.369, Te 1.0. No worsening seen.
+Limits: one run, about 1 minute of loop, window count includes idle windows. Not yet re-measured with the new
+model: big downloads, moderate netem (100 ms / 5 percent) normal user, mixed traffic.
