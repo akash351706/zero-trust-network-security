@@ -47,3 +47,15 @@ Te 1.0, highest flow score 0.111, 0 windows not ok. The N1 baseline (clean-train
 had Te 0.45 to 0.61 and state limited, highest flow score 0.977.
 Limit: one run, 38 flows. With this the false-alarm checks of the scan-fix model cover: clean heavy small requests,
 big downloads, moderate lossy network and heavy lossy network. Mixed traffic and other loss levels not measured.
+
+REPEAT OF THE HEAVY-NETEM ATTACK TEST with the scan-fix model (22 Dec 2026, attacker netem 300 ms / 20 percent loss,
+harness, 10 runs each):
+attack      detected   median_s   max_s    decision median / max
+port_scan   9 of 10    17.04      18.64    16.98 / 18.64
+slowloris   10 of 10   3.35       6.21     3.10 / 6.17
+syn_flood   10 of 10   2.82       6.12     2.72 / 6.11
+udp_flood   10 of 10   3.30       3.76     3.22 / 3.77
+Port scans over both tests after the fix: 14 of 15 detected (first test 5 of 5, this repeat 9 of 10). The scan fix
+reduced the miss rate (before the fix 3 of 5) but did not remove it; one miss in 15 scans is possible. The miss was
+not examined. Floods and slowloris: 25 of 25 detected over the two tests.
+Limits: scan training flows were recorded under the same netem setting as the test; one VM; one heavy setting.
