@@ -32,3 +32,11 @@ CLEAN-NETWORK HEAVY NORMAL TRAFFIC with the scan-fix model (22 Dec 2026): h1 loo
 With the earlier model the same kind of test gave highest score 0.369, Te 1.0. No worsening seen.
 Limits: one run, about 1 minute of loop, window count includes idle windows. Not yet re-measured with the new
 model: big downloads, moderate netem (100 ms / 5 percent) normal user, mixed traffic.
+
+BIG-FILE DOWNLOAD with the scan-fix model (22 Dec 2026): h3 downloaded the 30 MB file 6 times from port 8080,
+no netem, scorer running. scorer_log.csv for h3 over the last 3 minutes: 70 windows, 6 flows, lowest Te 1.0,
+highest flow score 0.096, 0 windows not ok. Not limited or blocked.
+Limit: only 6 flows (each download is one long flow), one run.
+SUMMARY of the scan-fix model false-alarm checks: heavy lossy network (107 flows, max score 0.553, Te min 0.848),
+clean heavy small requests (922 flows, max 0.329, Te 1.0), big downloads (6 flows, max 0.096). No window was
+limited or blocked in any of them. Moderate netem (100 ms / 5 percent) and mixed traffic not re-measured.
