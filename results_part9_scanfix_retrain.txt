@@ -1,0 +1,27 @@
+﻿PART 9 - PORT-SCAN FIX BY RETRAINING UNDER HEAVY NETEM (22 Dec 2026)
+
+Problem (21 Dec): under attacker netem 300 ms / 20 percent loss, port scans were detected only 3 of 5 times.
+Fix: recorded 314 attack flows (the harness scan nmap -sS -p 1-2000 -T4, 4 scans) from h1 under that netem and
+56 normal flows from h3 under the same netem, then retrained train_live_model2.py (same settings, random_state 0).
+Held-out part of the recordings: scan flows 95, scores 0.92 to 0.999; heavy-netem normal flows 17, mean 0.082 but
+max 0.906. Overall false alarm at 0.5: 0.0007, recall 1.0 (optimistic, same recordings).
+
+ATTACK TEST after retrain (attacker netem 300 ms / 20 percent loss, harness, 5 runs each):
+attack      detected   median_s   max_s    (before retrain: detected, median, max)
+port_scan   5 of 5     16.62      18.97    (3 of 5, 17.26, 19.33)
+syn_flood   5 of 5     2.82       2.93     (5 of 5, 5.60, 50.07)
+udp_flood   5 of 5     2.91       3.65     (5 of 5, 3.21, 7.65)
+slowloris   5 of 5     4.40       6.45     (5 of 5, 4.23, 4.34)
+The scan miss is gone. The scan flows were recorded under the same netem as the test, so this is partly
+in-distribution. The SYN and UDP change was not trained for and is not explained (may be run variation).
+
+FALSE-ALARM TEST after retrain: normal user h3 with netem 300 ms / 20 percent loss, 90 requests, scorer running.
+scorer_log.csv for h3 from the start of the test: 178 windows, 107 flows, 0 windows not ok (never limited or
+blocked), highest flow score 0.553, lowest Te 0.848 (limit threshold 0.7). With the earlier model, same netem:
+20 flows, highest score 0.202, Te 1.0. So the new model scores lossy normal traffic higher; the safety margin to
+the limit threshold is smaller but not crossed.
+
+Limits: 5 attack runs each; 107 normal flows in one run at one netem setting; different sample sizes between old
+and new model tests, so the score change is indicative only. NOT yet re-measured with the new model: normal users
+on a clean network, on the moderate netem (100 ms / 5 percent), and heavy normal traffic (many small requests, big
+downloads).
