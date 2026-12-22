@@ -168,3 +168,31 @@ Source: results\_part7\_policy.txt
 | Controller crashes | Normal traffic also stops (single point of failure). It recovers by itself within about 15 s when the controller restarts. | results_part7_resilience_controller_crash.txt |
 
 Not yet tested: switch restart, a block that is active during a controller restart, two failures at once.
+
+## 9. Robustness under a bad network (netem on the live testbed, 21-22 Dec 2026)
+
+Why: a model trained only on a clean network wrongly limited a normal user on a lossy network (false-alarm problem),
+and attacks from a lossy network may look different. Netem (delay and loss) was applied to one host at a time.
+
+Detection time (seconds, attack start to first RATELIMIT or BLOCK, median; detected runs out of runs):
+
+| Attacker network | syn_flood | udp_flood | slowloris | port_scan |
+|---|---|---|---|---|
+| clean (retrained model) | 2.7 (3/3) | 3.0 (7/8) | 2.2 (8/8) | 15.1 (3/3) |
+| 100 ms, 5 percent loss | 2.9 (13/13) | 3.1 (5/5) | 4.3 (5/5) | 15.6 (5/5) |
+| 300 ms, 20 percent loss, before scan fix | 5.6 (5/5) | 3.2 (5/5) | 4.2 (5/5) | 17.3 (3/5) |
+| 300 ms, 20 percent loss, after scan fix | 2.8 (5/5) | 2.9 (5/5) | 4.4 (5/5) | 16.6 (5/5) |
+
+Finding 1: the clean-trained model limited a normal user on 100 ms / 5 percent loss (Te 0.45 to 0.61, one strong flow).
+Finding 2: retraining with normal flows recorded under netem removed that false alarm (see results_part9_*.txt).
+Finding 3: under 300 ms / 20 percent loss, port scans were missed 2 of 5 times; recording scan and normal flows under
+that network and retraining fixed it (5 of 5). The scans used for training were recorded under the same network
+setting as the test, so this is partlyin-distribution.
+
+Normal-user false alarms with the final model (windows limited or blocked, highest flow score):
+clean heavy small requests 0 (0.329); big downloads 0 (0.096); 100 ms / 5 percent 0 (0.111); 300 ms / 20 percent 0
+(0.553, lowest Te 0.848, limit threshold 0.7, so the margin is smaller than before).
+
+Open limits: 3 to 13 runs per cell, one VM, netem is a simulation of a bad network, one unexplained 17 s SYN
+outlier, one unexplained UDP miss (not repeated), slowloris is about 2 s slower under delay and loss, mixed traffic
+and other loss levels not measured. Files: results_part9_*.txt.
