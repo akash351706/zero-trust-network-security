@@ -1,0 +1,21 @@
+﻿PART 10 - N1 CALIBRATION CHECK ON HELD-OUT NORMAL TRAFFIC (23 Dec 2026)
+
+Model: scan-fix live_model.joblib (trained before these recordings, so these flows are held out).
+Data: normal curl loop from h3 to the web server, recorded with record_live.py under three network conditions:
+clean (Benign-114734, 297 flows), moderate netem 100 ms/20 ms/5% (Benign-115415, 261 flows),
+heavy netem 300 ms/60 ms/20% (Benign-120055, 312 flows). Script: n1_calibration.py (flow-level score p_attack).
+
+condition | n | mean | max | q95 | q99 | conformal thr a=0.05 | a=0.01 | share over 0.5 | share over 0.9
+clean | 297 | 0.005 | 0.322 | 0.000 | 0.162 | 0.000 | 0.322 | 0.000 | 0.000
+moderate | 261 | 0.008 | 0.174 | 0.082 | 0.145 | 0.082 | 0.148 | 0.000 | 0.000
+heavy | 312 | 0.029 | 0.220 | 0.111 | 0.217 | 0.111 | 0.220 | 0.000 | 0.000
+
+Reading: no held-out normal flow scored above 0.5 in any condition, so the current model already gives no false
+alarms at the 0.5 flow threshold on this traffic. Scores rise slightly with a worse network. Attack flows score about
+0.9 to 1.0 (earlier results), so a condition-dependent threshold between 0.2 and 0.5 would not change detection.
+What N1 can add is a stated per-condition guarantee (for example: 99% of normal flows score below 0.32 clean,
+0.15 moderate, 0.22 heavy on this traffic), not a fix for false alarms.
+
+Limits: one traffic type (small curl loop, host h3 only); 261 to 312 flows per condition so the 1% threshold rests
+on the top 3 flows; flows from one loop are not independent so the conformal guarantee is approximate; flow level,
+not window level; the live scorer cannot yet tell which network condition applies (not built).
