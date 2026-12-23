@@ -13,7 +13,7 @@ that stops attacking should come back, but not at once. Measured: recovery from 
 ## 2. Block needs evidence, not just a low score
 A host is blocked only if Te < 0.4 AND at least 3 confident-bad flows (probability >= 0.9) were seen in the last 20 windows.
 Rate limiting (1000 kbps) starts at Te < 0.7. Release path: blocked, then unblock plus rate limit at Te >= 0.6, then free at
-Te >= 0.7. Why the evidence gate: a low score alone produced false positives in the ablation [RESULTS.md, ablation table].
+Te >= 0.7. Why the evidence gate: one low score should not block a host. Not measured: the benefit of the gate on its own (ablation rows 1 and 2 are not yet measured live [RESULTS.md section 6]). Measured: before Fix 1 a normal host under heavy load was rate-limited for 132 s or more, after Fix 1 for 0 s [RESULTS.md section 6].
 
 ## 3. The block lives in the switch, not in the controller
 The block is an OpenFlow rule (priority 100, match ip and nw_src, action drop). Measured during a SYN flood: the rule dropped
@@ -53,3 +53,4 @@ deployment. These are ideas only.
 ## Limits that apply to everything above
 One virtual machine, a simulated network (Mininet and netem), small samples (3 to 15 runs per cell), one traffic type for normal
 users, results from 20 to 23 Dec 2026.
+
