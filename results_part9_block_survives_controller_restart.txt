@@ -1,0 +1,17 @@
+﻿PART 9 - DOES A BLOCK SURVIVE A CONTROLLER RESTART? (23 Dec 2026)
+
+Setup: scan-fix model, scorer running. SYN flood from h1 until blocked, flood stopped, then the controller
+process was stopped (Ctrl+C) and started again while h1 was blocked; the switch reconnected ("switch 1 connected").
+
+Test 1 (slow, about 2 minutes between block and check): h1 curl 000 (blocked), controller restart, then h1 curl 200.
+This was NOT caused by the restart: the scorer log shows h1 Te recovering to 0.61 and the scorer then sent
+RATELIMIT (state limited), which is the normal recovery path (block, then rate limit, then free).
+Test 2 (fast repeat): flood, h1 curl 000, controller restart, h1 curl 000 about 15 s after the restart, scorer
+showed h1 blocked with Te 0.58 to 0.60, then limited at Te 0.61 (11:39:53).
+
+Result: the block survived the controller restart in this test; h1 was released only by the normal trust recovery.
+Combined with the earlier test (controller down, normal traffic also stops, recovers about 15 s after restart),
+a controller restart is a short outage for everyone but does not free a blocked attacker.
+
+Limits: one fast test; the check was about 15 s after the restart; whether the block is kept by the switch flow
+table or re-installed by the controller from its state was not examined; switch (Open vSwitch) restart not tested.
