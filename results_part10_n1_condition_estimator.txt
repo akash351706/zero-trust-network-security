@@ -1,0 +1,18 @@
+﻿PART 10 - CAN A HOST'S NETWORK CONDITION BE ESTIMATED LIVE? (23 Dec 2026, offline, read-only)
+
+Method (n1_condition_estimator.py): rolling median of Max Packet Length over the last 5 flows of the three held-out
+batches (clean, moderate, heavy). Cut points fitted on the first half of each batch, tested on the second half.
+
+Result: cuts 4579 (clean/moderate) and 2896 (moderate/heavy). Second halves: clean 147/147 correct, heavy 154/154
+correct, moderate 0/129 correct (all called heavy). Overall 0.700.
+
+Why: the first half of the heavy batch had a median of 2896, the same as moderate, while the whole heavy batch has
+a median of 590.5, so the heavy recording is not uniform over time (cause not examined). Max Packet Length takes
+values that are multiples of 1448 (7240, 2896), which fits a capture/offload effect of the virtual network.
+
+Conclusion: on this testbed only clean versus degraded network can be told apart reliably from this one feature;
+moderate versus heavy cannot. No live condition estimator was built and no threshold was changed.
+N1 is therefore delivered in its reduced form: the per-condition calibration table (results_part10_n1_calibration_heldout.txt)
+and this condition-signal finding. Cut points were not tuned on the test data on purpose.
+
+Limits: one feature only; one traffic type; three fixed netem settings; first half / second half is the only split.
