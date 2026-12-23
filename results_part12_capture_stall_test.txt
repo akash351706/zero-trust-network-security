@@ -13,3 +13,16 @@ READING (not proven)
   Untested explanation: CPU starvation of the two-core VM at flood onset.
 - Earlier data (22 Dec) had stalls up to 57 s; in this session the worst was 9.4 s. The cause of the larger stalls is still not explained.
 - One session, 30 runs. No fix has been tested yet.
+NICE TEST (23 Dec 2026, VM): latency_harness_nice.py = same harness, but tcpdump runs with nice -n -15.
+SYN flood only, 30 runs, 2 s window.
+- 29 of 30 detected, median 2.89 s, max of the detected runs 3.99 s (decision_s median 2.75 s, max 3.82 s).
+- 47 windows; 5 were slow (capture above 3 s, read above 3 s or score above 1 s); longest capture 37.36 s.
+  Same harness without priority (see results_part12_capture_stall_test.txt): 9 slow windows of 49, longest capture 8.72 s.
+- The missed run: first window capture took 37.36 s with 0 flows seen; when capture ended the attack tool had already
+  exited (exit code 124 after its 15 s limit). So this miss is a capture stall, not a model failure.
+  A flood that keeps running would be detected late, not missed.
+READING
+- Higher priority for tcpdump did NOT remove the stalls. The idea that tcpdump is starved of CPU is not supported.
+- Still untested: kernel or network-stack load at the start of the flood, or a short pause of the whole VM.
+- One session per condition, 30 runs each; the unprioritised run was not repeated right before this one,
+  so an order effect cannot be excluded. No fix is claimed.
