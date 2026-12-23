@@ -1,0 +1,15 @@
+﻿CAPTURE STALL TEST (23 Dec 2026, VM)
+A. Isolated capture loop, scorer stopped, same tcpdump/timeout flags as live_scorer.capture (capture_stall_test.py, capture_stall_log.csv):
+- idle: 150 windows, total median 2.05 s, max 2.71 s, none over 3 s.
+- flood (SYN flood from h1 already running): 100 windows, median 2.05 s, max 2.50 s, none over 3 s.
+  The s1-eth1 capture exited after a median of 0.07 s (5000-packet cap reached, return code 0), so the flood was on.
+B. Full harness, SYN flood only, 30 runs (latency_harness.py syn_flood runs=30 debug):
+- 30 of 30 detected, median 3.01 s, max 9.36 s (decision_s median 2.89 s, max 9.37 s), clock jump 0.0 s.
+- 49 windows; 9 had capture or read above 3 s: capture 8.21, 3.04, 5.08, 3.02, 3.01, 8.72, 4.47, 3.07 s and one read of 5.94 s.
+  7 of the 9 were window 1 (first window after the attack tool starts); 7 of 30 runs had a slow first window.
+- Capture values of 3.01 to 3.07 s match timeout -k 1: tcpdump did not exit within 1 s after SIGINT and was killed at 3 s.
+READING (not proven)
+- No stall in 250 windows when the flood was already running; stalls appear around the start of the flood.
+  Untested explanation: CPU starvation of the two-core VM at flood onset.
+- Earlier data (22 Dec) had stalls up to 57 s; in this session the worst was 9.4 s. The cause of the larger stalls is still not explained.
+- One session, 30 runs. No fix has been tested yet.
