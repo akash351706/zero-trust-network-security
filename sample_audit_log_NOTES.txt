@@ -1,0 +1,14 @@
+﻿SAMPLE AUDIT LOG (sample_audit_log.jsonl)
+One real excerpt, unedited, from the test session of 23 Dec 2026 (12:23 to 12:27 IST). IPs are private lab addresses.
+Every enforcement action of the controller is one JSON line:
+  t       Unix time (seconds)
+  action  RATELIMIT, UNLIMIT, BLOCK or UNBLOCK
+  ip      source the action applies to
+  reason  Te=... is the entity trust at that moment; "scorer start reset" and "engine" are internal clean-up lines
+  kbps, meter  only for RATELIMIT: the limit and the switch meter number
+What this excerpt shows (host 10.0.0.1 = the attacker during a SYN flood):
+  12:23:38  scorer start: UNBLOCK and UNLIMIT written for all three hosts (6 lines)
+  12:24:38  RATELIMIT 1000 kbps at Te=0.62, then UNLIMIT (replaced by the block) and BLOCK at Te=0.38, 0.022 s later
+  12:26:50  UNBLOCK at Te=0.61, 131.5 s after the block, then RATELIMIT again at Te=0.61 (recovery step)
+Limits: one session only. In this session the block came about 12 s after the flood started (the usual is about 3 s);
+see results_part11_resources_flood.txt. The full audit_log.jsonl is not in the repository.
