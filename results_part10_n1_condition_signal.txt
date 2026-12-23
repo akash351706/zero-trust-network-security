@@ -1,0 +1,22 @@
+﻿PART 10 - CAN THE SCORER TELL THE NETWORK CONDITION? (23 Dec 2026, offline, read-only)
+
+Data: the three held-out normal batches (clean 297, moderate 261, heavy 312 flows). Method: for each of the 79
+features, separation between clean and heavy = |2*(AUC-0.5)| (0 none, 1 perfect); script n1_condition_signal.py.
+
+Top features (separation | median clean | median moderate | median heavy):
+0.94 Flow Bytes/s | 3.945e6 | 4.676e4 | 665.8
+0.94 Packet Length Variance | 4.293e6 | 1.485e6 | 1.395e5
+0.94 Packet Length Std | 2072 | 1218 | 264.1
+0.94 Max Packet Length | 7240 | 2896 | 590.5
+0.94 Bwd Packet Length Std | 2919 | 1415 | 0
+0.93 Bwd Packet Length Max | 7240 | 2896 | 590.5
+0.87 Fwd Header Length (and .1) | 232 | 168 | 100
+
+Reading: the network condition can be told apart on this testbed, and the moderate network lies between clean and heavy
+for every top feature, so a three-level estimate (clean / moderate / heavy) per host looks possible.
+
+Limits: the large packet sizes on the clean network (7240) look like capture/offload effects of the virtual network
+(not a general property of a good network), so the signal may not carry over to a real network; one traffic type;
+three fixed netem settings only; a host could imitate a bad network to get a looser threshold (here the thresholds
+are only 0.15 to 0.32 while attacks score about 0.9 to 1.0, so this is not exploitable on this data); the signal
+is not yet used in the live scorer.
