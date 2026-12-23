@@ -1,0 +1,51 @@
+﻿SYN/UDP runs with a decision: 179; slower than 10 s: 11
+
+--- syn_flood  decision at 57.4 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 57.38  56.74    0.61     0.03   0.67           0.0         1667      1667       1667 blocked
+
+--- syn_flood  decision at 53.3 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 53.34  52.63    0.66     0.05   0.22           0.0         1667      1667       1667 blocked
+
+--- syn_flood  decision at 50.5 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 50.47  49.85    0.58     0.04   0.14           0.0         1639      1639       1639 blocked
+
+Spearman correlation with read_s (flood windows): {'total_flows': np.float64(0.58), 'load1': np.float64(0.31), 'h1_pcap_bytes': np.float64(-0.12)}
+read_s above 3 s: 35 of 321 windows;  score_s above 1 s: 6
+largest |clock_skew_s| in flood windows: 0.0
+windows: 945;  capture longer than 3 s: 33 (3.5%)
+
+by attack (count of slow-capture windows / all windows):
+           slow  all
+attack              
+port_scan     7  465
+slowloris     6  159
+syn_flood    15  194
+udp_flood     5  127
+
+which window number inside the run (slow-capture windows):
+win
+1     15
+2      5
+3      1
+4      1
+5      4
+6      3
+7      1
+8      1
+10     1
+11     1
+
+slowest 8 capture times (s): [56.7, 52.6, 49.8, 47.1, 46.2, 40.0, 28.9, 20.6]
+flows in slow-capture windows (median): 1639.0   in normal windows: 26.0
+
+NOTES AND LIMITS (written 23 Dec 2026)
+- The slow runs (SYN decision at 50 to 57 s) have normal read time (about 0.6 s), normal score time, low VM load (load1 0.14 to 0.67) and no clock jump.
+  The delay is in the capture step: cap_s was 49.8 to 56.7 s instead of about 2 s.
+- 33 of 945 windows (3.5%) have cap_s above 3 s, in all four attack types (SYN 15/194, port scan 7/465, slowloris 6/159, UDP 5/127). Not only window 1.
+- Effect: while a capture stalls the scorer is blind. In these runs the block still came in the next scored window, so the cost is detection delay, not a missed attack.
+- CAUSE NOT FOUND. Untested ideas: delayed start or exit of the tcpdump/timeout processes in the VM, or a short VM stall.
+  The flow count in the slow windows cannot be used as evidence about capture duration, because capture is capped at 5000 packets per interface.
+- Next test (needs the VM): run the capture loop alone for many windows, once idle and once under a flood, and log start and exit time of every tcpdump process.
