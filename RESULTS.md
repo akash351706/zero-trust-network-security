@@ -196,3 +196,31 @@ clean heavy small requests 0 (0.329); big downloads 0 (0.096); 100 ms / 5 percen
 Open limits: 3 to 13 runs per cell, one VM, netem is a simulation of a bad network, one unexplained 17 s SYN
 outlier, one unexplained UDP miss (not repeated), slowloris is about 2 s slower under delay and loss, mixed traffic
 and other loss levels not measured. Files: results_part9_*.txt.
+
+## 10. N1 in reduced form: calibration under network conditions (23 Dec 2026)
+
+Held-out normal traffic (flows never used for training) was recorded under three network conditions and scored with the
+current model. No flow scored above 0.5 in any condition.
+
+| Condition | Flows | Mean score | Max score | 99% conformal threshold |
+|---|---|---|---|---|
+| clean | 297 | 0.005 | 0.322 | 0.322 |
+| moderate (100 ms, 5% loss) | 261 | 0.008 | 0.174 | 0.148 |
+| heavy (300 ms, 20% loss) | 312 | 0.029 | 0.220 | 0.220 |
+
+Only clean versus degraded network could be told apart reliably from one feature (second-half test: clean 147/147, heavy
+154/154, moderate 0/129). A condition-dependent threshold was therefore not built; the thresholds differ little while
+attacks score about 0.9 to 1.0. Limits: one traffic type, 261 to 312 flows per condition, flow level, testbed capture effects
+(packet sizes are multiples of 1448). Files: results_part10_*.txt, n1_calibration.py, n1_condition_signal.py, n1_condition_estimator.py.
+
+## 11. Cost and restarts (23 Dec 2026)
+
+- SYN flood cost: controller about 87% of one core on average (62 to 98%), scorer up to 96%; memory about 61 MB (controller)
+  and181 MB (scorer); idle 0 to 1% (results_part11_resources_flood.txt). One run, VM saturated.
+- The block is a switch rule (priority 100, nw_src, drop): about 299,000 to 375,000 packets/s dropped, and the controller
+  table-miss counter did not grow after the block (results_part11_block_rule_in_switch.txt). The controller stayed busy
+  about 35 s after the block and one block took about 12 s; cause not tested.
+- A block survived a controller restart (one test); a controller restart is about a 15 s outage for all hosts
+  (results_part9_block_survives_controller_restart.txt).
+- A scorer restart during a flood re-blocked the attacker in the first window (results_part9_scorer_restart_during_attack.txt).
+- Not tested: switch (Open vSwitch) restart, packet-in backlog hypothesis.
