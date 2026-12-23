@@ -1,0 +1,37 @@
+﻿runs in windows file: 297  rows in runs file: 305  unique runs there: 305
+runs with a decision window: 292 of 297
+my decision time vs file decision_s: max abs diff 0.0 s
+
+MEASURED time to decision (s) per attack and window length
+                    count    50%    95%    max
+attack    window_s                            
+port_scan 2          54.0  15.09  18.96  25.36
+slowloris 2          59.0   2.09   6.22  10.49
+syn_flood 2         109.0   2.77  21.96  57.38
+udp_flood 2          70.0   3.22  11.46  29.86
+
+read_s  = 0.081 + 0.329 ms/flow * flows   (residual sd 0.84 s)
+score_s = 0.045 + 0.044 ms/flow * flows
+
+PREDICTION CHECK (fit on odd runs, test on even runs, window 2 s, uses the observed flow counts)
+           runs  median_measured  median_predicted  median_abs_err  max_abs_err
+attack                                                                         
+port_scan    27            15.03             15.17            0.34         4.62
+slowloris    30             2.09              2.09            0.04         4.17
+syn_flood    54             2.78              2.62            0.12        50.72
+udp_flood    35             3.21              3.72            0.49        20.60
+
+Limits: the model takes the number of windows k and the flow counts as given; it does not predict k.
+
+NOTES AND LIMITS (written 23 Dec 2026)
+- Model used: the scorer loop is sequential (capture, read, score, capture again), so no queue builds up.
+  Time to decision = sum of the cycle times (window + read + score) of the windows until the first limited/blocked state.
+  This is NOT the M/G/1 queue named in the plan: M/G/1 needs a queue and this loop has none. Deviation recorded on purpose.
+- Only runs with a 2 s window are analysed (the windows file has no 1 s runs).
+- 297 runs have window data; 292 of them reached limited/blocked. The runs file has 305 rows; 8 of them have no window data.
+- Run numbers repeat across harness sessions, so a run is identified by (attack, window_s, t0). A first version that used the run number alone mixed sessions and gave wrong errors; it was fixed.
+- Read time depends only weakly on flow count (residual sd 0.84 s), so most of the read-time spread is not explained by load.
+- Prediction check: fit on odd runs, test on even runs. Typical runs are predicted well (median error 0.04 to 0.49 s).
+  Slow runs are NOT predicted (max error 50.7 s SYN, 20.6 s UDP). These match the earlier unexplained slow cases. Cause not found.
+- The model takes the number of windows k and the flow counts as given. It does not predict k.
+- Port scan median 15.1 s to decision: the reason is not analysed here.
