@@ -1,0 +1,21 @@
+﻿PART 11 - WHAT THE BLOCK RULE DOES INSIDE THE SWITCH (23 Dec 2026, read-only checks)
+
+Setup: SYN flood from h1 until blocked (scorer showed 10.0.0.1 Te 0.00 state blocked), then
+"ovs-ofctl -O OpenFlow13 dump-flows s1" twice, 5 s apart; the whole check was done twice, about 55 s apart, with the
+flood still running.
+
+Block rule: priority=100, ip, nw_src=10.0.0.1, actions=drop.
+Check 1 (rule age 65.7 s to 71.0 s): n_packets 13,206,623 then 14,815,600 (+1,608,977 in 5.38 s, about 299,000 packets/s).
+Check 2 (rule age 120.9 s to 126.0 s): n_packets 25,496,078 then 27,398,484 (+1,902,406 in 5.07 s, about 375,000 packets/s).
+Packets are 54 bytes each (about 16 to 20 MB/s).
+Table-miss rule (priority 0, actions=CONTROLLER): n_packets 347,989 in both dumps of check 1 and 347,991 in both dumps of
+check 2 (+0 within each check, +2 over the 55 s between them), so after the block practically no flood packets reached
+the controller.
+
+Reading: the block is enforced inside the switch and takes the flood off the controller. The earlier run (Part 11
+resources) showed the controller still at 76 to 98 % CPU for about 35 s after the block, and a block delay of about 12 s.
+Possible explanation (NOT tested): a backlog of packet-in messages queued before the block, and block commands being read
+by a saturated controller. A test would be to count packet-in messages in the controller before and after the block.
+
+Limits: two checks in one run, one flood type; 5 s windows; the packet-in backlog hypothesis was not tested;
+the delay of the block command was not measured separately.
