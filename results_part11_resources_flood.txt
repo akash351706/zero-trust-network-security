@@ -1,0 +1,22 @@
+﻿PART 11 - CONTROLLER AND SCORER CPU/MEMORY DURING A SYN FLOOD (23 Dec 2026)
+
+Setup: scan-fix model; controller (os_ken, PID 5337) and scorer (PID 19164) sampled with top every 2 s for 90 s
+(raw file: results_part11_resources_flood_raw.txt). SYN flood from h1 (hping3 --flood, port 80) from about 12:24:26
+to about 12:25:14. Per-process CPU is per core.
+
+Idle (12:23:51 to 12:24:25): controller 0 to 1 %, scorer 0 to 1 %.
+During the flood (20 samples): controller 62 to 98 %, average about 87 %; scorer up to 96 %, average about 57 %
+(some samples show 0.0 %, cause not examined).
+After the flood (from 12:25:17): controller and scorer 0 to 0.5 %.
+Memory at the end of the run: controller RES 62,260 KiB (about 61 MB); scorer RES 185,388 KiB (about 181 MB).
+
+Blocking: the scorer audit log shows RATELIMIT, UNLIMIT and BLOCK for 10.0.0.1 at about 12:24:39 (Te 0.62 then 0.38),
+about 12 s after the flood started (estimated from clock times, +/- 2 s). Earlier tests gave a median of about 3 s.
+The scorer had been started about 50 s before the flood and the VM was saturated; the cause was not examined.
+
+Findings: (1) a SYN flood keeps the controller at about one full core; (2) the controller stayed at 76 to 98 % for about
+35 s after the block, which is NOT explained (whether blocked packets still reach the controller was not checked);
+(3) the scorer cost is capture and flow building, not the model.
+
+Limits: one run; 2 s sampling with some missing samples (the VM could not run top on time, so the machine was at its limit);
+number of virtual CPUs not recorded; memory measured only at the end, no idle baseline; one flood type.
