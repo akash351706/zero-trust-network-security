@@ -1,0 +1,14 @@
+﻿PART 9 - SCORER RESTART DURING AN ONGOING ATTACK (23 Dec 2026)
+
+Setup: scan-fix model. SYN flood from h1 (hping3 --flood, port 80) until h1 was blocked (Te 0.00, state blocked).
+The flood was left running and the scorer was stopped (Ctrl+C) and started again (live_scorer.py).
+
+Result: in the first window after the restart (11:43:35, 5000 flows, mean score 1.00) the scorer sent
+BLOCK 10.0.0.1 again. h1 stayed blocked in the following windows (11:43:40 and 11:43:46) while the flood continued.
+h2 and h3 stayed ok (Te 1.00). Re-detection after a scorer restart took about one window (a few seconds) in this test.
+
+Not explained: h1 already showed Te 0.00 in the first window after the restart. It is not known if the scorer kept
+its old trust value or if one window of 5000 flows was enough to bring Te to 0.
+
+Limits: one test, SYN flood only, no photo or log of the exact second the scorer started, other attack types and
+a restart during a slow attack (slowloris, scan) were not tested.
