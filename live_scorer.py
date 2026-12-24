@@ -45,7 +45,9 @@ def read_flows(files):
 
 def score(bundle, df):
     X = df[bundle["features"]].replace([np.inf, -np.inf], np.nan).fillna(0).astype("float32")
-    return bundle["model"].set_params(n_jobs=1).predict_proba(X)[:, 1]
+    p = bundle["model"].set_params(n_jobs=1).predict_proba(X)[:, 1]
+    cal = bundle.get("calibrator")          # Task 2c: calibrated p if the model file has one
+    return cal.predict(p) if cal is not None else p
 
 
 def process_window(bundle, engine, df):
