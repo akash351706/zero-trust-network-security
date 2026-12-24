@@ -1,0 +1,3 @@
+limit,ta,tb,formula_trust,formula_gate,formula_f_star,search_best,pattern_len,pattern_attacks,sim_first_block
+never blocked (trust >= 0.4 or gate shut),0.01,1.0,0.125,0.1,0.125,0.1404,114,16,
+never rate-limited (trust >= 0.7),0.01,1.0,0.037,0.0,0.037,0.037,162,6,n/a

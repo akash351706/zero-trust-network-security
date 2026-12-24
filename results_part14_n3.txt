@@ -1,0 +1,26 @@
+PART 14 - N3 EVASION LIMIT (Task 1)    date: 24 Dec 2026
+Tool: n3_frontier.py (formula + exact simulation + pattern search). Tests: 4 plan cases + real engine, all pass.
+
+Definition: a "flow" = one score fed to the engine (not a packet).
+Engine: lam 0.85 down / 0.98 up, BLOCK if Te<0.4 AND gate (>=3 flows with p>=0.9 in last 20), RATELIMIT if Te<0.7.
+
+A. Plan example scores (attack 0.1, benign 0.95, start 0.8)
+   never blocked: formula 14.29%, search best 16.46% (13 attacks in 79 flows)
+   never rate-limited: formula 3.45%, search best 3.51%
+   Note: the formula is a lower bound; the search found a slightly higher share. Report the search value.
+
+B. Real scores measured on held-out live flows (n3_pdist.csv)
+   Attack runs (5): median p 0.99-1.0; share p>=0.9 is 0.989-1.0; share 0.5-0.9 at most 1.1%; none below 0.5.
+   Benign runs (11): median p 0-0.014; no flow at or above 0.5 except 5.9% in 0.5-0.9 in one 17-flow run.
+   Stand-in scores used: attack trust 0.01 (p=0.99), benign trust 1.0.
+   never blocked: formula 12.50%, search best 14.04% (16 attacks in 114 flows)
+   never rate-limited: formula 3.70%, search best 3.70% (6 attacks in 162 flows)
+
+C. Findings and limits (stated, not tuned)
+   - An attacker whose flows are at most ~14% of the engine-fed flows (in the worst pattern) is not blocked.
+   - A flow counts toward the gate only if p>=0.9. Flows with p in [0.5,0.9) are fed but never open the gate;
+     such an attacker would only be rate-limited. In the measured attack runs this affects at most 1.1% of flows.
+   - Flows with p<0.5 are not fed at all (an empty window gives one recovery step to trust 1.0).
+   - Scores come from one session per class on a 70% model, 5 attack runs and 11 benign runs. The slowloris windows
+     seen earlier had lower p; they are not separated here.
+   - Not yet tested live (that is Task 7).
