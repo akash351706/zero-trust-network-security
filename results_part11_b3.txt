@@ -1,0 +1,17 @@
+B3 baseline on CICIDS2017 (val 562,170 flows, test 563,863 flows)
+Isolation-Forest sigmoid range on test: min 0.579 max 0.680 (5-95 pct 0.580-0.643)
+AUROC test of attack score (1 - T): 0.9986   Brier of (1-T) as probability: 0.0573
+THR_A fixed 0.5: thr 0.50 | test F1 0.9925 | false-alarm rate 0.0014 | attack flagged 0.9906
+THR_B best on val only: thr 0.40 | test F1 0.9894 | false-alarm rate 0.0006 | attack flagged 0.9816
+Per traffic type, fraction flagged at THR_A (test):
+            fraction flagged   flows
+y                                   
+Benign                0.0014  453427
+DoS                   0.9898   49947
+DDoS                  0.9979   25505
+PortScan              0.9974   31661
+BruteForce            0.9895    2567
+WebAttack             0.9797     395
+Other                 0.0139     361
+Limits: D = 0 (no drift monitor in this data path); RF/IF trained on a class-capped train sample (40k per class); B3 is uncalibrated by definition.
+Done in 19 s

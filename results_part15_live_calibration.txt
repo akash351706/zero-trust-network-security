@@ -1,0 +1,7 @@
+flows 29813: train 20860 | cal 4474 | eval 4479
+conformal thresholds (calibrated scale): {0.05: {'ben': 0.0, 'att': 0.0}, 0.01: {'ben': 0.0, 'att': 0.0}}
+EVAL part (not used for fitting): raw ECE 0.0016 Brier 0.0001 | calibrated ECE 0.0001 Brier 0.0000
+alpha 0.05: target 0.95 | coverage 1.000 (benign 1.000, attack 1.000) | ambiguous 0.000 | empty 0.000
+alpha 0.01: target 0.99 | coverage 1.000 (benign 1.000, attack 1.000) | ambiguous 0.000 | empty 0.000
+Limits: one recording campaign; runs are not independent so coverage is approximate; eval part is the last 15% of each run (the same hosts and attack tools as training).
+saved live_model.joblib (with calibrator and conformal thresholds); old one kept as live_model_full.joblib

@@ -1,0 +1,15 @@
+fold 0: SKIPPED (train halves have classes [0]/[0, 4])
+fold 1: train 82,288 test 41,144 classes in test [0, 1] done (40 s)
+fold 2: train 123,432 test 41,143 classes in test [0, 1, 5, 6] done (71 s)
+fold 3: train 164,575 test 41,143 classes in test [0, 3, 6] done (282 s)
+fold 4: train 205,718 test 41,143 classes in test [0, 2, 3] done (528 s)
+fold 5: train 246,861 test 41,143 classes in test [0, 2] done (739 s)
+
+Pooled test rows 205,716; classes present: ['Benign', 'DoS', 'DDoS', 'PortScan', 'WebAttack', 'Other']
+macro-F1  RF+IF: 0.2040 | RF+IF+LSTM-AE: 0.3938 | delta +0.1897
+macro-F1 delta bootstrap 95% CI (500 reps over rows): [+0.1883, +0.1912]
+rare-class recall (BruteForce+WebAttack+Other pooled, 4172 rows) RF+IF 0.0000 | +LSTM-AE 0.0000 | delta +0.00 points | CI [+0.00, +0.00]
+RULE (a) macro-F1 CI excludes zero and positive: True | RULE (b) rare recall +3 points with CI > 0: False
+DECISION: KEEP the LSTM-AE
+Folds used: [1, 2, 3, 4, 5]; skipped: [(0, 'train halves have classes [0]/[0, 4]')]
+Limits: sampled and class-capped data; rows in a window are neighbours in the SAMPLE, not in real flow order; bootstrap resamples rows (flows are not independent); week-long data so early folds miss attack types; one seed.
