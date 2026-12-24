@@ -39,6 +39,14 @@ class ZTController(app_manager.OSKenApp):
     def audit(self, action, ip, **extra):
         rec = {"t": round(time.time(), 3), "action": action, "ip": ip}
         rec.update(extra)
+        for tok in str(extra.get("reason", "")).split():   # key=value evidence from the engine
+            if "=" in tok:
+                k, v = tok.split("=", 1)
+                try:
+                    v = float(v)
+                except ValueError:
+                    pass
+                rec.setdefault(k, v)
         with open(AUDIT_FILE, "a") as f:
             f.write(json.dumps(rec) + "\n")
         self.logger.info("AUDIT %s", rec)
