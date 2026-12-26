@@ -1,0 +1,43 @@
+TASK 3 - difficult normal traffic (all flows are labelled Benign)
+
+STEP 0 (gate): do some normal flows score high?  share of flows with p >= 0.5 / p >= 0.9, and max p, per type
+  admin   flows    410 | share p>=0.5: 0.0000 | share p>=0.9: 0.0000 | max p 0.255 | B3 flows flagged (1-T>=0.5): 0.0000
+  backup  flows    201 | share p>=0.5: 0.0000 | share p>=0.9: 0.0000 | max p 0.000 | B3 flows flagged (1-T>=0.5): 0.0000
+  flash   flows   8804 | share p>=0.5: 0.0000 | share p>=0.9: 0.0000 | max p 0.095 | B3 flows flagged (1-T>=0.5): 0.0000
+  noisy   flows    183 | share p>=0.5: 0.0000 | share p>=0.9: 0.0000 | max p 0.211 | B3 flows flagged (1-T>=0.5): 0.0000
+STEP 0 admin  : NOT TESTABLE - no normal flow scored p>=0.5, so the engine has nothing to help with
+STEP 0 backup : NOT TESTABLE - no normal flow scored p>=0.5, so the engine has nothing to help with
+STEP 0 flash  : NOT TESTABLE - no normal flow scored p>=0.5, so the engine has nothing to help with
+STEP 0 noisy  : NOT TESTABLE - no normal flow scored p>=0.5, so the engine has nothing to help with
+
+RUNS WITH A FALSE BLOCK / WITH ANY ACTION (rate limit or block), per type and variant
+type     runs |          full |        nogate |            B2 |            B3
+admin      10 |    0 / 0      |    0 / 0      |    0 / 0      |    0 / 0        (block / any action)
+backup     10 |    0 / 0      |    0 / 0      |    0 / 0      |    0 / 0        (block / any action)
+flash      10 |    0 / 0      |    0 / 0      |    0 / 0      |    0 / 0        (block / any action)
+noisy      10 |    0 / 0      |    0 / 0      |    0 / 0      |    0 / 0        (block / any action)
+
+False-block rate over runs with 95% Wilson interval
+  full    0/40 = 0.000  [0.000, 0.088]
+  nogate  0/40 = 0.000  [0.000, 0.088]
+  B2      0/40 = 0.000  [0.000, 0.088]
+  B3      0/40 = 0.000  [0.000, 0.088]
+
+False-block rate per type with 95% Wilson interval
+  admin   full 0/10 [0.00, 0.28] | nogate 0/10 [0.00, 0.28] | B2 0/10 [0.00, 0.28] | B3 0/10 [0.00, 0.28]
+  backup  full 0/10 [0.00, 0.28] | nogate 0/10 [0.00, 0.28] | B2 0/10 [0.00, 0.28] | B3 0/10 [0.00, 0.28]
+  flash   full 0/10 [0.00, 0.28] | nogate 0/10 [0.00, 0.28] | B2 0/10 [0.00, 0.28] | B3 0/10 [0.00, 0.28]
+  noisy   full 0/10 [0.00, 0.28] | nogate 0/10 [0.00, 0.28] | B2 0/10 [0.00, 0.28] | B3 0/10 [0.00, 0.28]
+
+Paired exact (sign) test of false blocks, full vs baseline, Holm-corrected across the traffic types (one family per baseline)
+  admin   full vs B2: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  admin   full vs B3: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  backup  full vs B2: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  backup  full vs B3: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  flash   full vs B2: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  flash   full vs B3: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  noisy   full vs B2: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+  noisy   full vs B3: baseline-only blocks 0, full-only blocks 0, p 1.0000, Holm-adjusted 1.0000
+
+PRE-SET VERDICT: NOT TESTABLE (no normal flow scored high)
+Limits: single VM, simple traffic tools, one network campaign; flows in a run are not independent; model trained on the same hosts/tools; B3 adapted to the live model (IF fitted on live benign flows); replay, not live blocking; 2 s windows are cut by flow start time, so pauses between captures count as quiet windows.
