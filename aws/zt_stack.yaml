@@ -1,0 +1,344 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Task 5 lab - attacker and victim servers, NACL block Lambda, audit bucket. Stop the servers after use.
+Parameters:
+  Ami:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties: {CidrBlock: 10.20.0.0/16, EnableDnsSupport: true, EnableDnsHostnames: true, Tags: [{Key: Name, Value: zt-lab}]}
+  Igw:
+    Type: AWS::EC2::InternetGateway
+  IgwAttach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: {VpcId: !Ref Vpc, InternetGatewayId: !Ref Igw}
+  Routes:
+    Type: AWS::EC2::RouteTable
+    Properties: {VpcId: !Ref Vpc}
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: IgwAttach
+    Properties: {RouteTableId: !Ref Routes, DestinationCidrBlock: 0.0.0.0/0, GatewayId: !Ref Igw}
+  AttackerSubnet:
+    Type: AWS::EC2::Subnet
+    Properties: {VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, MapPublicIpOnLaunch: true, AvailabilityZone: !Select [0, !GetAZs ""]}
+  VictimSubnet:
+    Type: AWS::EC2::Subnet
+    Properties: {VpcId: !Ref Vpc, CidrBlock: 10.20.2.0/24, MapPublicIpOnLaunch: true, AvailabilityZone: !Select [0, !GetAZs ""]}
+  AttackerRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref AttackerSubnet, RouteTableId: !Ref Routes}
+  VictimRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref VictimSubnet, RouteTableId: !Ref Routes}
+  VictimNacl:
+    Type: AWS::EC2::NetworkAcl
+    Properties: {VpcId: !Ref Vpc, Tags: [{Key: Name, Value: zt-victim-nacl}]}
+  NaclAllowIn:
+    Type: AWS::EC2::NetworkAclEntry
+    Properties: {NetworkAclId: !Ref VictimNacl, RuleNumber: 100, Protocol: -1, RuleAction: allow, Egress: false, CidrBlock: 0.0.0.0/0}
+  NaclAllowOut:
+    Type: AWS::EC2::NetworkAclEntry
+    Properties: {NetworkAclId: !Ref VictimNacl, RuleNumber: 100, Protocol: -1, RuleAction: allow, Egress: true, CidrBlock: 0.0.0.0/0}
+  VictimNaclUse:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Properties: {SubnetId: !Ref VictimSubnet, NetworkAclId: !Ref VictimNacl}
+  AttackerSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties: {GroupDescription: attacker - nothing comes in, VpcId: !Ref Vpc}
+  VictimSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: victim - web from the attacker subnet only
+      VpcId: !Ref Vpc
+      SecurityGroupIngress: [{IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 10.20.1.0/24}]
+  ServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: ec2.amazonaws.com}, Action: "sts:AssumeRole"}]
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"]
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties: {Roles: [!Ref ServerRole]}
+  Victim:
+    Type: AWS::EC2::Instance
+    DependsOn: [DefaultRoute, VictimRoutes, NaclAllowIn, NaclAllowOut, VictimNaclUse]
+    Properties:
+      ImageId: !Ref Ami
+      InstanceType: t3.micro
+      SubnetId: !Ref VictimSubnet
+      PrivateIpAddress: 10.20.2.50
+      SecurityGroupIds: [!Ref VictimSg]
+      IamInstanceProfile: !Ref ServerProfile
+      Tags: [{Key: Name, Value: zt-victim}]
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          mkdir -p /srv/www && echo "zt victim" > /srv/www/index.html
+          cat > /etc/systemd/system/ztweb.service <<'UNIT'
+          [Unit]
+          Description=lab web server
+          [Service]
+          ExecStart=/usr/bin/python3 -m http.server 80 --directory /srv/www
+          Restart=always
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload && systemctl enable --now ztweb
+  Attacker:
+    Type: AWS::EC2::Instance
+    DependsOn: [DefaultRoute, AttackerRoutes]
+    Properties:
+      ImageId: !Ref Ami
+      InstanceType: t3.micro
+      SubnetId: !Ref AttackerSubnet
+      PrivateIpAddress: 10.20.1.50
+      SecurityGroupIds: [!Ref AttackerSg]
+      IamInstanceProfile: !Ref ServerProfile
+      Tags: [{Key: Name, Value: zt-attacker}]
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          mkdir -p /opt/zt && chmod 777 /opt/zt
+          cat > /opt/zt/probe.py <<'PROBE'
+          """Runs on the attacker EC2 instance: asks the victim's web server for a page 5 times a second and logs the result.
+          Low rate, own lab machines only.   python3 probe.py VICTIM_PRIVATE_IP [seconds=300]"""
+          import sys, time, urllib.request
+
+          url = f"http://{sys.argv[1]}/"
+          end = time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 300)
+          with open("probe_log.csv", "a") as f:
+              while time.time() < end:
+                  t = time.time()
+                  try:
+                      urllib.request.urlopen(url, timeout=1).read(100)
+                      ok = 1
+                  except Exception:
+                      ok = 0
+                  f.write(f"{t:.3f},{ok}\n")
+                  f.flush()
+                  print(f"{t:.3f} {'OK' if ok else 'BLOCKED/FAILED'}")
+                  time.sleep(max(0.0, 0.2 - (time.time() - t)))
+          PROBE
+  AuditBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+  BlockRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"]
+      Policies:
+        - PolicyName: zt-block
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: "ec2:DescribeNetworkAcls", Resource: "*"}
+              - Effect: Allow
+                Action: ["ec2:CreateNetworkAclEntry", "ec2:DeleteNetworkAclEntry"]
+                Resource: !Sub "arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:network-acl/${VictimNacl}"
+              - {Effect: Allow, Action: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"], Resource: !Sub "${AuditBucket.Arn}/state/*"}
+              - {Effect: Allow, Action: "s3:PutObject", Resource: !Sub "${AuditBucket.Arn}/audit/*"}
+              - Effect: Allow
+                Action: "s3:ListBucket"
+                Resource: !GetAtt AuditBucket.Arn
+                Condition: {StringLike: {"s3:prefix": "state/*"}}
+  BlockFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: zt-block
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt BlockRole.Arn
+      Timeout: 30
+      Environment:
+        Variables:
+          NACL_ID: !Ref VictimNacl
+          BUCKET: !Ref AuditBucket
+          ALLOWED_CIDR: 10.20.1.0/24
+          PROTECTED: "10.20.1.0,10.20.1.1,10.20.1.2,10.20.1.3,10.20.1.255"
+          TTL_S: "300"
+          FAULT: "none"
+          DELAY_S: "8"
+      Code:
+        ZipFile: |
+          """Task 5: AWS side of the block decision. Lambda handler that adds/removes NACL deny entries.
+          Events: {"action": "block"|"unblock", "ip": "a.b.c.d", "decision_id": "...", "reason": "..."}  or {"action": "cleanup"}
+          Environment: NACL_ID, BUCKET, ALLOWED_CIDR, PROTECTED (comma list), TTL_S=300, FAULT=""|"fail"|"delay", DELAY_S=8
+          Rules 1..10 (inbound) belong to this function only. Other rules are never changed. See fail_safe_rules.md."""
+          import ipaddress
+          import json
+          import os
+          import time
+
+          RULE_MIN, RULE_MAX = 1, 10
+          EC2 = None
+          S3 = None
+
+
+          def clients():
+              global EC2, S3
+              if EC2 is None or S3 is None:
+                  import boto3
+                  EC2, S3 = boto3.client("ec2"), boto3.client("s3")
+              return EC2, S3
+
+
+          def our_entries():
+              ec2, _ = clients()
+              acl = ec2.describe_network_acls(NetworkAclIds=[os.environ["NACL_ID"]])["NetworkAcls"][0]
+              return [e for e in acl["Entries"]
+                      if not e["Egress"] and e["RuleAction"] == "deny" and RULE_MIN <= e["RuleNumber"] <= RULE_MAX]
+
+
+          def check_ip(ip):
+              """Return (normalised ip, None) or (None, reason). Only single lab addresses may be blocked."""
+              try:
+                  addr = ipaddress.IPv4Address(str(ip))
+              except ValueError:
+                  return None, "not an IPv4 address"
+              if addr not in ipaddress.ip_network(os.environ["ALLOWED_CIDR"]):
+                  return None, "outside the lab range"
+              protected = {p.strip() for p in os.environ.get("PROTECTED", "").split(",") if p.strip()}
+              if str(addr) in protected:
+                  return None, "protected address"
+              return str(addr), None
+
+
+          def state_key(ip):
+              return f"state/{ip}.json"
+
+
+          def delete_rules(ip):
+              ec2, _ = clients()
+              removed = []
+              for e in our_entries():
+                  if e.get("CidrBlock") == ip + "/32":
+                      ec2.delete_network_acl_entry(NetworkAclId=os.environ["NACL_ID"], RuleNumber=e["RuleNumber"], Egress=False)
+                      removed.append(e["RuleNumber"])
+              return removed
+
+
+          def block(ip, now):
+              ec2, s3 = clients()
+              fault = os.environ.get("FAULT", "")
+              if fault == "fail":
+                  raise RuntimeError("injected AWS failure (FAULT=fail)")
+              if fault == "delay":
+                  time.sleep(float(os.environ.get("DELAY_S", "8")))
+              expires = now + float(os.environ.get("TTL_S", "300"))
+              # expiry is stored BEFORE the rule exists, so a rule can never be left without an end time
+              s3.put_object(Bucket=os.environ["BUCKET"], Key=state_key(ip), Body=json.dumps({"ip": ip, "expires": expires}).encode())
+              for e in our_entries():
+                  if e.get("CidrBlock") == ip + "/32":
+                      return {"status": "already_blocked", "rule": e["RuleNumber"], "expires": expires}
+              used = {e["RuleNumber"] for e in our_entries()}
+              for number in range(RULE_MIN, RULE_MAX + 1):
+                  if number in used:
+                      continue
+                  try:
+                      ec2.create_network_acl_entry(NetworkAclId=os.environ["NACL_ID"], RuleNumber=number, Protocol="-1",
+                                                   RuleAction="deny", Egress=False, CidrBlock=ip + "/32")
+                      return {"status": "blocked", "rule": number, "expires": expires}
+                  except Exception as exc:                      # another call took this number: try the next
+                      if "NetworkAclEntryAlreadyExists" not in str(exc):
+                          raise
+              s3.delete_object(Bucket=os.environ["BUCKET"], Key=state_key(ip))
+              return {"status": "refused_limit", "limit": RULE_MAX}
+
+
+          def unblock(ip):
+              _, s3 = clients()
+              removed = delete_rules(ip)
+              s3.delete_object(Bucket=os.environ["BUCKET"], Key=state_key(ip))
+              return {"status": "unblocked" if removed else "nothing_to_remove", "rules": removed}
+
+
+          def cleanup(now):
+              """Remove expired blocks, and any rule in our range that has no expiry record."""
+              ec2, s3 = clients()
+              entries = our_entries()          # read rules BEFORE the records: a block made meanwhile is then never seen as orphan
+              live, expired = set(), []
+              listing = s3.list_objects_v2(Bucket=os.environ["BUCKET"], Prefix="state/")
+              for obj in listing.get("Contents", []):
+                  rec = json.loads(s3.get_object(Bucket=os.environ["BUCKET"], Key=obj["Key"])["Body"].read())
+                  if rec["expires"] <= now:
+                      expired.append(rec["ip"])
+                  else:
+                      live.add(rec["ip"] + "/32")
+              for ip in expired:
+                  unblock(ip)
+              orphans = []
+              gone = {ip + "/32" for ip in expired}
+              for e in entries:
+                  if e.get("CidrBlock") not in live and e.get("CidrBlock") not in gone:
+                      ec2.delete_network_acl_entry(NetworkAclId=os.environ["NACL_ID"], RuleNumber=e["RuleNumber"], Egress=False)
+                      orphans.append(e["RuleNumber"])
+              return {"status": "cleaned", "expired": expired, "orphan_rules": orphans}
+
+
+          def audit(record):
+              _, s3 = clients()
+              t = record["t_lambda"]
+              key = "audit/%s/%d-%s-%s.json" % (time.strftime("%Y/%m/%d", time.gmtime(t)), int(t * 1000),
+                                                record.get("action"), record.get("ip", "none"))
+              try:
+                  s3.put_object(Bucket=os.environ["BUCKET"], Key=key, Body=json.dumps(record).encode())
+                  return True
+              except Exception as exc:                          # a failed audit write must not undo a block
+                  print("AUDIT WRITE FAILED", exc, json.dumps(record))
+                  return False
+
+
+          def handler(event, context=None):
+              now = time.time()
+              action = event.get("action")
+              record = {"t_lambda": now, "action": action, "decision_id": event.get("decision_id"), "reason": event.get("reason")}
+              if action == "cleanup":
+                  result = cleanup(now)
+                  if not result["expired"] and not result["orphan_rules"]:
+                      return result                             # nothing changed: no audit object
+              elif action in ("block", "unblock"):
+                  ip, why = check_ip(event.get("ip"))
+                  if ip is None:
+                      record["ip"] = "refused"
+                      result = {"status": "refused", "why": why, "asked": str(event.get("ip"))[:64]}
+                  else:
+                      record["ip"] = ip
+                      result = block(ip, now) if action == "block" else unblock(ip)
+              else:
+                  return {"status": "refused", "why": "unknown action"}
+              record.update(result)
+              record["t_done"] = time.time()
+              result["audit_ok"] = audit(record)
+              return result
+  CleanupTimer:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(1 minute)
+      Targets: [{Id: cleanup, Arn: !GetAtt BlockFunction.Arn, Input: '{"action": "cleanup"}'}]
+  CleanupPermission:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !Ref BlockFunction, Action: "lambda:InvokeFunction", Principal: events.amazonaws.com, SourceArn: !GetAtt CleanupTimer.Arn}
+  BridgeUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: zt-bridge
+      Policies:
+        - PolicyName: invoke-zt-block-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement: [{Effect: Allow, Action: "lambda:InvokeFunction", Resource: !GetAtt BlockFunction.Arn}]
+Outputs:
+  Bucket: {Value: !Ref AuditBucket}
+  Function: {Value: !Ref BlockFunction}
+  BridgeMap: {Value: "10.0.0.3=10.20.1.50"}
+  VictimIp: {Value: 10.20.2.50}
