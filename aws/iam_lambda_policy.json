@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "ReadAcl", "Effect": "Allow", "Action": "ec2:DescribeNetworkAcls", "Resource": "*"},
+    {"Sid": "ChangeOneAcl", "Effect": "Allow", "Action": ["ec2:CreateNetworkAclEntry", "ec2:DeleteNetworkAclEntry"],
+     "Resource": "arn:aws:ec2:REGION:ACCOUNT_ID:network-acl/NACL_ID"},
+    {"Sid": "EndTimes", "Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+     "Resource": "arn:aws:s3:::BUCKET/state/*"},
+    {"Sid": "AuditWriteOnly", "Effect": "Allow", "Action": "s3:PutObject", "Resource": "arn:aws:s3:::BUCKET/audit/*"},
+    {"Sid": "ListEndTimes", "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::BUCKET",
+     "Condition": {"StringLike": {"s3:prefix": "state/*"}}}
+  ]
+}
