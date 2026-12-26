@@ -1,0 +1,18 @@
+TASK 3 - live check of a subset (26 Dec 2026). Plan: task3_livecheck_plan.md, committed before the runs (949ad8f).
+
+One run of each type with live_scorer.py (full engine) running at the same time.
+Flows recorded by hard_collect.py: flash 1713, admin 30, backup 21, noisy 18 (total 1782).
+
+Scorer log (task3_live_scorer_log.csv), host 10.0.0.3:
+  windows 129 | highest p in any window 0.247 | windows with state not "ok" (rate limit or block): 0
+
+Result: as expected before the runs. No rate limit and no block, the same as the offline replay.
+
+Limits: one run per type; quiet windows between runs are counted in the 129; the scorer and the
+collector capture separately, so their flow counts need not be identical; same VM, hosts and tools
+as the training data. This does not test whether the trust engine helps: the replay verdict stays
+NOT TESTABLE (results_part16_task3.txt).
+
+Mistake kept on record: the command used first saved task3_live_flows.csv with the 9598 replay flows
+still in it. The file was trimmed to the 1782 live rows before commit. hard_flows.csv was restored
+from its copy taken before the live runs.
