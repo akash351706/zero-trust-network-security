@@ -1,0 +1,32 @@
+PART 17 - TASK 2 SUMMARY (B3, LSTM-AE keep rule, live calibration)    date: 24 Dec 2026
+Status: PARTLY DONE. Open items are listed in section D.
+
+A. B3 baseline on CICIDS2017 (results_part11_b3.txt; test 563,863 flows)
+   AUROC 0.9986. At T<0.5: F1 0.9925, false-alarm rate 0.0014. Threshold chosen on val (0.40): F1 0.9894, false alarms 0.0006.
+   Brier of (1-T) used as a probability: 0.0573. Isolation-Forest sigmoid only ranges 0.579-0.680, so it acts like a shift.
+   For comparison, from results_part4_trust.txt (test):
+     calibrated stack (isotonic): Brier 0.0044, F1 0.9862 at p>=0.5     plain RF (raw): Brier 0.0032
+   Reading: B3 is NOT worse at flow-level detection. It is much worse as a probability.
+   Also: the calibrated stack does NOT beat the plain RF on Brier score on this split.
+
+B. LSTM-AE keep rule, set before the run (results_part12_lstm_keep.txt; 5 folds used, fold 0 skipped; 205,716 test rows)
+   Run 1: macro-F1 0.2040 -> 0.3938, delta +0.1897, CI [+0.1883, +0.1912]
+   Run 2 (same settings): 0.2040 -> 0.3703, delta +0.1662, CI [+0.1649, +0.1675]
+   Rare-class recall 0.0000 -> 0.0000 (4,172 rows: WebAttack and Other; no BruteForce rows fell in a test chunk).
+   Decision by the pre-set rule: KEEP (macro-F1 condition met; rare-class condition not met).
+   Limits: the two runs differ by 0.0235; row bootstrap gives a CI that is far too narrow; class-capped sample; one seed.
+   Mistake recorded: run 2 was meant to be a 1-row-window control but the old script ran, so it is only a repeat.
+   1-row-window control: PENDING.
+
+C. Live calibration (results_part15_live_calibration.txt; eval 4,479 flows)
+   Calibrated ECE 0.0001, Brier 0.0000 (raw 0.0016, 0.0001). Conformal thresholds all 0.0; coverage 1.000 at both alphas.
+   Reading: the recorded testbed data is too easy to separate. This does NOT show that the conformal guarantee holds.
+   The calibrator gives graded output (592 distinct values over 1,001 test inputs).
+   live_scorer.py on the VM now applies the calibrator. It has not yet been run live.
+
+D. Open
+   1. The conformal sets are saved in live_model.joblib but the live scorer does NOT use them. Not connected.
+      With thresholds of 0.0 they should not be connected until they are set on harder data.
+   2. LSTM-AE is kept by the rule but is not in the calibrated stack or conformal results (part4, part8), nor in the live path.
+      Either rerun those with it, or state that they were produced without it.
+   3. Finish the 1-row-window control.
