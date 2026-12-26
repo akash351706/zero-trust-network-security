@@ -1,0 +1,31 @@
+PART 18 - TASK 5, TEST T5a: ONE DECISION BLOCKS BOTH THE SDN TESTBED AND AWS (26 Dec 2026)
+
+Targets were written before the runs (aws/task5_prereg.md). Run script committed before the runs (aws/task5_run.py).
+Setup: SYN flood from h3 to h2 inside Mininet only, 2 s windows, fresh trust engine each run, live scorer stopped.
+aws_bridge.py forwarded each BLOCK / UNBLOCK for h3 to the Lambda zt-block for the attacker instance 10.20.1.50.
+The attacker instance asked the victim's web page every 0.2 s (aws/probe.py).
+
+RESULT: PASS, 10 of 10 runs. Every BLOCK: SDN ping failed and the AWS probe failed. Every release: both came back.
+The probe log shows exactly 10 blocked periods, one per run, and no other failure.
+
+Per run (aws/task5a_delays.csv), min / median / max:
+  attack start -> SDN block rule logged       2.71 / 3.39 / 9.44 s
+  decision -> first failed AWS probe          0.65 / 0.73 / 0.95 s
+  Lambda call time                            0.42 / 0.47 / 1.55 s
+  release -> first successful AWS probe       0.33 / 0.72 / 1.48 s
+
+"Decision" = the moment the bridge read the BLOCK line (it checks every 0.05 s).
+Clocks: VM 0.022 s behind internet time (measured once at start, corrected above); attacker instance 0.000000808 s.
+
+Limits and open points:
+- The detector scores SDN testbed traffic only. AWS traffic is not scored.
+- SDN side checked by one ping while blocked and one after release per run, not by a continuous probe.
+- The probe time is the start of the request (spacing 0.2 s, timeout 1 s).
+- The probe record kept here is a run-length summary typed from a screenshot (aws/task5_t5a_probe_segments.csv);
+  the raw probe_log.csv stays on the attacker instance.
+- One host, one attack type, runs about 45 s apart. The Lambda was warm (its timer runs every minute), so no cold
+  start is measured. This is NOT the E5 measurement; that is Task 8.
+- Attack start to SDN block varied from 2.7 to 9.4 s. Cause not examined.
+- Run 8 had one slow Lambda call (1.55 s). Cause not examined.
+- A practice run before T5a (label rehearsal in aws/task5_runs.csv) is not counted; the AWS servers were off.
+- Raw records: aws/task5_runs.csv, aws/task5_bridge_log.csv, aws/task5_audit_log.jsonl (this session's lines only).
