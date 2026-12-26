@@ -3,7 +3,7 @@ Needs: Mininet running, web server on h2 started from the repo folder (h2 python
 Usage:  sudo ~/score-env/bin/python hard_collect.py TYPE [runs=10] [dur=40]
         TYPE = flash | admin | backup | noisy
   flash : 20 parallel threads request pages for the first 20 s of the run
-  admin : benign service check, nmap -sT of 5 ports every 4 s
+  admin : benign service check, nmap -n -sT of 5 ports every 4 s (-n added 26 Dec, see task3_collection_notes.md)
   backup: repeated large download (backup.bin, rate limited to 4 MB/s)
   noisy : random web requests while h3's link has delay 300ms 60ms, loss 20%
 Flows go to hard_flows.csv (NOT live_flows.csv, which trained the model). Run = Benign-TYPE-NN. Fixed before any result; not tuned."""
@@ -34,7 +34,7 @@ time.sleep(max(0.0, dur - 20.0))
 "admin": '''import subprocess, sys, time
 dur = float(sys.argv[1]); end = time.time() + dur
 while time.time() < end:
-    subprocess.call(["nmap", "-sT", "-p", "22,80,443,8080,8443", "10.0.0.2"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.call(["nmap", "-n", "-sT", "-p", "22,80,443,8080,8443", "10.0.0.2"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(4)
 ''',
 "backup": '''import subprocess, sys, time
