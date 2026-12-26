@@ -1,4 +1,4 @@
-PART 17 - TASK 2 SUMMARY (B3, LSTM-AE keep rule, live calibration)    date: 24 Dec 2026
+PART 17 - TASK 2 SUMMARY (B3, LSTM-AE keep rule, live calibration)    dates: 24 and 26 Dec 2026
 Status: PARTLY DONE. Open items are listed in section D.
 
 A. B3 baseline on CICIDS2017 (results_part11_b3.txt; test 563,863 flows)
@@ -16,7 +16,12 @@ B. LSTM-AE keep rule, set before the run (results_part12_lstm_keep.txt; 5 folds 
    Decision by the pre-set rule: KEEP (macro-F1 condition met; rare-class condition not met).
    Limits: the two runs differ by 0.0235; row bootstrap gives a CI that is far too narrow; class-capped sample; one seed.
    Mistake recorded: run 2 was meant to be a 1-row-window control but the old script ran, so it is only a repeat.
-   1-row-window control: PENDING.
+   1-row-window control, 26 Dec (results_part12b_lstm_keep_w1.txt; keep_lstm_w1.py; one run; same folds and rows):
+     macro-F1 0.2040 -> 0.2837, delta +0.0796, CI [+0.0786, +0.0807]; rare-class recall 0.0000 -> 0.0000.
+   Reading: the keep condition is still met with a 1-row window, but the gain is only 42% of run 1 and 48% of run 2.
+   More than half of the 10-row gain depends on the window. Window rows are neighbours in the sample, not in real
+   flow order, so that extra part is NOT evidence that the model learns time sequences. Its cause is not explained.
+   Macro-F1 stays low in every run and no rare-class flow is found by either model.
 
 C. Live calibration (results_part15_live_calibration.txt; eval 4,479 flows)
    Calibrated ECE 0.0001, Brier 0.0000 (raw 0.0016, 0.0001). Conformal thresholds all 0.0; coverage 1.000 at both alphas.
@@ -29,4 +34,3 @@ D. Open
       With thresholds of 0.0 they should not be connected until they are set on harder data.
    2. LSTM-AE is kept by the rule but is not in the calibrated stack or conformal results (part4, part8), nor in the live path.
       Either rerun those with it, or state that they were produced without it.
-   3. Finish the 1-row-window control.
