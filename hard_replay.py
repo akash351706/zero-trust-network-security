@@ -36,8 +36,10 @@ say("TASK 3 - difficult normal traffic (all flows are labelled Benign)")
 say("\nSTEP 0 (gate): do some normal flows score high?  share of flows with p >= 0.5 / p >= 0.9, and max p, per type")
 for t, g in hard.groupby("type"):
     say(f"  {t:7s} flows {len(g):6d} | share p>=0.5: {(g.p>=0.5).mean():.4f} | share p>=0.9: {(g.p>=0.9).mean():.4f} | max p {g.p.max():.3f} | B3 flows flagged (1-T>=0.5): {(g.p_b3>=0.5).mean():.4f}")
-step0 = bool((hard.p >= 0.5).any())
-say("STEP 0 result: " + ("some normal flows score high - comparison is meaningful" if step0 else "NO normal flow scored p>=0.5 - the engine has nothing to help with on this traffic (reported as 'not testable')"))
+testable = {t: bool((g.p >= 0.5).any()) for t, g in hard.groupby("type")}
+step0 = any(testable.values())
+for t, ok in testable.items():
+    say(f"STEP 0 {t:7s}: " + ("some normal flows score high - comparison is meaningful" if ok else "NOT TESTABLE - no normal flow scored p>=0.5, so the engine has nothing to help with"))
 
 def run_variant(name, g):
     ip = g["SrcIP"].iloc[0]; g = g.sort_values("Time")
@@ -68,11 +70,14 @@ for t, g in R.groupby("type"):
 def wilson(k, n, z=1.96):
     if n == 0: return (np.nan, np.nan)
     ph = k / n; d = 1 + z * z / n; c = (ph + z * z / (2 * n)) / d; h = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d
-    return c - h, c + h
+    return max(0.0, c - h), min(1.0, c + h)
 say("\nFalse-block rate over runs with 95% Wilson interval")
 for v in ("full", "nogate", "B2", "B3"):
     k, n = int(R[v + "_block"].sum()), len(R); lo, hi = wilson(k, n)
     say(f"  {v:7s} {k}/{n} = {k/n:.3f}  [{lo:.3f}, {hi:.3f}]")
+say("\nFalse-block rate per type with 95% Wilson interval")
+for t, g in R.groupby("type"):
+    say(f"  {t:7s} " + " | ".join(f"{v} {int(g[v+'_block'].sum())}/{len(g)} [{wilson(int(g[v+'_block'].sum()), len(g))[0]:.2f}, {wilson(int(g[v+'_block'].sum()), len(g))[1]:.2f}]" for v in ("full", "nogate", "B2", "B3")))
 pvals = []
 for t, g in R.groupby("type"):
     for base in ("B2", "B3"):
@@ -80,10 +85,12 @@ for t, g in R.groupby("type"):
         n = only_base + only_full
         pv = binomtest(only_full, n, 0.5).pvalue if n else 1.0
         pvals.append((t, base, only_base, only_full, pv))
-order = sorted(range(len(pvals)), key=lambda i: pvals[i][4]); m = len(pvals); adj = {}; prev = 0.0
-for rank, i in enumerate(order):
-    prev = max(prev, min(1.0, (m - rank) * pvals[i][4])); adj[i] = prev
-say("\nPaired exact (sign) test of false blocks, full vs baseline, Holm-corrected over the type x baseline family")
+adj = {}
+for base in ("B2", "B3"):
+    fam = sorted((i for i, x in enumerate(pvals) if x[1] == base), key=lambda i: pvals[i][4]); m = len(fam); prev = 0.0
+    for rank, i in enumerate(fam):
+        prev = max(prev, min(1.0, (m - rank) * pvals[i][4])); adj[i] = prev
+say("\nPaired exact (sign) test of false blocks, full vs baseline, Holm-corrected across the traffic types (one family per baseline)")
 for i, (t, base, ob, of, pv) in enumerate(pvals):
     say(f"  {t:7s} full vs {base}: baseline-only blocks {ob}, full-only blocks {of}, p {pv:.4f}, Holm-adjusted {adj[i]:.4f}")
 tot_full, tot_base = int(R["full_block"].sum()), int(R[["B2_block", "B3_block"]].sum().sum())
@@ -94,5 +101,5 @@ elif tot_full == 0 and tot_base == 0: verdict = "NO-BENEFIT SHOWN (baselines wer
 elif tot_full > int(R["B2_block"].sum()): verdict = "FAIL (full has more false blocks than B2)"
 else: verdict = "MIXED (full has false blocks but not more than B2) - report as is"
 say(f"\nPRE-SET VERDICT: {verdict}" + ("" if enough else "   [WARNING: fewer than 10 runs in some type; not a valid test yet]"))
-say("Limits: single VM, simple traffic tools, one network campaign; flows in a run are not independent; model trained on the same hosts/tools; B3 adapted to the live model (IF fitted on live benign flows); replay, not live blocking.")
+say("Limits: single VM, simple traffic tools, one network campaign; flows in a run are not independent; model trained on the same hosts/tools; B3 adapted to the live model (IF fitted on live benign flows); replay, not live blocking; 2 s windows are cut by flow start time, so pauses between captures count as quiet windows.")
 open("results_part16_task3.txt", "w").write("\n".join(log))

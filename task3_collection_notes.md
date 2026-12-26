@@ -15,3 +15,13 @@ Written before any replay or decision result was produced from these recordings.
 - flash and backup rows kept in `hard_flows.csv`.
 - `hard_collect.py`: added `-n` to the nmap call. No other change to traffic, runs or durations.
 - admin and noisy are recorded again, 10 runs each.
+
+## Differences from task3_prereg.md in how the traffic was made
+- flash: 20 Python threads requesting pages for 20 s (not curl/ab).
+- backup: repeated download of a 100 MB file at 4 MB/s with curl, 40 s per run (not one 60 s wget transfer).
+- noisy: Python request loop (not a curl loop). Runs are 40 s.
+- The live confirmation for a subset of runs has NOT been done. Only the offline replay is planned so far.
+
+## Change to hard_replay.py before any replay was run
+Made to match task3_prereg.md: the Step 0 check is reported per traffic type; Holm correction is across the 4 types
+(one family per baseline, before it was one family of 8); Wilson intervals are also given per type.
