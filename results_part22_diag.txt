@@ -1,0 +1,68 @@
+Task 7b results: why attack flows were missed or scored low (diagnostic, run 27 Dec 2026)
+
+PART A: share of SYNs found in the 2 s capture, by send time after the capture was started
+                      sum  count   mean
+bin        mode                        
+0.00-0.25  current    108    123  0.878
+           immediate  115    131  0.878
+0.25-0.50  current    132    132  1.000
+           immediate  136    137  0.993
+0.50-0.75  current    140    140  1.000
+           immediate  136    136  1.000
+0.75-1.00  current    137    137  1.000
+           immediate  139    139  1.000
+1.00-1.25  current     44    136  0.324
+           immediate  136    136  1.000
+1.25-1.50  current     17    130  0.131
+           immediate  135    135  1.000
+1.50-1.75  current     17    132  0.129
+           immediate  133    133  1.000
+1.75-2.00  current     17    135  0.126
+           immediate  136    136  1.000
+after 2.00 current      6    435  0.014
+           immediate    8    417  0.019
+
+criterion, 1.25 to 1.75 s, current: 34/262 = 13.0% (95% interval over trials 2.7 to 26.1)
+criterion, 1.25 to 1.75 s, immediate: 268/268 = 100.0% (95% interval over trials 100.0 to 100.0)
+whole 0 to 2 s, current: 612/1065 = 57.5% (95% interval over trials 52.4 to 63.6)
+whole 0 to 2 s, immediate: 1066/1083 = 98.4% (95% interval over trials 97.7 to 99.1)
+latest captured send time per trial, current: median 1.04 s, range 0.97 to 2.07 s
+latest captured send time per trial, immediate: median 1.99 s, range 1.94 to 2.04 s
+
+PART B: single SYN flows with the harness packet counters off (0) and on (1)
+counters 0: sent 100, scored 100, p<0.5 2 (2.0%), 0.5 to 0.9 7, p>=0.9 91
+counters 1: sent 100, scored 98, p<0.5 4 (4.1%), 0.5 to 0.9 7, p>=0.9 87
+difference (on minus off): 2.1 points, 95% interval -2.9 to 7.2, Fisher p = 0.44
+
+EXPLORATORY (not a planned test): score against flow duration (microseconds)
+duration under 300: flows 191, p<0.5 0
+duration 300 to 600: flows 1, p<0.5 0
+duration 600 or more: flows 6, p<0.5 6
+flows with p<0.5: duration 666 to 4236; forward packets [2], backward [1]
+
+NOTES (written by hand after the run; rules in n8_prereg.md)
+Verdicts
+- Hypothesis A SUPPORTED. At 1.25 to 1.75 s the current capture kept 13.0% (rule: under 90%) and immediate mode
+  kept 100% (rule: at least 95%). In most trials the 2 s capture ended near 1.0 s. The loss varied: some trials
+  captured up to the end.
+- Hypothesis B NOT SUPPORTED. 4.1% of flows scored below 0.5 with the counters on and 2.0% with them off, a
+  difference of 2.1 points (rule: at least 10). The cause of the low scores in Task 7 stays unknown.
+Likely cause of A (consistent with the result, not inspected directly): tcpdump holds packets in a buffer block,
+  and the block not yet handed over is lost when timeout stops it. --immediate-mode hands over each packet at once.
+What A affects
+- Every live run that used live_scorer.capture, including all 210 Task 7 runs. The capture saw less traffic than
+  was sent. Results computed offline from dataset files are not affected.
+- Task 7 fast test (L2): only 1222 of 2400 sent flows reached the scorer. This loss fits that, but the diagnostic
+  does not separate it from other causes, such as packets sent between two windows.
+- Task 7 pattern tests sent their flows 0.5 s after the window started, so they were probably affected less.
+  This was not measured.
+Task 7 packet counters (leak numbers): no loss is visible in them. In the 120 blocked pattern runs that sent probe
+  packets, all 360 probes were recorded on the input port. In 168 of 170 pattern runs the counted flows equal the
+  flows sent (the other two are damaged runs already listed). The 40 fast-test runs each counted 60 of 60.
+  The fast test sends no probe packets.
+Exploratory, not a claim: all 6 flows that took 666 microseconds or more scored below 0.5, and none of the 191 under
+  300 microseconds did. Packet counts were the same, so the score seems to depend on reply timing. Only 6 flows.
+  Task 7 had 268 of 1411 single-flow windows below 0.5 (19%), against 6 of 198 flows (3%) here. Task 7 did not
+  save features, so the difference cannot be checked.
+Limits: one attacker, SYN packets only, one VM. The first 0.1 s after starting a capture is missed in both modes.
+  2 of the 200 single flows in Part B were not captured at all (both with counters on); cause unknown.
