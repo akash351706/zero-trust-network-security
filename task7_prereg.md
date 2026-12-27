@@ -99,3 +99,11 @@
   patterns; bursts and L2 keep the earlier predictions). It is saved and committed before the full run.
 - The p = 1.0 prediction and the pass rules are NOT changed. A miss against them is reported as a miss.
 - This third prediction was added after seeing the smoke run, and is labelled so wherever it is used.
+
+## Measurement result, before the full run (n7_pscore.csv, n7_predictions_measured.csv)
+- 200 single spaced SYN flows, all captured. Back-to-back windows: 95% p >= 0.9, 3% 0.5-0.9, 2% below 0.5.
+  After 7 quiet windows: 98%, 2%, 0%.
+- UNEXPLAINED: the smoke run had 4 of 9 such flows below 0.9, far more than this measurement gives. One known
+  difference: the smoke run also had the two packet counters running. This has not been tested.
+- Every test run records its flow scores (n7_steps.csv), so the difference will be checked against the full run.
+- Third prediction from this measurement: n7_predictions_measured.csv.
