@@ -23,3 +23,37 @@ t_seen,action,lab_ip,aws_ip,attempt,status,call_s,t_end,error
 1798304994.013,unblock,10.0.0.3,10.20.1.50,1,unblocked,0.469,1798304994.483,
 1798305019.331,block,10.0.0.3,10.20.1.50,1,blocked,0.467,1798305019.799,
 1798305042.924,unblock,10.0.0.3,10.20.1.50,1,unblocked,0.421,1798305043.349,
+1798349930.274,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.759,1798349931.034,
+1798349942.668,block,10.0.0.3,10.20.1.50,1,,0.162,1798349942.835,Lambda error: injected AWS failure (FAULT=fail)
+1798349942.668,block,10.0.0.3,10.20.1.50,2,,0.129,1798349944.014,Lambda error: injected AWS failure (FAULT=fail)
+1798349942.668,block,10.0.0.3,10.20.1.50,3,,0.121,1798349946.147,Lambda error: injected AWS failure (FAULT=fail)
+1798349966.238,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.250,1798349966.489,
+1798349991.836,block,10.0.0.3,10.20.1.50,1,,0.213,1798349992.119,Lambda error: injected AWS failure (FAULT=fail)
+1798349991.836,block,10.0.0.3,10.20.1.50,2,,0.261,1798349993.424,Lambda error: injected AWS failure (FAULT=fail)
+1798349991.836,block,10.0.0.3,10.20.1.50,3,,0.115,1798349995.543,Lambda error: injected AWS failure (FAULT=fail)
+1798350015.236,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.395,1798350015.633,
+1798350035.113,block,10.0.0.3,10.20.1.50,1,,0.116,1798350035.229,Lambda error: injected AWS failure (FAULT=fail)
+1798350035.113,block,10.0.0.3,10.20.1.50,2,,0.092,1798350036.322,Lambda error: injected AWS failure (FAULT=fail)
+1798350035.113,block,10.0.0.3,10.20.1.50,3,,0.097,1798350038.467,Lambda error: injected AWS failure (FAULT=fail)
+1798350058.227,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.541,1798350058.768,
+1798351210.336,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.658,1798351210.996,
+1798351218.790,block,10.0.0.3,10.20.1.50,1,,0.082,1798351218.872,Lambda error: injected AWS failure (FAULT=fail)
+1798351218.790,block,10.0.0.3,10.20.1.50,2,,0.087,1798351219.974,Lambda error: injected AWS failure (FAULT=fail)
+1798351218.790,block,10.0.0.3,10.20.1.50,3,,8.331,1798351230.335,Lambda error: injected AWS failure (FAULT=fail)
+1798351242.073,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.689,1798351242.763,
+1798351262.377,block,10.0.0.3,10.20.1.50,1,,0.090,1798351262.470,Lambda error: injected AWS failure (FAULT=fail)
+1798351262.377,block,10.0.0.3,10.20.1.50,2,,0.099,1798351263.581,Lambda error: injected AWS failure (FAULT=fail)
+1798351262.377,block,10.0.0.3,10.20.1.50,3,,0.103,1798351265.692,Lambda error: injected AWS failure (FAULT=fail)
+1798351286.272,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.244,1798351286.518,
+1798351306.351,block,10.0.0.3,10.20.1.50,1,,0.086,1798351306.438,Lambda error: injected AWS failure (FAULT=fail)
+1798351306.351,block,10.0.0.3,10.20.1.50,2,,0.092,1798351307.631,Lambda error: injected AWS failure (FAULT=fail)
+1798351306.351,block,10.0.0.3,10.20.1.50,3,,0.111,1798351309.779,Lambda error: injected AWS failure (FAULT=fail)
+1798351329.420,unblock,10.0.0.3,10.20.1.50,1,nothing_to_remove,0.326,1798351329.747,
+1798351880.607,unblock,10.0.0.3,10.20.1.50,1,,0.059,1798351880.670,"Connection was closed before we received a valid response from endpoint URL: ""https://lambda.ap-south-1.amazonaws.com/2015-03-31/functions/zt-block/invocations""."
+1798351880.607,unblock,10.0.0.3,10.20.1.50,2,nothing_to_remove,1.553,1798351883.277,
+1798351888.827,block,10.0.0.3,10.20.1.50,1,blocked,8.486,1798351897.313,
+1798351912.203,unblock,10.0.0.3,10.20.1.50,1,unblocked,0.676,1798351912.879,
+1798351932.377,block,10.0.0.3,10.20.1.50,1,blocked,8.495,1798351940.873,
+1798351955.596,unblock,10.0.0.3,10.20.1.50,1,unblocked,0.487,1798351956.083,
+1798351975.437,block,10.0.0.3,10.20.1.50,1,blocked,8.651,1798351984.089,
+1798351998.651,unblock,10.0.0.3,10.20.1.50,1,unblocked,0.487,1798351999.138,

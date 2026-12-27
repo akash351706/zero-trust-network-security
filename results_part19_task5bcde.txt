@@ -1,0 +1,64 @@
+PART 19 - TASK 5, TESTS T5b TO T5e: AWS FAILURE, AWS DELAY, EXPIRY, FORBIDDEN ADDRESSES (27 Dec 2026)
+
+Targets were written before the runs (aws/task5_prereg.md). Run scripts committed before the runs
+(aws/task5_run.py, aws/task5_direct.py). Lab: ap-south-1, attacker 10.20.1.50, victim 10.20.2.50; SDN in Mininet only.
+
+RESULT: all targets met.
+  T5b  AWS action fails     3 of 3 runs  PASS
+  T5c  AWS action delayed   3 of 3 runs  PASS
+  T5d  expiry, no unblock   3 of 3 runs  PASS (measured by probe and S3 cleanup records, see point 1)
+  T5e  forbidden address    3 of 3 refused (run twice: 6 of 6)  PASS
+
+T5b (Lambda FAULT=fail)
+  SDN blocked in every run (attack start -> SDN block 7.33, 8.19, 2.82 s; ping before/blocked/after 1/0/1).
+  Each BLOCK has 3 logged tries, all "injected AWS failure". S3 has no block record in this window and each
+  following unblock answered nothing_to_remove, so no deny rule was made. The NACL was not read during the runs.
+
+T5c (FAULT=delay, DELAY_S=8)
+  attack start -> SDN block                3.21 / 3.14 / 3.00 s   (engine decision -> SDN rule 0.12 to 0.16 s)
+  bridge read decision -> first failed probe   8.94 / 8.86 / 8.86 s   (T5a median without delay: 0.73 s)
+  Lambda call time                          8.49 / 8.50 / 8.65 s
+  release -> first successful probe         0.58 / 0.66 / 0.67 s
+  One S3 block record per run and each unblock removed exactly one rule, "rules": [1]
+  (aws/task5_s3_unblock_t5c.jsonl). Per run: aws/task5c_delays.csv.
+
+T5d (block, no unblock, TTL 300 s, cleanup timer every minute; limit 390 s; FAULT=none confirmed before start)
+  probe blocked for                         321.5 / 360.5 / 339.5 s
+  S3 block record -> S3 cleanup record      321.0 / 359.6 / 338.8 s
+  cleanup record -> first successful probe  1.37 / 1.62 / 1.42 s
+  Per run: aws/task5d_expiry.csv.
+
+T5e
+  10.20.1.1 (protected), 8.8.8.8 (outside lab) and 10.20.1.0/24 (not one address) were refused; S3 has 6 refusal
+  records. NACL screenshot after the runs showed only rule 100 (allow) and * (deny).
+
+FAILURES, MISTAKES AND UNEXPLAINED ITEMS (kept)
+ 1. T5d: the unblock sent after each 420 s wait failed in all 3 runs ("Connection was closed before we received
+    a valid response"), so the planned nothing_to_remove answer was never received. S3 has no record of these calls.
+    The verdict rests on the probe and the S3 cleanup records. The same error happened once in the bridge
+    (11:41:20; the second try worked). Likely an idle connection; not examined, not fixed. The bridge retries, but
+    after a long idle a block could be late by one retry. This matters for E5 (Task 8). The direct test script has
+    no retry.
+ 2. The first batch labelled T5c (t_attack 1798351215 to 1798351306) ran with FAULT still set to fail: the setting
+    was not changed before the run. It is NOT counted as T5c. It behaved like T5b: SDN blocked 3 of 3, no AWS block,
+    probe OK 1100 of 1100 from 11:29:41 to 11:33:21. In run 1 the third try took 8.33 s. Cause not examined.
+ 3. About 11:23: the VM froze at the first T5c attempt and was powered off and restarted. No run rows, bridge rows
+    or audit lines exist for that attempt, and S3 has no record between 11:11 and 11:30. Cause unknown.
+ 4. About 11:17: the probe showed failures because the victim instance was found Stopped. Not a test result
+    (log renamed probe_log_victim_off.csv on the attacker).
+ 5. The VM clock differed from internet time by 1.53 s during T5b and 1.84 / 1.81 s during T5e. Offset as
+    logged in clock_offset_s. It was reset before T5c (0.007 s or less) and T5d (0.011 s).
+    Times within one machine are not affected.
+ 6. T5e was executed twice (10:59:04 and 10:59:43).
+
+LIMITS
+ - One host, one attack type, one address. Three runs per fault case. SDN side checked by one ping per phase.
+ - Failure and delay were injected inside the Lambda; a real network outage to AWS was not tested.
+ - Probe records are run-length summaries typed from screenshots (aws/task5_probe_segments_t5c_t5d.csv);
+   raw probe logs stay on the attacker instance.
+ - The S3 listing (aws/task5_s3_listing_20261227.csv) is typed from a console screenshot. Only 3 objects were
+   downloaded. AWS CloudShell was not available (account verification). The other objects are still in S3 only:
+   download them before the free plan ends.
+ - Not the E5 measurement (Task 8); no cold start measured.
+
+RECORDS: aws/task5_runs.csv, task5_bridge_log.csv, task5_audit_log.jsonl, task5_direct.csv and the files above.

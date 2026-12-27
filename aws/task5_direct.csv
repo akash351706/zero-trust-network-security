@@ -1,0 +1,13 @@
+label,run,t_sent,action,ip,status,why,rules,t_answer,clock_offset_s
+T5e,1,1798349343.525,block,10.20.1.1,refused,protected address,,1798349344.131,1.84
+T5e,2,1798349344.132,block,8.8.8.8,refused,outside the lab range,,1798349344.273,1.84
+T5e,3,1798349344.273,block,10.20.1.0/24,refused,not an IPv4 address,,1798349344.405,1.84
+T5e,1,1798349383.048,block,10.20.1.1,refused,protected address,,1798349383.633,1.806
+T5e,2,1798349383.633,block,8.8.8.8,refused,outside the lab range,,1798349383.754,1.806
+T5e,3,1798349383.754,block,10.20.1.0/24,refused,not an IPv4 address,,1798349383.889,1.806
+T5d,1,1798352280.765,block,10.20.1.50,blocked,,1,1798352281.711,0.011
+T5d,1,1798352701.826,unblock,10.20.1.50,ERROR,"Connection was closed before we received a valid response from endpoint URL: ""https://lambda.ap-south-1.amazonaws.com/2015-03-31/functions/zt-block/invocations"".",,1798352701.898,0.011
+T5d,2,1798352721.937,block,10.20.1.50,blocked,,1,1798352722.618,0.011
+T5d,2,1798353142.729,unblock,10.20.1.50,ERROR,"Connection was closed before we received a valid response from endpoint URL: ""https://lambda.ap-south-1.amazonaws.com/2015-03-31/functions/zt-block/invocations"".",,1798353142.81,0.011
+T5d,3,1798353162.842,block,10.20.1.50,blocked,,1,1798353163.666,0.011
+T5d,3,1798353583.809,unblock,10.20.1.50,ERROR,"Connection was closed before we received a valid response from endpoint URL: ""https://lambda.ap-south-1.amazonaws.com/2015-03-31/functions/zt-block/invocations"".",,1798353583.871,0.011
