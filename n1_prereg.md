@@ -25,6 +25,11 @@ condition. At least 20 sessions per class already existed in data_testbed/flows.
 DDoS 20, PortScan 20).
 A short check run of 4 sessions (files n1_smoke_*) only tests that the script works. It is not used in any result.
 
+Changed after the check run, before any recording: web = one request, then a pause of 0.1 to 0.5 s (the first setting
+gave only 5 web flows in the clean and 10 in the moderate check session).
+Seen in the check run: two moderate web windows had a handshake time near 400 ms where about 200 ms was expected
+(cause not known). The port scan session had 1 handshake in 10 windows, so C2 will mostly fall back there.
+
 ## Flows
 At most 200 flows per window are saved, evenly spaced in time (total counts are recorded). For calibration,
 coverage and set size at most 200 flows per session, evenly spaced. If a class x condition calibration set has

@@ -22,7 +22,7 @@ end = time.time() + 90
 while time.time() < end:
     try: urllib.request.urlopen("http://10.0.0.2/" + random.choice(pages), timeout=5).read()
     except Exception: pass
-    time.sleep(random.expovariate(1.0 / random.uniform(0.3, 2.0)))
+    time.sleep(random.uniform(0.1, 0.5))
 """,
 "admin": """import subprocess, time
 end = time.time() + 90
