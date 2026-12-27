@@ -25,7 +25,7 @@ def capture(tmpdir):
     procs = []
     for ifc in IFACES:
         path = os.path.join(tmpdir, ifc + ".pcap")
-        cmd = ["timeout", "-k", "1", "-s", "INT", str(WINDOW), "tcpdump", "-n", "-U", "-s", "128",
+        cmd = ["timeout", "-k", "1", "-s", "INT", str(WINDOW), "tcpdump", "-n", "-U", "--immediate-mode", "-s", "128",
                "-c", str(MAX_PKTS), "-i", ifc, "-w", path]
         procs.append((ifc, path, subprocess.Popen(cmd, stdout=DEVNULL, stderr=DEVNULL)))
     for _, _, p in procs:
