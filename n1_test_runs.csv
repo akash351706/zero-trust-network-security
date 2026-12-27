@@ -1,0 +1,865 @@
+session,cond,cls,type,blocked,acted,leak,block_window,method,alpha,score
+clean-admin-02,clean,benign,admin,False,False,1.0,,C0,0.05,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C0,0.05,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C0,0.05,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C0,0.05,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C0,0.05,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C0,0.05,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C0,0.05,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C0,0.05,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C0,0.05,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C0,0.05,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C0,0.05,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C0,0.05,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C0,0.05,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C0,0.05,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C0,0.05,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.05,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.05,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C0,0.05,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C0,0.05,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C0,0.05,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C0,0.05,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C0,0.05,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C0,0.05,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C0,0.05,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C0,0.05,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C0,0.05,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C0,0.05,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C0,0.05,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C0,0.05,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C0,0.05,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C0,0.05,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C0,0.05,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C0,0.05,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C0,0.05,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C0,0.05,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C0,0.05,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C0,0.05,p_raw
+clean-admin-02,clean,benign,admin,False,True,1.0,,C1,0.05,p_raw
+clean-admin-04,clean,benign,admin,False,True,1.0,,C1,0.05,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C1,0.05,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C1,0.05,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C1,0.05,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C1,0.05,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C1,0.05,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C1,0.05,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C1,0.05,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C1,0.05,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C1,0.05,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C1,0.05,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C1,0.05,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C1,0.05,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C1,0.05,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.05,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.05,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C1,0.05,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-admin-02,moderate,benign,admin,False,True,1.0,,C1,0.05,p_raw
+moderate-admin-04,moderate,benign,admin,False,True,1.0,,C1,0.05,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C1,0.05,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C1,0.05,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C1,0.05,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C1,0.05,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C1,0.05,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C1,0.05,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C1,0.05,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C1,0.05,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C1,0.05,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C1,0.05,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C1,0.05,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C1,0.05,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C1,0.05,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C1,0.05,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C1,0.05,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C1,0.05,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C1,0.05,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2,0.05,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2,0.05,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2,0.05,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2,0.05,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2,0.05,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2,0.05,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C2,0.05,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C2,0.05,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C2,0.05,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2,0.05,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2,0.05,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2,0.05,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2,0.05,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2,0.05,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2,0.05,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.05,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.05,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2,0.05,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-admin-02,moderate,benign,admin,False,True,1.0,,C2,0.05,p_raw
+moderate-admin-04,moderate,benign,admin,False,True,1.0,,C2,0.05,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2,0.05,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2,0.05,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2,0.05,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2,0.05,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C2,0.05,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C2,0.05,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C2,0.05,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2,0.05,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2,0.05,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C2,0.05,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C2,0.05,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C2,0.05,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C2,0.05,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2,0.05,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2,0.05,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2,0.05,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2,0.05,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2*,0.05,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2*,0.05,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2*,0.05,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2*,0.05,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2*,0.05,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2*,0.05,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C2*,0.05,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C2*,0.05,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C2*,0.05,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2*,0.05,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2*,0.05,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2*,0.05,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2*,0.05,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2*,0.05,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2*,0.05,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.05,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.05,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2*,0.05,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-admin-02,moderate,benign,admin,False,True,1.0,,C2*,0.05,p_raw
+moderate-admin-04,moderate,benign,admin,False,True,1.0,,C2*,0.05,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2*,0.05,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2*,0.05,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2*,0.05,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2*,0.05,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C2*,0.05,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C2*,0.05,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C2*,0.05,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2*,0.05,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2*,0.05,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C2*,0.05,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C2*,0.05,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C2*,0.05,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C2*,0.05,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2*,0.05,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2*,0.05,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2*,0.05,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2*,0.05,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C0,0.01,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C0,0.01,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C0,0.01,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C0,0.01,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C0,0.01,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C0,0.01,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C0,0.01,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C0,0.01,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C0,0.01,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C0,0.01,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C0,0.01,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C0,0.01,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C0,0.01,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C0,0.01,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C0,0.01,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.01,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.01,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C0,0.01,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C0,0.01,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C0,0.01,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C0,0.01,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C0,0.01,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C0,0.01,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C0,0.01,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C0,0.01,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C0,0.01,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C0,0.01,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C0,0.01,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C0,0.01,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C0,0.01,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C0,0.01,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C0,0.01,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C0,0.01,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C0,0.01,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C0,0.01,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C0,0.01,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C0,0.01,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C1,0.01,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C1,0.01,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C1,0.01,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C1,0.01,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C1,0.01,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C1,0.01,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C1,0.01,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C1,0.01,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C1,0.01,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C1,0.01,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C1,0.01,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C1,0.01,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C1,0.01,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C1,0.01,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C1,0.01,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.01,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.01,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C1,0.01,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C1,0.01,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C1,0.01,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C1,0.01,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C1,0.01,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C1,0.01,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C1,0.01,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C1,0.01,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C1,0.01,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C1,0.01,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C1,0.01,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C1,0.01,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C1,0.01,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C1,0.01,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C1,0.01,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C1,0.01,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C1,0.01,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C1,0.01,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C1,0.01,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C1,0.01,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2,0.01,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2,0.01,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2,0.01,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2,0.01,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2,0.01,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2,0.01,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C2,0.01,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C2,0.01,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C2,0.01,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2,0.01,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2,0.01,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2,0.01,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2,0.01,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2,0.01,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2,0.01,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.01,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.01,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2,0.01,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2,0.01,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2,0.01,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2,0.01,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2,0.01,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2,0.01,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2,0.01,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C2,0.01,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C2,0.01,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C2,0.01,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2,0.01,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2,0.01,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C2,0.01,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C2,0.01,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C2,0.01,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C2,0.01,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2,0.01,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2,0.01,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2,0.01,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2,0.01,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2*,0.01,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2*,0.01,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2*,0.01,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2*,0.01,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2*,0.01,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2*,0.01,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,C2*,0.01,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,C2*,0.01,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,C2*,0.01,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2*,0.01,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2*,0.01,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2*,0.01,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2*,0.01,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2*,0.01,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2*,0.01,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.01,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.01,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2*,0.01,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2*,0.01,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2*,0.01,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2*,0.01,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2*,0.01,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2*,0.01,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2*,0.01,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,C2*,0.01,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,C2*,0.01,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,C2*,0.01,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2*,0.01,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2*,0.01,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,C2*,0.01,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,C2*,0.01,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,C2*,0.01,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,C2*,0.01,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2*,0.01,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2*,0.01,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2*,0.01,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2*,0.01,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,live p>=0.5,,p_raw
+clean-admin-04,clean,benign,admin,False,False,1.0,,live p>=0.5,,p_raw
+clean-backup-02,clean,benign,backup,False,False,1.0,,live p>=0.5,,p_raw
+clean-backup-04,clean,benign,backup,False,False,1.0,,live p>=0.5,,p_raw
+clean-flash-02,clean,benign,flash,False,False,1.0,,live p>=0.5,,p_raw
+clean-flash-04,clean,benign,flash,False,False,1.0,,live p>=0.5,,p_raw
+clean-scan-02,clean,attack,scan,True,True,0.129364832659828,0.0,live p>=0.5,,p_raw
+clean-scan-04,clean,attack,scan,True,True,0.0999599679743795,0.0,live p>=0.5,,p_raw
+clean-scan-06,clean,attack,scan,True,True,0.07501440210682249,0.0,live p>=0.5,,p_raw
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,live p>=0.5,,p_raw
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,live p>=0.5,,p_raw
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,live p>=0.5,,p_raw
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,live p>=0.5,,p_raw
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,live p>=0.5,,p_raw
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,live p>=0.5,,p_raw
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,live p>=0.5,,p_raw
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,live p>=0.5,,p_raw
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,live p>=0.5,,p_raw
+clean-web-02,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-web-04,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-web-06,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-web-08,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-web-10,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-web-12,clean,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,live p>=0.5,,p_raw
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,live p>=0.5,,p_raw
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,live p>=0.5,,p_raw
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,live p>=0.5,,p_raw
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,live p>=0.5,,p_raw
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,live p>=0.5,,p_raw
+moderate-scan-02,moderate,attack,scan,True,True,0.1724137931034483,1.0,live p>=0.5,,p_raw
+moderate-scan-04,moderate,attack,scan,True,True,0.022900763358778626,0.0,live p>=0.5,,p_raw
+moderate-scan-06,moderate,attack,scan,True,True,0.022332506203473945,0.0,live p>=0.5,,p_raw
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.39233038348082594,3.0,live p>=0.5,,p_raw
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,live p>=0.5,,p_raw
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.2101010101010101,1.0,live p>=0.5,,p_raw
+moderate-syn-02,moderate,attack,syn,True,True,0.09164370982552801,0.0,live p>=0.5,,p_raw
+moderate-syn-04,moderate,attack,syn,True,True,0.09244707405010631,0.0,live p>=0.5,,p_raw
+moderate-syn-06,moderate,attack,syn,True,True,0.18597983908258578,0.0,live p>=0.5,,p_raw
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,live p>=0.5,,p_raw
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,live p>=0.5,,p_raw
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,live p>=0.5,,p_raw
+moderate-web-02,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-web-04,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-web-06,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-web-08,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-web-10,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+moderate-web-12,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_raw
+clean-admin-02,clean,benign,admin,False,False,1.0,,C0,0.05,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C0,0.05,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C0,0.05,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C0,0.05,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C0,0.05,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C0,0.05,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C0,0.05,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C0,0.05,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C0,0.05,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C0,0.05,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C0,0.05,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C0,0.05,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C0,0.05,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C0,0.05,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C0,0.05,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.05,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.05,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C0,0.05,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C0,0.05,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C0,0.05,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C0,0.05,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C0,0.05,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C0,0.05,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,C0,0.05,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,C0,0.05,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,C0,0.05,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,C0,0.05,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,C0,0.05,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C0,0.05,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.23529411764705882,2.0,C0,0.05,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.5535353535353535,4.0,C0,0.05,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,C0,0.05,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,C0,0.05,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,C0,0.05,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C0,0.05,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C0,0.05,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C0,0.05,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,C0,0.05,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C0,0.05,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,C0,0.05,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C0,0.05,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C0,0.05,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C0,0.05,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C1,0.05,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C1,0.05,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C1,0.05,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C1,0.05,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C1,0.05,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C1,0.05,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C1,0.05,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C1,0.05,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C1,0.05,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C1,0.05,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C1,0.05,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C1,0.05,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C1,0.05,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C1,0.05,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C1,0.05,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.05,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.05,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C1,0.05,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C1,0.05,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C1,0.05,p_old
+moderate-admin-04,moderate,benign,admin,False,True,1.0,,C1,0.05,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C1,0.05,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C1,0.05,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,C1,0.05,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,C1,0.05,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,C1,0.05,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,C1,0.05,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,C1,0.05,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C1,0.05,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.5142314990512334,4.0,C1,0.05,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C1,0.05,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,C1,0.05,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,C1,0.05,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,C1,0.05,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C1,0.05,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C1,0.05,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C1,0.05,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,C1,0.05,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C1,0.05,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,C1,0.05,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C1,0.05,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C1,0.05,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C1,0.05,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2,0.05,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2,0.05,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2,0.05,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2,0.05,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2,0.05,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2,0.05,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C2,0.05,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C2,0.05,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C2,0.05,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2,0.05,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2,0.05,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2,0.05,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2,0.05,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2,0.05,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2,0.05,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.05,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.05,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2,0.05,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C2,0.05,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2,0.05,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2,0.05,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2,0.05,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2,0.05,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,C2,0.05,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,C2,0.05,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,C2,0.05,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,C2,0.05,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,C2,0.05,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2,0.05,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.5142314990512334,4.0,C2,0.05,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C2,0.05,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,C2,0.05,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,C2,0.05,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,C2,0.05,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2,0.05,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2,0.05,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2,0.05,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,C2,0.05,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2,0.05,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,C2,0.05,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2,0.05,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2,0.05,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2,0.05,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2*,0.05,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2*,0.05,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2*,0.05,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2*,0.05,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2*,0.05,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2*,0.05,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C2*,0.05,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C2*,0.05,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C2*,0.05,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2*,0.05,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2*,0.05,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2*,0.05,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2*,0.05,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2*,0.05,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2*,0.05,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.05,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.05,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2*,0.05,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C2*,0.05,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2*,0.05,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2*,0.05,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2*,0.05,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2*,0.05,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,C2*,0.05,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,C2*,0.05,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,C2*,0.05,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,C2*,0.05,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,C2*,0.05,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C2*,0.05,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.5142314990512334,4.0,C2*,0.05,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C2*,0.05,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,C2*,0.05,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,C2*,0.05,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,C2*,0.05,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2*,0.05,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2*,0.05,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2*,0.05,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,C2*,0.05,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2*,0.05,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,C2*,0.05,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2*,0.05,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2*,0.05,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2*,0.05,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C0,0.01,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C0,0.01,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C0,0.01,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C0,0.01,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C0,0.01,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C0,0.01,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C0,0.01,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C0,0.01,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C0,0.01,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C0,0.01,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C0,0.01,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C0,0.01,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C0,0.01,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C0,0.01,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C0,0.01,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.01,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C0,0.01,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C0,0.01,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C0,0.01,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C0,0.01,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C0,0.01,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C0,0.01,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C0,0.01,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,C0,0.01,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,C0,0.01,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,C0,0.01,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,C0,0.01,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,C0,0.01,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,C0,0.01,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.5142314990512334,4.0,C0,0.01,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C0,0.01,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,C0,0.01,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,C0,0.01,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,C0,0.01,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C0,0.01,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C0,0.01,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C0,0.01,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,C0,0.01,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C0,0.01,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,C0,0.01,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C0,0.01,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C0,0.01,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C0,0.01,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C1,0.01,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C1,0.01,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C1,0.01,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C1,0.01,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C1,0.01,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C1,0.01,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C1,0.01,p_old
+clean-scan-04,clean,attack,scan,False,False,1.0,,C1,0.01,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C1,0.01,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C1,0.01,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C1,0.01,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C1,0.01,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C1,0.01,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C1,0.01,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C1,0.01,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.01,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C1,0.01,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C1,0.01,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C1,0.01,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C1,0.01,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C1,0.01,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C1,0.01,p_old
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C1,0.01,p_old
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C1,0.01,p_old
+moderate-scan-02,moderate,attack,scan,False,False,1.0,,C1,0.01,p_old
+moderate-scan-04,moderate,attack,scan,False,False,1.0,,C1,0.01,p_old
+moderate-scan-06,moderate,attack,scan,False,False,1.0,,C1,0.01,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.45722713864306785,5.0,C1,0.01,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C1,0.01,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C1,0.01,p_old
+moderate-syn-02,moderate,attack,syn,False,True,1.0,,C1,0.01,p_old
+moderate-syn-04,moderate,attack,syn,False,False,1.0,,C1,0.01,p_old
+moderate-syn-06,moderate,attack,syn,False,True,1.0,,C1,0.01,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C1,0.01,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C1,0.01,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C1,0.01,p_old
+moderate-web-02,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-web-06,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C1,0.01,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2,0.01,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2,0.01,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2,0.01,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2,0.01,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2,0.01,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2,0.01,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C2,0.01,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C2,0.01,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C2,0.01,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2,0.01,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2,0.01,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2,0.01,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2,0.01,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2,0.01,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2,0.01,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.01,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2,0.01,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2,0.01,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2,0.01,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2,0.01,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2,0.01,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2,0.01,p_old
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2,0.01,p_old
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2,0.01,p_old
+moderate-scan-02,moderate,attack,scan,False,False,1.0,,C2,0.01,p_old
+moderate-scan-04,moderate,attack,scan,False,False,1.0,,C2,0.01,p_old
+moderate-scan-06,moderate,attack,scan,False,False,1.0,,C2,0.01,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.45722713864306785,5.0,C2,0.01,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2,0.01,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C2,0.01,p_old
+moderate-syn-02,moderate,attack,syn,False,True,1.0,,C2,0.01,p_old
+moderate-syn-04,moderate,attack,syn,False,False,1.0,,C2,0.01,p_old
+moderate-syn-06,moderate,attack,syn,False,True,1.0,,C2,0.01,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2,0.01,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2,0.01,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2,0.01,p_old
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2,0.01,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,C2*,0.01,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,C2*,0.01,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,C2*,0.01,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,C2*,0.01,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,C2*,0.01,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,C2*,0.01,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,C2*,0.01,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,C2*,0.01,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,C2*,0.01,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,C2*,0.01,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,C2*,0.01,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,C2*,0.01,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,C2*,0.01,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,C2*,0.01,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,C2*,0.01,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.01,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,C2*,0.01,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,C2*,0.01,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,C2*,0.01,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,C2*,0.01,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,C2*,0.01,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,C2*,0.01,p_old
+moderate-flash-02,moderate,benign,flash,False,False,1.0,,C2*,0.01,p_old
+moderate-flash-04,moderate,benign,flash,False,False,1.0,,C2*,0.01,p_old
+moderate-scan-02,moderate,attack,scan,False,False,1.0,,C2*,0.01,p_old
+moderate-scan-04,moderate,attack,scan,False,False,1.0,,C2*,0.01,p_old
+moderate-scan-06,moderate,attack,scan,False,False,1.0,,C2*,0.01,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.45722713864306785,5.0,C2*,0.01,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.6166982922201139,5.0,C2*,0.01,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.9555555555555556,6.0,C2*,0.01,p_old
+moderate-syn-02,moderate,attack,syn,False,True,1.0,,C2*,0.01,p_old
+moderate-syn-04,moderate,attack,syn,False,False,1.0,,C2*,0.01,p_old
+moderate-syn-06,moderate,attack,syn,False,True,1.0,,C2*,0.01,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,C2*,0.01,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,C2*,0.01,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,C2*,0.01,p_old
+moderate-web-02,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-web-06,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,C2*,0.01,p_old
+clean-admin-02,clean,benign,admin,False,False,1.0,,live p>=0.5,,p_old
+clean-admin-04,clean,benign,admin,False,False,1.0,,live p>=0.5,,p_old
+clean-backup-02,clean,benign,backup,False,False,1.0,,live p>=0.5,,p_old
+clean-backup-04,clean,benign,backup,False,False,1.0,,live p>=0.5,,p_old
+clean-flash-02,clean,benign,flash,False,False,1.0,,live p>=0.5,,p_old
+clean-flash-04,clean,benign,flash,False,False,1.0,,live p>=0.5,,p_old
+clean-scan-02,clean,attack,scan,False,True,1.0,,live p>=0.5,,p_old
+clean-scan-04,clean,attack,scan,False,True,1.0,,live p>=0.5,,p_old
+clean-scan-06,clean,attack,scan,False,True,1.0,,live p>=0.5,,p_old
+clean-slowloris-02,clean,attack,slowloris,True,True,0.5,7.0,live p>=0.5,,p_old
+clean-slowloris-04,clean,attack,slowloris,True,True,0.33223684210526316,1.0,live p>=0.5,,p_old
+clean-slowloris-06,clean,attack,slowloris,True,True,0.1423841059602649,0.0,live p>=0.5,,p_old
+clean-syn-02,clean,attack,syn,True,True,0.25335697998479856,0.0,live p>=0.5,,p_old
+clean-syn-04,clean,attack,syn,True,True,0.19966281310211947,0.0,live p>=0.5,,p_old
+clean-syn-06,clean,attack,syn,True,True,0.44895393732603034,0.0,live p>=0.5,,p_old
+clean-udp-02,clean,attack,udp,True,True,0.1000020000400008,0.0,live p>=0.5,,p_old
+clean-udp-04,clean,attack,udp,True,True,0.1000020000400008,0.0,live p>=0.5,,p_old
+clean-udp-06,clean,attack,udp,True,True,0.1,0.0,live p>=0.5,,p_old
+clean-web-02,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+clean-web-04,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+clean-web-06,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+clean-web-08,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+clean-web-10,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+clean-web-12,clean,benign,web,False,False,1.0,,live p>=0.5,,p_old
+moderate-admin-02,moderate,benign,admin,False,False,1.0,,live p>=0.5,,p_old
+moderate-admin-04,moderate,benign,admin,False,False,1.0,,live p>=0.5,,p_old
+moderate-backup-02,moderate,benign,backup,False,False,1.0,,live p>=0.5,,p_old
+moderate-backup-04,moderate,benign,backup,False,False,1.0,,live p>=0.5,,p_old
+moderate-flash-02,moderate,benign,flash,True,True,0.5141065830721003,3.0,live p>=0.5,,p_old
+moderate-flash-04,moderate,benign,flash,True,True,0.665625,4.0,live p>=0.5,,p_old
+moderate-scan-02,moderate,attack,scan,True,True,0.13793103448275862,0.0,live p>=0.5,,p_old
+moderate-scan-04,moderate,attack,scan,False,True,1.0,,live p>=0.5,,p_old
+moderate-scan-06,moderate,attack,scan,False,True,1.0,,live p>=0.5,,p_old
+moderate-slowloris-02,moderate,attack,slowloris,True,True,0.3775811209439528,2.0,live p>=0.5,,p_old
+moderate-slowloris-04,moderate,attack,slowloris,True,True,0.5142314990512334,4.0,live p>=0.5,,p_old
+moderate-slowloris-06,moderate,attack,slowloris,True,True,0.5535353535353535,4.0,live p>=0.5,,p_old
+moderate-syn-02,moderate,attack,syn,True,True,0.19247015610651974,1.0,live p>=0.5,,p_old
+moderate-syn-04,moderate,attack,syn,True,True,0.1938152907460479,1.0,live p>=0.5,,p_old
+moderate-syn-06,moderate,attack,syn,True,True,0.3904559326736336,1.0,live p>=0.5,,p_old
+moderate-udp-02,moderate,attack,udp,True,True,0.10044702634777414,0.0,live p>=0.5,,p_old
+moderate-udp-04,moderate,attack,udp,True,True,0.15105619768832204,0.0,live p>=0.5,,p_old
+moderate-udp-06,moderate,attack,udp,True,True,0.4997498248774142,0.0,live p>=0.5,,p_old
+moderate-web-02,moderate,benign,web,False,True,1.0,,live p>=0.5,,p_old
+moderate-web-04,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_old
+moderate-web-06,moderate,benign,web,False,True,1.0,,live p>=0.5,,p_old
+moderate-web-08,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_old
+moderate-web-10,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_old
+moderate-web-12,moderate,benign,web,False,False,1.0,,live p>=0.5,,p_old

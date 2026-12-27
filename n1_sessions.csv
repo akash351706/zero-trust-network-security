@@ -1,0 +1,97 @@
+session,cond,type,class,split,order,t_start,netem,flows_total
+clean-flash-04,clean,flash,benign,test,1,1798355669.16,qdisc noqueue 0: root refcnt 2,626
+clean-web-09,clean,web,benign,cal,2,1798355698.42,qdisc noqueue 0: root refcnt 2,31
+clean-web-12,clean,web,benign,test,3,1798355725.22,qdisc noqueue 0: root refcnt 2,28
+clean-web-08,clean,web,benign,test,4,1798355752.68,qdisc noqueue 0: root refcnt 2,33
+moderate-web-01,moderate,web,benign,cal,5,1798355780.05,qdisc netem 8004: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,22
+clean-admin-02,clean,admin,benign,test,6,1798355806.78,qdisc noqueue 0: root refcnt 2,15
+clean-web-02,clean,web,benign,test,7,1798355835.52,qdisc noqueue 0: root refcnt 2,35
+moderate-slowloris-05,moderate,slowloris,attack,cal,8,1798355862.81,qdisc netem 8005: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,342
+moderate-scan-02,moderate,scan,attack,test,9,1798355890.63,qdisc netem 8006: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,348
+moderate-web-07,moderate,web,benign,cal,10,1798355929.18,qdisc netem 8007: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,16
+clean-backup-01,clean,backup,benign,cal,11,1798355958.36,qdisc noqueue 0: root refcnt 2,9
+moderate-admin-04,moderate,admin,benign,test,12,1798355986.15,qdisc netem 8008: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,11
+moderate-web-05,moderate,web,benign,cal,13,1798356014.89,qdisc netem 8009: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21
+clean-slowloris-06,clean,slowloris,attack,test,14,1798356042.06,qdisc noqueue 0: root refcnt 2,302
+moderate-udp-01,moderate,udp,attack,cal,15,1798356073.47,qdisc netem 800a: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,47731
+clean-web-03,clean,web,benign,cal,16,1798356118.23,qdisc noqueue 0: root refcnt 2,28
+clean-scan-06,clean,scan,attack,test,17,1798356145.44,qdisc noqueue 0: root refcnt 2,24302
+moderate-slowloris-01,moderate,slowloris,attack,cal,18,1798356225.15,qdisc netem 800b: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,348
+moderate-syn-05,moderate,syn,attack,cal,19,1798356256.38,qdisc netem 800c: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,8243
+moderate-backup-03,moderate,backup,benign,cal,20,1798356422.63,qdisc netem 800d: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,9
+clean-backup-04,clean,backup,benign,test,21,1798356454.2,qdisc noqueue 0: root refcnt 2,8
+clean-web-07,clean,web,benign,cal,22,1798356484.44,qdisc noqueue 0: root refcnt 2,36
+clean-syn-01,clean,syn,attack,cal,23,1798356514.85,qdisc noqueue 0: root refcnt 2,9828
+clean-web-11,clean,web,benign,cal,24,1798356647.64,qdisc noqueue 0: root refcnt 2,32
+moderate-web-12,moderate,web,benign,test,25,1798356676.89,qdisc netem 800e: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,23
+clean-udp-01,clean,udp,attack,cal,26,1798356708.64,qdisc noqueue 0: root refcnt 2,34999
+clean-flash-03,clean,flash,benign,cal,27,1798356815.84,qdisc noqueue 0: root refcnt 2,111
+clean-syn-06,clean,syn,attack,test,28,1798356846.48,qdisc noqueue 0: root refcnt 2,11137
+moderate-udp-03,moderate,udp,attack,cal,29,1798356990.12,qdisc netem 800f: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,39721
+clean-slowloris-02,clean,slowloris,attack,test,30,1798357092.94,qdisc noqueue 0: root refcnt 2,402
+moderate-scan-01,moderate,scan,attack,cal,31,1798357133.13,qdisc netem 8010: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,310
+moderate-syn-06,moderate,syn,attack,test,32,1798357169.65,qdisc netem 8011: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,10813
+clean-scan-02,clean,scan,attack,test,33,1798357290.41,qdisc noqueue 0: root refcnt 2,19302
+moderate-scan-06,moderate,scan,attack,test,34,1798357394.83,qdisc netem 8012: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,403
+moderate-udp-06,moderate,udp,attack,test,35,1798357427.82,qdisc netem 8013: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,9993
+clean-syn-05,clean,syn,attack,cal,36,1798357556.31,qdisc noqueue 0: root refcnt 2,12715
+clean-udp-05,clean,udp,attack,cal,37,1798357900.31,qdisc noqueue 0: root refcnt 2,49993
+moderate-syn-02,moderate,syn,attack,test,38,1798357967.39,qdisc netem 8014: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21780
+clean-scan-03,clean,scan,attack,cal,39,1798358009.08,qdisc noqueue 0: root refcnt 2,24977
+clean-admin-03,clean,admin,benign,cal,40,1798358093.26,qdisc noqueue 0: root refcnt 2,25
+moderate-udp-04,moderate,udp,attack,test,41,1798358120.81,qdisc netem 8015: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,32617
+moderate-flash-03,moderate,flash,benign,cal,42,1798358228.0,qdisc netem 8016: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,275
+clean-web-05,clean,web,benign,cal,43,1798358256.41,qdisc noqueue 0: root refcnt 2,31
+clean-flash-01,clean,flash,benign,cal,44,1798358284.38,qdisc noqueue 0: root refcnt 2,278
+clean-admin-04,clean,admin,benign,test,45,1798358313.46,qdisc noqueue 0: root refcnt 2,25
+clean-flash-02,clean,flash,benign,test,46,1798358339.84,qdisc noqueue 0: root refcnt 2,1952
+clean-udp-02,clean,udp,attack,test,47,1798358367.76,qdisc noqueue 0: root refcnt 2,49999
+moderate-syn-04,moderate,syn,attack,test,48,1798358405.59,qdisc netem 8017: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21634
+moderate-web-10,moderate,web,benign,test,49,1798358442.16,qdisc netem 8018: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,17
+moderate-backup-04,moderate,backup,benign,test,50,1798358468.57,qdisc netem 8019: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,4
+moderate-syn-01,moderate,syn,attack,cal,51,1798358609.09,qdisc netem 801a: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21529
+moderate-web-03,moderate,web,benign,cal,52,1798358646.91,qdisc netem 801b: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,14
+moderate-flash-02,moderate,flash,benign,test,53,1798358673.38,qdisc netem 801c: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,319
+clean-syn-02,clean,syn,attack,test,54,1798358700.16,qdisc noqueue 0: root refcnt 2,19735
+moderate-scan-05,moderate,scan,attack,cal,55,1798358738.81,qdisc netem 801d: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,1300
+clean-scan-05,clean,scan,attack,cal,56,1798358765.76,qdisc noqueue 0: root refcnt 2,24976
+moderate-scan-04,moderate,scan,attack,test,57,1798358803.72,qdisc netem 801e: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,393
+clean-web-01,clean,web,benign,cal,58,1798358830.3,qdisc noqueue 0: root refcnt 2,34
+moderate-flash-04,moderate,flash,benign,test,59,1798358856.77,qdisc netem 801f: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,320
+clean-udp-06,clean,udp,attack,test,60,1798358883.56,qdisc noqueue 0: root refcnt 2,50000
+moderate-web-11,moderate,web,benign,cal,61,1798358931.73,qdisc netem 8020: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,16
+moderate-slowloris-06,moderate,slowloris,attack,test,62,1798358958.12,qdisc netem 8021: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,495
+clean-web-04,clean,web,benign,test,63,1798358991.23,qdisc noqueue 0: root refcnt 2,38
+moderate-scan-03,moderate,scan,attack,cal,64,1798359017.67,qdisc netem 8022: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,478
+moderate-web-09,moderate,web,benign,cal,65,1798359044.27,qdisc netem 8023: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,17
+moderate-slowloris-04,moderate,slowloris,attack,test,66,1798359070.69,qdisc netem 8024: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,527
+clean-syn-03,clean,syn,attack,cal,67,1798359099.23,qdisc noqueue 0: root refcnt 2,16671
+clean-slowloris-05,clean,slowloris,attack,cal,68,1798359133.74,qdisc noqueue 0: root refcnt 2,503
+moderate-web-08,moderate,web,benign,test,69,1798359160.33,qdisc netem 8025: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21
+moderate-slowloris-03,moderate,slowloris,attack,cal,70,1798359186.84,qdisc netem 8026: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,344
+moderate-slowloris-02,moderate,slowloris,attack,test,71,1798359213.52,qdisc netem 8027: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,339
+moderate-admin-01,moderate,admin,benign,cal,72,1798359240.21,qdisc netem 8028: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,10
+clean-scan-01,clean,scan,attack,cal,73,1798359266.56,qdisc noqueue 0: root refcnt 2,24976
+clean-web-10,clean,web,benign,test,74,1798359302.8,qdisc noqueue 0: root refcnt 2,40
+moderate-udp-02,moderate,udp,attack,test,75,1798359329.24,qdisc netem 8029: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,48543
+clean-slowloris-04,clean,slowloris,attack,test,76,1798359370.6,qdisc noqueue 0: root refcnt 2,304
+clean-backup-03,clean,backup,benign,cal,77,1798359421.74,qdisc noqueue 0: root refcnt 2,10
+moderate-flash-01,moderate,flash,benign,cal,78,1798359448.18,qdisc netem 802a: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,353
+clean-udp-03,clean,udp,attack,cal,79,1798359474.93,qdisc noqueue 0: root refcnt 2,10000
+clean-admin-01,clean,admin,benign,cal,80,1798359705.93,qdisc noqueue 0: root refcnt 2,25
+moderate-udp-05,moderate,udp,attack,cal,81,1798359732.35,qdisc netem 802b: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,48357
+clean-slowloris-01,clean,slowloris,attack,cal,82,1798359772.77,qdisc noqueue 0: root refcnt 2,503
+clean-backup-02,clean,backup,benign,test,83,1798359803.34,qdisc noqueue 0: root refcnt 2,9
+moderate-backup-01,moderate,backup,benign,cal,84,1798359829.83,qdisc netem 802c: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,10
+clean-syn-04,clean,syn,attack,test,85,1798359856.34,qdisc noqueue 0: root refcnt 2,16608
+moderate-syn-03,moderate,syn,attack,cal,86,1798359959.24,qdisc netem 802d: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,21799
+clean-scan-04,clean,scan,attack,test,87,1798359996.29,qdisc noqueue 0: root refcnt 2,24980
+moderate-admin-02,moderate,admin,benign,test,88,1798360032.73,qdisc netem 802e: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,12
+clean-slowloris-03,clean,slowloris,attack,cal,89,1798360059.08,qdisc noqueue 0: root refcnt 2,505
+moderate-web-04,moderate,web,benign,test,90,1798360085.73,qdisc netem 802f: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,19
+moderate-admin-03,moderate,admin,benign,cal,91,1798360112.15,qdisc netem 8030: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,19
+moderate-backup-02,moderate,backup,benign,test,92,1798360138.51,qdisc netem 8031: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,10
+clean-udp-04,clean,udp,attack,test,93,1798360165.02,qdisc noqueue 0: root refcnt 2,49999
+clean-web-06,clean,web,benign,test,94,1798360209.46,qdisc noqueue 0: root refcnt 2,34
+moderate-web-06,moderate,web,benign,test,95,1798360237.32,qdisc netem 8032: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,23
+moderate-web-02,moderate,web,benign,test,96,1798360265.43,qdisc netem 8033: root refcnt 5 limit 1000 delay 200ms  40ms loss 10%,20

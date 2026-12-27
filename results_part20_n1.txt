@@ -1,0 +1,220 @@
+TASK 6 - full N1 (rules in n1_prereg.md)
+sessions 96 | windows 960 | saved flows 60776
+sessions per condition x class x split: {('clean', 'attack', 'cal'): 12, ('clean', 'attack', 'test'): 12, ('clean', 'benign', 'cal'): 12, ('clean', 'benign', 'test'): 12, ('moderate', 'attack', 'cal'): 12, ('moderate', 'attack', 'test'): 12, ('moderate', 'benign', 'cal'): 12, ('moderate', 'benign', 'test'): 12}
+
+CONDITION ESTIMATOR (logistic regression, fitted on calibration windows, scored on test windows)
+  three features       accuracy 0.996 [0.988, 1.000] on 265 windows
+    by true condition: clean 1.000, moderate 0.992
+  handshake time only  accuracy 1.000 [1.000, 1.000] on 265 windows
+    by true condition: clean 1.000, moderate 1.000
+  test windows without any handshake, by type: admin 0.70, backup 0.90, flash 0.28, scan 0.52, slowloris 0.47, syn 0.23, udp 1.00, web 0.06
+
+================ PRIMARY: current live model ================
+  calibration flows clean    benign    572
+  calibration flows clean    attack   2400
+  calibration flows moderate benign    554
+  calibration flows moderate attack   2400
+
+alpha 0.05: thresholds (q_ben, q_att) clean (0.4259, 0.2580), moderate (0.3361, 0.9530), pooled (0.4093, 0.6366)
+
+alpha 0.01: thresholds (q_ben, q_att) clean (0.5098, 0.9467), moderate (0.4768, 0.9968), pooled (0.4793, 0.9548)
+
+COVERAGE and SET SIZE, alpha 0.05 (target 0.95)
+  C0  clean    benign coverage 0.979 [0.917, 1.000]  set size 0.979 [0.917, 1.000]
+  C0  clean    attack coverage 0.949 [0.901, 0.989]  set size 0.970 [0.934, 0.997]
+  C0  moderate benign coverage 0.975 [0.862, 1.000]  set size 0.975 [0.862, 1.000]
+  C0  moderate attack coverage 0.695 [0.534, 0.853]  set size 0.799 [0.680, 0.914]
+  C1  clean    benign coverage 0.973 [0.893, 1.000]  set size 1.023 [1.000, 1.079]
+  C1  clean    attack coverage 0.979 [0.941, 0.999]  set size 1.000 [1.000, 1.000]
+  C1  moderate benign coverage 0.970 [0.839, 1.000]  set size 1.004 [1.000, 1.023]
+  C1  moderate attack coverage 0.901 [0.848, 0.952]  set size 1.003 [1.000, 1.007]
+  C2  clean    benign coverage 0.979 [0.917, 1.000]  set size 0.979 [0.917, 1.000]
+  C2  clean    attack coverage 0.949 [0.901, 0.989]  set size 0.970 [0.934, 0.997]
+  C2  moderate benign coverage 0.964 [0.819, 1.000]  set size 1.196 [1.114, 1.225]
+  C2  moderate attack coverage 0.965 [0.924, 0.997]  set size 1.064 [1.024, 1.109]
+  C2* clean    benign coverage 0.979 [0.917, 1.000]  set size 0.979 [0.917, 1.000]
+  C2* clean    attack coverage 0.949 [0.901, 0.989]  set size 0.970 [0.934, 0.997]
+  C2* moderate benign coverage 0.964 [0.819, 1.000]  set size 1.200 [1.124, 1.228]
+  C2* moderate attack coverage 0.981 [0.951, 1.000]  set size 1.080 [1.035, 1.128]
+
+FALSE BLOCKS (benign test sessions) and LEAK (attack test sessions), alpha 0.05
+  C0  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C0  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C1  clean    false blocks 0/12 [0.00, 0.24]  any action 2/12
+  C1  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C1  moderate false blocks 0/12 [0.00, 0.24]  any action 2/12
+  C1  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C2  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C2  moderate false blocks 0/12 [0.00, 0.24]  any action 2/12
+  C2  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C2* clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C2* moderate false blocks 0/12 [0.00, 0.24]  any action 2/12
+  C2* moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+
+COVERAGE and SET SIZE, alpha 0.01 (target 0.99)
+  C0  clean    benign coverage 1.000 [1.000, 1.000]  set size 1.131 [1.063, 1.286]
+  C0  clean    attack coverage 0.986 [0.960, 1.000]  set size 1.012 [1.000, 1.027]
+  C0  moderate benign coverage 1.000 [1.000, 1.000]  set size 1.180 [1.122, 1.275]
+  C0  moderate attack coverage 0.917 [0.867, 0.964]  set size 1.173 [1.067, 1.290]
+  C1  clean    benign coverage 0.997 [0.986, 1.000]  set size 1.134 [1.070, 1.278]
+  C1  clean    attack coverage 0.987 [0.960, 1.000]  set size 1.011 [1.001, 1.025]
+  C1  moderate benign coverage 0.993 [0.955, 1.000]  set size 1.229 [1.187, 1.298]
+  C1  moderate attack coverage 0.981 [0.951, 1.000]  set size 1.237 [1.098, 1.396]
+  C2  clean    benign coverage 1.000 [1.000, 1.000]  set size 1.131 [1.063, 1.286]
+  C2  clean    attack coverage 0.986 [0.960, 1.000]  set size 1.012 [1.000, 1.027]
+  C2  moderate benign coverage 0.993 [0.955, 1.000]  set size 1.464 [1.377, 1.509]
+  C2  moderate attack coverage 0.997 [0.993, 1.000]  set size 1.253 [1.115, 1.412]
+  C2* clean    benign coverage 1.000 [1.000, 1.000]  set size 1.131 [1.063, 1.286]
+  C2* clean    attack coverage 0.986 [0.960, 1.000]  set size 1.012 [1.000, 1.027]
+  C2* moderate benign coverage 0.993 [0.955, 1.000]  set size 1.466 [1.384, 1.509]
+  C2* moderate attack coverage 0.997 [0.993, 1.000]  set size 1.253 [1.115, 1.412]
+
+FALSE BLOCKS (benign test sessions) and LEAK (attack test sessions), alpha 0.01
+  C0  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C0  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C1  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C1  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C1  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C1  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C2  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C2  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+  C2* clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* clean    leak 0.207 [0.135, 0.287]  never blocked 0/12
+  C2* moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* moderate leak 0.212 [0.118, 0.317]  never blocked 0/12
+
+REFERENCE: current live rule (p >= 0.5, no conformal sets)
+  clean    false blocks 0/12 | leak 0.207 | never blocked 0/12
+  moderate false blocks 0/12 | leak 0.213 | never blocked 0/12
+  never blocked by attack type: {}
+
+PRE-SET VERDICT at alpha 0.05: N1 SHOWN
+  C0 misses a cell: True | C1 misses a cell: False | C2 >= 0.92 in all cells: True | benign false blocks C1 0, C2 0
+
+================ SECONDARY: model from before the first N1 retraining ================
+  calibration flows clean    benign    572
+  calibration flows clean    attack   2400
+  calibration flows moderate benign    554
+  calibration flows moderate attack   2400
+
+alpha 0.05: thresholds (q_ben, q_att) clean (0.1963, 0.3948), moderate (0.4600, 0.6524), pooled (0.3124, 0.6524)
+
+alpha 0.01: thresholds (q_ben, q_att) clean (0.4386, 0.9400), moderate (0.9774, 0.8311), pooled (0.9774, 0.9039)
+
+COVERAGE and SET SIZE, alpha 0.05 (target 0.95)
+  C0  clean    benign coverage 0.944 [0.795, 0.995]  set size 0.944 [0.795, 0.995]
+  C0  clean    attack coverage 0.971 [0.931, 0.996]  set size 0.990 [0.979, 0.998]
+  C0  moderate benign coverage 0.773 [0.690, 0.807]  set size 0.827 [0.753, 0.853]
+  C0  moderate attack coverage 0.758 [0.622, 0.888]  set size 0.785 [0.662, 0.905]
+  C1  clean    benign coverage 0.989 [0.963, 0.999]  set size 0.997 [0.989, 1.000]
+  C1  clean    attack coverage 0.979 [0.941, 1.000]  set size 0.999 [0.998, 1.000]
+  C1  moderate benign coverage 0.920 [0.819, 0.945]  set size 0.993 [0.974, 1.000]
+  C1  moderate attack coverage 0.953 [0.912, 0.987]  set size 0.990 [0.973, 1.000]
+  C2  clean    benign coverage 0.944 [0.795, 0.995]  set size 0.944 [0.795, 0.995]
+  C2  clean    attack coverage 0.971 [0.931, 0.996]  set size 0.990 [0.979, 0.998]
+  C2  moderate benign coverage 0.943 [0.912, 0.955]  set size 1.016 [1.000, 1.094]
+  C2  moderate attack coverage 0.953 [0.912, 0.987]  set size 1.158 [1.051, 1.273]
+  C2* clean    benign coverage 0.944 [0.795, 0.995]  set size 0.944 [0.795, 0.995]
+  C2* clean    attack coverage 0.971 [0.931, 0.996]  set size 0.990 [0.979, 0.998]
+  C2* moderate benign coverage 0.945 [0.921, 0.956]  set size 1.018 [1.002, 1.098]
+  C2* moderate attack coverage 0.953 [0.912, 0.987]  set size 1.158 [1.051, 1.273]
+
+FALSE BLOCKS (benign test sessions) and LEAK (attack test sessions), alpha 0.05
+  C0  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C0  moderate false blocks 2/12 [0.05, 0.45]  any action 4/12
+  C0  moderate leak 0.403 [0.253, 0.579]  never blocked 2/12
+  C1  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C1  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C1  moderate false blocks 2/12 [0.05, 0.45]  any action 5/12
+  C1  moderate leak 0.459 [0.286, 0.656]  never blocked 2/12
+  C2  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C2  moderate false blocks 2/12 [0.05, 0.45]  any action 4/12
+  C2  moderate leak 0.459 [0.286, 0.656]  never blocked 2/12
+  C2* clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C2* moderate false blocks 2/12 [0.05, 0.45]  any action 4/12
+  C2* moderate leak 0.459 [0.286, 0.656]  never blocked 2/12
+
+COVERAGE and SET SIZE, alpha 0.01 (target 0.99)
+  C0  clean    benign coverage 0.995 [0.979, 1.000]  set size 1.292 [1.178, 1.403]
+  C0  clean    attack coverage 1.000 [0.999, 1.000]  set size 1.020 [1.000, 1.058]
+  C0  moderate benign coverage 0.943 [0.914, 0.954]  set size 1.648 [1.624, 1.701]
+  C0  moderate attack coverage 1.000 [0.999, 1.000]  set size 1.205 [1.084, 1.334]
+  C1  clean    benign coverage 1.000 [1.000, 1.000]  set size 1.092 [1.024, 1.330]
+  C1  clean    attack coverage 0.981 [0.944, 1.000]  set size 1.347 [1.144, 1.591]
+  C1  moderate benign coverage 1.000 [1.000, 1.000]  set size 1.443 [1.404, 1.597]
+  C1  moderate attack coverage 0.988 [0.965, 1.000]  set size 1.619 [1.378, 1.855]
+  C2  clean    benign coverage 0.995 [0.979, 1.000]  set size 1.292 [1.178, 1.403]
+  C2  clean    attack coverage 1.000 [0.999, 1.000]  set size 1.020 [1.000, 1.058]
+  C2  moderate benign coverage 0.998 [0.990, 1.000]  set size 1.339 [1.309, 1.431]
+  C2  moderate attack coverage 0.983 [0.953, 1.000]  set size 1.613 [1.374, 1.850]
+  C2* clean    benign coverage 0.995 [0.979, 1.000]  set size 1.292 [1.178, 1.403]
+  C2* clean    attack coverage 1.000 [0.999, 1.000]  set size 1.020 [1.000, 1.058]
+  C2* moderate benign coverage 1.000 [1.000, 1.000]  set size 1.337 [1.308, 1.425]
+  C2* moderate attack coverage 0.983 [0.953, 1.000]  set size 1.613 [1.374, 1.850]
+
+FALSE BLOCKS (benign test sessions) and LEAK (attack test sessions), alpha 0.01
+  C0  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C0  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C0  moderate false blocks 2/12 [0.05, 0.45]  any action 4/12
+  C0  moderate leak 0.459 [0.286, 0.656]  never blocked 2/12
+  C1  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C1  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C1  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C1  moderate leak 0.732 [0.537, 0.915]  never blocked 6/12
+  C2  clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C2  moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2  moderate leak 0.732 [0.537, 0.915]  never blocked 6/12
+  C2* clean    false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* clean    leak 0.431 [0.252, 0.640]  never blocked 3/12
+  C2* moderate false blocks 0/12 [0.00, 0.24]  any action 0/12
+  C2* moderate leak 0.732 [0.537, 0.915]  never blocked 6/12
+
+REFERENCE: current live rule (p >= 0.5, no conformal sets)
+  clean    false blocks 0/12 | leak 0.431 | never blocked 3/12
+  moderate false blocks 2/12 | leak 0.426 | never blocked 2/12
+  never blocked by attack type: {('clean', 'scan'): 3, ('moderate', 'scan'): 2}
+
+PRE-SET VERDICT at alpha 0.05: N1 SHOWN
+  C0 misses a cell: True | C1 misses a cell: True | C2 >= 0.92 in all cells: True | benign false blocks C1 2, C2 2
+
+Limits: impairment only on the sender's outgoing side; two conditions far apart; flows in a session are not independent; one VM; replay, not live blocking; 12 test sessions per class and condition.
+
+---------------- NOTES (written 27 Dec 2026, after seeing the results) ----------------
+Recording: 96 of 96 sessions; netem present on all 48 moderate and absent on all 48 clean sessions;
+every calibration cell has at least 100 flows (smallest 554).
+
+Reading the verdict: N1 SHOWN under the rule in n1_prereg.md.
+- C0 (clean calibration only) misses moderate attack coverage: 0.695 [0.534, 0.853].
+- C1 (pooled) is borderline: 0.901 [0.848, 0.952]; the interval just reaches 0.95, so the rule does not count it as a miss.
+- Current live model: false blocks and leak are the SAME for C0, C1, C2, C2* (and the live p>=0.5 rule gives 0.213 against 0.212
+  under moderate). Better coverage did NOT change blocking in this replay.
+
+Added after seeing the results (exploratory, not pre-registered):
+- Moderate attack coverage, C2 minus C1, same 12 sessions: +0.065 [0.024, 0.109]; C2 higher in 6 sessions, equal in 6, lower in 0.
+- Moderate attack coverage by type: C0 {'scan': 0.937, 'slowloris': 0.535, 'syn': 0.325, 'udp': 0.985}
+                                    C1 {'scan': 0.938, 'slowloris': 0.848, 'syn': 0.817, 'udp': 1.0}
+                                    C2 {'scan': 0.938, 'slowloris': 0.923, 'syn': 1.0, 'udp': 1.0}
+- Median raw score of SYN flood flows: clean 1.0, moderate 0.458.
+
+Limits and unexplained items:
+- 154 moderate attack test flows score exactly at the moderate threshold. With thresholds rounded to 4 decimals C2 falls
+  from 0.965 to 0.917: coverage is sensitive to ties in the random-forest score. (Found by a rounded cross-check.)
+- Handshake time alone estimated the condition as well or better (1.000) than the three features (0.996).
+  Jitter and retransmissions added nothing for two conditions this far apart.
+- Test windows without any handshake: all UDP flood, most backup and admin. C2 then keeps the last estimate, else pooled.
+- Before recording, two moderate web check windows showed about 400 ms handshake time (cause unknown).
+- Web traffic pause was changed to 0.1-0.5 s before recording.
+- Warnings "Mean of empty slice" during recording: windows with no handshake; no data lost.
+- 12 test sessions per class and condition; 0/12 false blocks still allows up to 0.24 (95% interval).
