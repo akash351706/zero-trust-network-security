@@ -83,3 +83,19 @@
 - Boiling frog: all four policies.
 - The smoke run is only a check of the set-up and is not a result.
 - Pass rules are unchanged and are applied to the p = 1.0 prediction.
+
+## Addition on 27 Dec 2026, after the smoke run and before the full run
+
+### What the smoke run showed (n7_smoke_runs.csv, n7_smoke_steps.csv; 4 runs, not results)
+- burst5, L2 and B2 behaved as predicted (L2 leak 11, predicted about 10.6).
+- L1 with the current engine blocked on flow 9, predicted flow 6. All 9 flows were captured (1 per window), but
+  their calibrated scores were 0.30, 1.0, 0.50, 1.0, 0.28, 0.86, 1.0, 1.0, 1.0. So the assumption p = 1.0 does
+  not hold for single spaced flows. The cause is not yet tested.
+
+### What is added
+- Before the full run, measure the score of single spaced SYN flows (n7_pscore.py, 200 flows: 100 in back-to-back
+  windows, 100 after 7 quiet windows). This measures the detector only; no trust decision, no blocking.
+- A third prediction draws scores from that measurement (back-to-back for L1; after-quiet for gap, frog and best
+  patterns; bursts and L2 keep the earlier predictions). It is saved and committed before the full run.
+- The p = 1.0 prediction and the pass rules are NOT changed. A miss against them is reported as a miss.
+- This third prediction was added after seeing the smoke run, and is labelled so wherever it is used.
