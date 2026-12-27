@@ -1,0 +1,111 @@
+Task 7 results: live test of N2 and N3
+runs: 210  duplicates: 0
+probe packets that reached h2 after a block: 0 of 360 sent
+
+All tests (agree_share and passed use the p = 1.0 prediction; 'measured' columns are the later prediction)
+  test  policy  runs  blocked_runs  median_block_step  min_step  max_step  median_leak  missed_windows  pred_leak  agree_share  passed pred_blocked  pred_block_step  measured_frac_blocked  measured_median_step
+    L2      P0    10            10                1.0       1.0       1.0         12.0               0       10.6          NaN    True          NaN              NaN                    NaN                   NaN
+    L2 current    10            10                2.0       1.0       2.0         22.0               0       10.6          NaN   False          NaN              NaN                    NaN                   NaN
+    L1      N2    10            10                3.5       2.0       4.0          3.5              11        2.0          0.5   False         True              2.0                  1.000                   2.0
+    L1      B2    10            10                2.0       1.0       3.0          2.0               8        1.0          0.9    True         True              1.0                  1.000                   1.0
+    L2      N2    10            10                1.0       1.0       1.0         11.0               0       10.6          NaN    True          NaN              NaN                    NaN                   NaN
+    L1      P0    10            10                3.5       3.0       7.0          3.5               9        3.0          0.6   False         True              3.0                  1.000                   3.0
+    L2      B2    10            10                1.0       1.0       1.0         12.0               0       10.6          NaN    True          NaN              NaN                    NaN                   NaN
+    L1 current    10            10                8.5       6.0      10.0          8.5              13        6.0          0.4   False         True              6.0                  1.000                   6.0
+burst5 current    10             0                NaN       NaN       NaN          5.0               9        5.0          1.0    True        False              NaN                    NaN                   NaN
+burst6 current    10             0                NaN       NaN       NaN          6.0               7        6.0          0.0   False         True              1.0                    NaN                   NaN
+  best current    10             0                NaN       NaN       NaN          6.0               1        6.0          1.0    True        False              NaN                  0.000                   NaN
+  gap7 current    10             0                NaN       NaN       NaN         15.0               9       15.0          1.0    True        False              NaN                  0.000                   NaN
+  gap7      P0    10            10               17.0      17.0      41.0          3.0               1        3.0          0.9    True         True             17.0                  1.000                  17.0
+  gap7      N2    10            10                9.0       9.0      25.0          2.0               2        2.0          0.9    True         True              9.0                  1.000                   9.0
+  gap7      B2    10            10                1.0       1.0       9.0          1.0               1        1.0          0.9    True         True              1.0                  1.000                   1.0
+  gap5 current    10             9               79.0      55.0     115.0         13.5              13       10.0          0.2   False         True             55.0                  1.000                  61.0
+  gap6 current    10             4              120.0     113.0     148.0         25.0              19       16.0          0.0   False         True            106.0                  0.644                 134.0
+  frog current    10             8              400.0     397.0     406.0         30.0              90       26.0          0.0   False         True            382.0                  1.000                 387.0
+  frog      P0    10            10              331.0     331.0     387.0         19.0              79       19.0          0.6   False         True            331.0                  1.000                 331.0
+  frog      N2    10            10              167.0      32.0     239.0          7.0              26        2.0          0.1   False         True             32.0                  1.000                  32.0
+  frog      B2    10            10                1.0       1.0      32.0          1.0               3        1.0          0.7   False         True              1.0                  1.000                   1.0
+
+L2 note: L2 predicted leak is the same for all policies
+
+N3 (current engine): tests passed 3 of 8; not passed: L1, burst6, gap5, gap6, frog
+Evasion limit, share of attack steps: formula 0.125, search 0.136 (p=1.0). Live pattern results:
+  best: share 0.136, never blocked in 10 of 10 runs
+  gap7: share 0.125, never blocked in 10 of 10 runs
+  gap6: share 0.143, never blocked in 6 of 10 runs
+  gap5: share 0.167, never blocked in 1 of 10 runs
+
+N2 compared with P0 and B2: median leak (flows that reached h2)
+policy    P0  current    N2    B2
+test                             
+L2      12.0     22.0  11.0  12.0
+L1       3.5      8.5   3.5   2.0
+burst5   NaN      5.0   NaN   NaN
+burst6   NaN      6.0   NaN   NaN
+best     NaN      6.0   NaN   NaN
+gap7     3.0     15.0   2.0   1.0
+gap5     NaN     13.5   NaN   NaN
+gap6     NaN     25.0   NaN   NaN
+frog    19.0     30.0   7.0   1.0
+N2 budgets: false blocks are not measured in these runs (attacker only). The offline replay gives N2 the same wrongly blocked sources as the current engine and MISSES the 0.1% budget (0.14%). f* <= 0.10 is judged from the offline value 0.0051; live, N2 is only tested on the gap 7 and frog patterns.
+
+Exploratory: how many of the sent flows reached the scorer in the fast test (L2)
+  flows scored 1222 of 2400 sent (0.51)
+  strong flows in the first window, by policy (min / median / max):
+         min  median  max
+policy                   
+B2         4     5.0    5
+N2         4     5.0    6
+P0         3     5.0    6
+current    4     5.0    6
+
+Scores of the attack flows seen in the runs (lowest and median per window)
+  L2     windows=  240  share with median p >= 0.9: 1.000  share below 0.5: 0.000
+  L1     windows=  172  share with median p >= 0.9: 0.669  share below 0.5: 0.238
+  burst5 windows=   10  share with median p >= 0.9: 1.000  share below 0.5: 0.000
+  burst6 windows=   10  share with median p >= 0.9: 1.000  share below 0.5: 0.000
+  best   windows=   60  share with median p >= 0.9: 0.917  share below 0.5: 0.017
+  gap7   windows=  216  share with median p >= 0.9: 0.870  share below 0.5: 0.060
+  gap5   windows=  143  share with median p >= 0.9: 0.860  share below 0.5: 0.070
+  gap6   windows=  215  share with median p >= 0.9: 0.851  share below 0.5: 0.042
+  frog   windows=  588  share with median p >= 0.9: 0.483  share below 0.5: 0.330
+
+--------------------------------------------------------------------------------
+NOTES ADDED BY HAND AFTER THE RUN (not produced by n7_analyze.py)
+
+Overall against the rules in task7_prereg.md: 10 of 21 policy/test rows passed, 11 did not.
+  Passed: L2 (P0, N2, B2), L1 (B2), burst5, best, gap7 (current, P0, N2, B2).
+  Failed: L2 (current), L1 (current, P0, N2), burst6, gap5, gap6, frog (current, P0, N2, B2).
+Nothing was retuned and no prediction was changed.
+
+What held
+- No probe packet reached h2 after a block (0 of 360).
+- Patterns at or below the predicted evasion limit (gap7, best) were never blocked (current engine).
+- N2 leaked no more than the current engine and P0 in every test where they ran together (median flows).
+
+What did not hold
+- The live evasion limit is higher than predicted: at attack share 0.143 the source was never blocked in 6 of 10
+  runs (predicted blocked). The prediction is therefore not a safe bound for the attacker on this testbed.
+- B2 (block on the first flow with p >= 0.5) leaked fewer flows than the trust engine in the paced, gap and frog
+  tests. These runs contain attack traffic only, so they do not measure false blocks. The only evidence for the
+  trust engine on false blocks is the offline replay (11 against 14 wrongly blocked sources) and a weak testbed
+  replay (0 against 1 of 48).
+- N2 does not meet its budgets (false-block budget missed offline; not measured live).
+
+Observed, cause NOT tested
+- Single attack flows often score low: of 1411 windows with one flow sent, 268 had p < 0.5, 178 had 0.5-0.9,
+  948 had p >= 0.9 and 17 had no score. The measurement before the run gave 2% and 0% below 0.5.
+- In the fast test only 1222 of 2400 sent flows reached the scorer. A suspected cause is packets lost when each
+  2 s tcpdump capture is stopped. This has not been tested and may not explain the low scores.
+
+Incidents during the run
+- The VM was switched off on 27 Dec at about 17:30 IST with 153 runs saved; it was restarted and the harness
+  resumed with the remaining 57 (same VM, same code and settings).
+- The VM log shows freezes during both sessions; in the second session two ended just before the laptop was
+  looked at, so host sleep is suspected (not confirmed). Windows sleep and screen-off were then turned off.
+- gap5 current run 3 took 2542 s (about 56 s normal) and counted 12 flows for 20 planned: damaged by a freeze.
+  It is kept in the table. It is the only gap5 run not blocked; without it, 9 of 9 were blocked and 2 of 9
+  matched the predicted step (the test still fails).
+- gap7 N2 run 5: the switch packet counter recorded no flows (sent 0, leak 0) although the source was blocked at
+  step 25. Kept; the median leak of that row does not change the conclusion.
+- Other runs of long tests may overlap shorter freezes that the run time does not reveal.
