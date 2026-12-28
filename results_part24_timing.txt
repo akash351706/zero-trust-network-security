@@ -1,0 +1,28 @@
+Task 7d results: does the capture mode change the score? (run 28 Dec 2026)
+
+normal: flows 100, p<0.5 2, 0.5 to 0.9 7, p>=0.9 91, duration 600+ us 0, median duration 67 us (quartiles 60 to 78)
+immediate: flows 100, p<0.5 16, 0.5 to 0.9 22, p>=0.9 62, duration 600+ us 18, median duration 213 us (quartiles 169 to 448)
+D, share p<0.5: immediate minus normal 14.0 points, 95% interval 7.0 to 22.0, Fisher p = 0.0008
+E, share with duration 600+ us: immediate minus normal 18.0 points, 95% interval 11.0 to 26.0, Fisher p = 3e-06
+score against duration (both modes together):
+  0 to 100 us: flows 96, p<0.5 0
+  100 to 300 us: flows 59, p<0.5 0
+  300 to 600 us: flows 27, p<0.5 4
+  600 to 1000 us: flows 16, p<0.5 12
+  1000 us or more: flows 2, p<0.5 2
+
+NOTES (written by hand after the run; rules in n10_prereg.md)
+Verdicts
+- Hypothesis D SUPPORTED: 16% of flows scored below 0.5 with --immediate-mode, 2% without (rule: 10 points more).
+- Hypothesis E SUPPORTED: 18% of flows took 600 us or more with --immediate-mode, none without (same rule).
+Reading
+- With --immediate-mode the whole 3-packet exchange takes about 3 times longer (median 213 us against 67 us), and
+  no flow under 300 us scored below 0.5. The model treats a slower exchange as less like an attack. A likely reason
+  for the slowdown is that tcpdump is woken for every packet on a small VM; this was not measured.
+- This explains part of the low scores after the fix, not all of them: the 210 re-test runs had 53% of single-flow
+  windows below 0.5, against 16% here. The rest is unexplained.
+- Limitation of the detector: its score for a SYN flow depends on timing differences of less than a millisecond,
+  which a busy server or a measuring tool can change. This was seen on one testbed with one kind of attack.
+- Nothing was retuned. The model, the engine constants and the test patterns are unchanged.
+A first attempt on 28 Dec was stopped by hand, and a second failed to start because Mininet was not running. Any
+partial file from the first is kept in the VM as n10_flows_stopped.csv and was not used.
