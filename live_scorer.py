@@ -4,7 +4,7 @@ Run in the VM (tcpdump needs root), in the repo folder:
 Every WINDOW seconds it captures the traffic that each host sends into the switch,
 scores every flow with live_model.joblib, and feeds the scores to the TrustEngine,
 which writes RATELIMIT / BLOCK / UNBLOCK lines to /tmp/zt_cmds.txt."""
-import os, subprocess, tempfile, time
+import atexit, os, shutil, struct, subprocess, tempfile, time
 from subprocess import DEVNULL
 import joblib
 import numpy as np
@@ -19,18 +19,91 @@ MAX_FEED = 50       # confident flows per source fed to the engine per window
 SERVERS = {"10.0.0.2"}   # protected servers: only flows sent TO a server are scored
 MIN_P = 0.5         # scores below this are ignored (not evidence of an attack)
 STATS = {}          # latest per-source numbers from process_window (used by latency_harness.py)
+MARGIN = 1.1        # seconds: tcpdump hands over packets in blocks up to 1 s late
+CONTIGUOUS = True   # the next window starts where the last one ended
+_CAP, _DIR, _LAST_END = {}, None, None
 
 
 def capture(tmpdir):
-    procs = []
+    """One window of traffic per interface, cut out of captures that never stop.
+    Nothing is lost when a window ends, and tcpdump is not woken for every packet. The price is
+    that a window is handed over MARGIN seconds late. With CONTIGUOUS a window starts where the
+    last one ended, so packets that arrive while the scorer is busy are not lost either."""
+    global _LAST_END, _DIR
+    if _DIR is None:
+        _DIR = tempfile.mkdtemp(prefix="ztcap_")
+        atexit.register(stop_capture)
+    started = False
     for ifc in IFACES:
-        path = os.path.join(tmpdir, ifc + ".pcap")
-        cmd = ["timeout", "-k", "1", "-s", "INT", str(WINDOW), "tcpdump", "-n", "-U", "--immediate-mode", "-s", "128",
-               "-c", str(MAX_PKTS), "-i", ifc, "-w", path]
-        procs.append((ifc, path, subprocess.Popen(cmd, stdout=DEVNULL, stderr=DEVNULL)))
-    for _, _, p in procs:
-        p.wait()
-    return [(i, p) for i, p, _ in procs if os.path.exists(p) and os.path.getsize(p) > 24]
+        if ifc not in _CAP or _CAP[ifc]["proc"].poll() is not None:
+            _start(ifc)
+            started = True
+    if started:
+        time.sleep(0.7)
+    now = time.time()
+    t0 = now
+    if CONTIGUOUS and _LAST_END is not None and now - _LAST_END < WINDOW + MARGIN + 1:
+        t0 = _LAST_END
+    t1 = t0 + WINDOW
+    time.sleep(max(0.0, t1 + MARGIN - time.time()))
+    _LAST_END = t1
+    out = []
+    for ifc in IFACES:
+        c = _CAP[ifc]
+        _read_new(c)
+        keep = [r for ts, r in c["wait"] if t0 <= ts < t1][:MAX_PKTS]
+        c["wait"] = [(ts, r) for ts, r in c["wait"] if ts >= t1]
+        if keep:
+            path = os.path.join(tmpdir, ifc + ".pcap")
+            with open(path, "wb") as fh:
+                fh.write(c["head"] + b"".join(keep))
+            out.append((ifc, path))
+    return out
+
+
+def restart_windows():
+    """Forget where the last window ended, so that the next one starts now."""
+    global _LAST_END
+    _LAST_END = None
+
+
+def _start(ifc):
+    path = os.path.join(_DIR, ifc + ".pcap")
+    proc = subprocess.Popen(["tcpdump", "-n", "-U", "-s", "128", "-i", ifc, "-w", path],
+                            stdout=DEVNULL, stderr=DEVNULL)
+    _CAP[ifc] = {"proc": proc, "path": path, "pos": 0, "head": None, "wait": []}
+
+
+def _read_new(c):
+    """Read the complete records that tcpdump has added to its file since the last call."""
+    if not os.path.exists(c["path"]):
+        return
+    with open(c["path"], "rb") as fh:
+        fh.seek(c["pos"])
+        data = fh.read()
+    off = 0
+    if c["head"] is None:
+        if len(data) < 24:
+            return
+        c["head"], off = data[:24], 24
+    order = "<" if c["head"][:4] in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1") else ">"
+    unit = 1e9 if c["head"][:4] in (b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d") else 1e6
+    while off + 16 <= len(data):
+        sec, frac, size, _ = struct.unpack(order + "IIII", data[off:off + 16])
+        if off + 16 + size > len(data):
+            break                                   # half-written record: read it next time
+        c["wait"].append((sec + frac / unit, data[off:off + 16 + size]))
+        off += 16 + size
+    c["pos"] += off
+
+
+def stop_capture():
+    for c in _CAP.values():
+        if c["proc"].poll() is None:
+            c["proc"].terminate()
+    _CAP.clear()
+    if _DIR:
+        shutil.rmtree(_DIR, ignore_errors=True)
 
 
 def read_flows(files):
