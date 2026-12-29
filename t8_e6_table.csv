@@ -1,0 +1,10 @@
+level,syn_blocked,syn_median_s,syn_max_s,slow_blocked,slow_median_s,slow_max_s,normal_limited_or_blocked,normal_blocked,harmful
+clean,10/10,3.48,5.58,10/10,3.06,9.1,0/10,0,-
+delay50,10/10,3.3,7.51,10/10,18.12,37.1,0/10,0,slow slower
+delay100,10/10,3.62,5.65,9/10,18.31,24.28,0/10,0,"slow not blocked, slow slower"
+delay200,10/10,3.06,6.33,10/10,13.03,45.22,0/10,0,slow slower
+jitter20,10/10,3.18,6.1,10/10,9.23,27.42,0/10,0,slow slower
+jitter40,10/10,3.47,7.37,10/10,8.77,12.06,0/10,0,slow slower
+loss1,10/10,3.6,10.07,10/10,3.34,8.74,0/10,0,no
+loss5,10/10,3.5,9.58,10/10,3.02,5.52,0/10,0,no
+loss10,10/10,3.43,5.43,10/10,4.56,8.48,0/10,0,slow slower
