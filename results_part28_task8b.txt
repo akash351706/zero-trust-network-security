@@ -1,0 +1,58 @@
+TASK 8b: E4/E5 timing runs repeated on 31 Dec 2026 (rules in task8b_prereg.md). First recording kept.
+runs: first 160, repeat 160, same names True; windows: first 675, repeat 675
+attack start moment inside the window, largest difference between recordings: 0.000 s
+
+MACHINE LOAD (1-minute average, first window of each run)
+  first : median 1.69, max 14.92, runs above 1.5: 86 of 160
+  repeat: median 0.53, max 1.82, runs above 1.5: 5 of 160
+  repeat, load before the run (recorded by the script): max 1.98, above 2.0: 0, runs that waited: 2, longest wait 16.5 s
+
+E4: predicted against measured time to decision, s (fit on odd runs, test on even runs; pass: median error <= 0.5)
+  first : processing = 0.162 s + 1.424 ms per flow (343 windows) | test runs 80 | median abs error 0.995 s, max 5.99 s -> FAIL
+  repeat: processing = 0.103 s + 0.320 ms per flow (333 windows) | test runs 80 | median abs error 0.239 s, max 1.07 s -> PASS
+   attack  window_s  runs  median_measured  median_predicted  median_abs_err  max_abs_err
+port_scan         1    10             2.37              2.45            0.18         0.36
+port_scan         2    10             3.03              3.22            0.17         0.49
+slowloris         1    10             2.83              2.91            0.08         0.30
+slowloris         2    10             6.49              6.55            0.05         0.08
+syn_flood         1    10             2.46              2.13            0.32         0.35
+syn_flood         2    10             4.02              3.23            0.61         1.07
+udp_flood         1    10             2.88              3.23            0.32         0.53
+udp_flood         2    10             3.78              3.85            0.24         0.54
+
+E5 (SDN): attack start to BLOCK, s. Target (unchanged): 95% of blocks within 2 s
+   attack  window_s  median_first  p95_first  max_first  within_2s_first  blocked  median_repeat  p95_repeat  max_repeat  within_2s_repeat target
+port_scan         1          4.84       5.43       5.78            0.100       20           2.72        3.25        3.37              0.10 MISSED
+port_scan         2          4.67       6.38       6.88            0.050       20           3.10        4.09        4.13              0.00 MISSED
+slowloris         1          6.42      10.29      12.52            0.200       20           5.12        7.53        7.80              0.10 MISSED
+slowloris         2          6.72       9.84      10.02            0.050       20           6.53        7.34        7.88              0.00 MISSED
+syn_flood         1          5.59       8.41       8.89            0.000       20           2.61        3.04        3.38              0.00 MISSED
+syn_flood         2          7.32       9.06      10.06            0.000       20           4.01        4.83        4.92              0.00 MISSED
+udp_flood         1          6.83      13.20      13.55            0.000       20           3.23        4.04        7.45              0.00 MISSED
+udp_flood         2          8.38      14.06      14.22            0.000       20           3.95        4.57        4.65              0.00 MISSED
+      ALL         1          5.27      12.52      13.55            0.075       80           2.81        7.32        7.80              0.05 MISSED
+      ALL         2          6.86      12.14      14.22            0.025       80           3.76        6.89        7.88              0.00 MISSED
+  repeat, 1 s windows: within 2 s 0.050, 95% interval 0.02 to 0.122
+  repeat, 2 s windows: within 2 s 0.000, 95% interval 0.0 to 0.046
+
+STALLS: windows with processing above 1 s
+  first : 105 of 675 (15.6%), their median flows 2000, median load 2.00, longest 11.49 s
+  repeat: 65 of 675 (9.6%), their median flows 4994, median load 0.56, longest 5.36 s
+runs without a block: first 0, repeat 0
+
+NOTES ADDED BY HAND (31 Dec 2026)
+Recording: 160 of 160 runs, VM restarted, laptop not used. All 160 runs blocked.
+
+Verdicts, both recordings
+- E4: first FAIL (median error 0.995 s), repeat PASS (0.239 s), pass mark 0.5 s. Both are reported; the first is not replaced.
+- E5 (SDN): MISSED in both. Repeat, within 2 s: 0.000 with 2 s windows, 0.050 with 1 s windows. Target not changed.
+- Median time to block, all attacks: 2 s windows 6.86 s first, 3.76 s repeat; 1 s windows 5.27 s first, 2.81 s repeat.
+
+Limits
+- The repeat had much lower load, which fits the shorter delays. It does not prove that load was the only cause:
+  the VM was also restarted and the source of the first load was never recorded.
+- Slowloris with 2 s windows barely improved in block time (6.72 s to 6.53 s). Its time to first action (all 20 runs)
+  was longer in the repeat (median 4.93 s against 2.98 s): with the same attack start moment the model scored the early
+  windows differently from run to run. Looked at after the result; not explained.
+- Stalls: still 65 of 675 windows above 1 s (longest 5.36 s) with low load; their median was 4994 flows.
+  The stall counts here cover the 160 E4/E5 runs only (results_part27 counted all 1586 windows).
