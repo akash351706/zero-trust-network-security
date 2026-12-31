@@ -46,3 +46,9 @@ LIMITS OF B AND C
 
 CONCLUSION (E8)
 On these tests the three decision variants did not differ in detection or false actions. No claim is made that the gate helps. Harder benign cases (flash crowd, noisy scans by legitimate hosts) are not tested and are listed as future work.
+
+NOTE ADDED 31 Dec 2026 (found while building reproduce.py)
+Section C depends on the library version. With scikit-learn 1.7.2 (used on 24 Dec) the replay gives the table above.
+With scikit-learn 1.9.1 the retrained 70 percent model scores a little differently and the threshold variant blocks
+1 of 14 benign run-ips (Benign-220708, 10.0.0.3, 10 windows); full and nogate stay at 0. So the "all three the same"
+result of section C is not robust, and nothing should be built on it. requirements-reproduce.txt fixes 1.7.2.

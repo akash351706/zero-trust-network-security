@@ -1,0 +1,9 @@
+separation (0=none, 1=perfect) | feature | median clean | median moderate | median heavy
+0.94 | Flow Bytes/s | 3.945e+06 | 4.676e+04 | 665.8
+0.94 | Packet Length Variance | 4.293e+06 | 1.485e+06 | 1.395e+05
+0.94 | Packet Length Std | 2072 | 1218 | 264.1
+0.94 | Max Packet Length | 7240 | 2896 | 590.5
+0.94 | Bwd Packet Length Std | 2919 | 1415 | 0
+0.93 | Bwd Packet Length Max | 7240 | 2896 | 590.5
+0.87 | Fwd Header Length.1 | 232 | 168 | 100
+0.87 | Fwd Header Length | 232 | 168 | 100

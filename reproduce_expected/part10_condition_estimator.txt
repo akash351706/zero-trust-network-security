@@ -1,0 +1,5 @@
+fit on first half: medians {'clean': np.float64(7240.0), 'moderate': np.float64(2896.0), 'heavy': np.float64(2896.0)}  cuts: clean/moderate 4579  moderate/heavy 2896
+true clean: windows 147 | correct 1.000 | clean=147, moderate=0, heavy=0
+true moderate: windows 129 | correct 0.000 | clean=0, moderate=0, heavy=129
+true heavy: windows 154 | correct 1.000 | clean=0, moderate=0, heavy=154
+overall correct on the second halves: 0.700

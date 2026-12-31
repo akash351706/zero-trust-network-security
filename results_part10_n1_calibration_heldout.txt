@@ -19,3 +19,8 @@ What N1 can add is a stated per-condition guarantee (for example: 99% of normal 
 Limits: one traffic type (small curl loop, host h3 only); 261 to 312 flows per condition so the 1% threshold rests
 on the top 3 flows; flows from one loop are not independent so the conformal guarantee is approximate; flow level,
 not window level; the live scorer cannot yet tell which network condition applies (not built).
+
+NOTE ADDED 31 Dec 2026
+This table was made with the live model of 23 Dec, which was later replaced; that model file is not in the repository,
+so reproduce.py does not rebuild this table. With the present live_model.joblib the same flows give lower scores
+(clean mean 0.003, max 0.252; moderate max 0.075; heavy max 0.161). The numbers above are kept as measured.

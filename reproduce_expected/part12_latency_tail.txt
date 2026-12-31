@@ -1,0 +1,17 @@
+SYN/UDP runs with a decision: 179; slower than 10 s: 11
+
+--- syn_flood  decision at 57.4 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 57.38  56.74    0.61     0.03   0.67           0.0         1667      1667       1667 blocked
+
+--- syn_flood  decision at 53.3 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 53.34  52.63    0.66     0.05   0.22           0.0         1667      1667       1667 blocked
+
+--- syn_flood  decision at 50.5 s after 1 windows ---
+ win   t_s  cap_s  read_s  score_s  load1  clock_skew_s  total_flows  h1_flows  h1_strong   state
+   1 50.47  49.85    0.58     0.04   0.14           0.0         1639      1639       1639 blocked
+
+Spearman correlation with read_s (flood windows): {'total_flows': np.float64(0.58), 'load1': np.float64(0.31), 'h1_pcap_bytes': np.float64(-0.12)}
+read_s above 3 s: 35 of 321 windows;  score_s above 1 s: 6
+largest |clock_skew_s| in flood windows: 0.0

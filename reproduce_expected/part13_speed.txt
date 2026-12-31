@@ -1,0 +1,7 @@
+variant    attack     runs  det  RL BLK  med_s  max_s dec_med
+full       slowloris    15   15  15   0   6.25  15.01    6.18
+full       syn_flood    15   14  14   0   2.85   3.69    2.82
+nogate     slowloris    15   14  14   0   2.39  21.96    2.32
+nogate     syn_flood    15   14  14   0   4.46 140.01    4.46
+threshold  slowloris    15   15   0  15   2.44  10.47    2.35
+threshold  syn_flood    15   15   0  15   5.50   9.19    5.45
