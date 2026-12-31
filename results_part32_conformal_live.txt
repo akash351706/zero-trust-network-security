@@ -1,0 +1,24 @@
+PART 32 - CONFORMAL SETS IN THE LIVE PATH (31 Dec 2026)
+
+Saved thresholds (alpha: benign, attack): 0.05: 0, 0, 0.01: 0, 0
+
+alpha 0.05: the thresholds applied to the Task 9 flows (moderate and severe network)
+  benign: 9859 flows, ambiguous 5.0% | sessions with an ambiguous flow 41 of 80 | sessions with a flow p >= 0.5: 1 of 80
+  attack: 101872 flows, ambiguous 26.9% | sessions with an ambiguous flow 80 of 80 | sessions with a flow p >= 0.5: 80 of 80
+
+alpha 0.01: the thresholds applied to the Task 9 flows (moderate and severe network)
+  benign: 9859 flows, ambiguous 5.0% | sessions with an ambiguous flow 41 of 80 | sessions with a flow p >= 0.5: 1 of 80
+  attack: 101872 flows, ambiguous 26.9% | sessions with an ambiguous flow 80 of 80 | sessions with a flow p >= 0.5: 80 of 80
+
+Reading: with thresholds of 0.0 only a score of exactly 0 or 1 gives a one-label set, so under the rule in
+docs/trust_spec.md (ambiguous evidence -> rate limit) many normal hosts would be slowed, far more than the current
+p >= 0.5 rule touches. The sets come from data that was too easy to separate (part 17).
+
+DECISION: the conformal sets are NOT connected to the live decision. The live path uses the calibrated score only.
+This is a change from the plan (Task 2) and from docs/trust_spec.md sections 2 and 4. The plan asked for them
+because N1 depended on them; on correctly captured data the N1 claim is not supported (part 26, POOLED SUFFICIENT).
+The guide should be told and agree.
+Paper wording: conformal prediction was used to study score coverage offline; it does not drive blocking.
+
+Limits: offline, made after seeing the earlier results, one set of recordings. New thresholds fitted on harder
+data were not tried here; connecting them would change the measured system, so Tasks 8 and 9 would need new runs.
