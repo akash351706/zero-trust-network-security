@@ -52,3 +52,4 @@ network. The other variants were never run on those sessions. Those sessions are
 ## Limits known before the run
 One VM, emulated traffic, one tester; model trained on the same hosts and tools; at most 200 flows per window are
 saved; replay, not live blocking (a blocked host would stop sending).
+With 80 normal sessions, H1 can pass only if about 8 or more sessions are blocked by a baseline and not by full.
