@@ -1,0 +1,33 @@
+PART 33 - UNBLOCK TIME (rules in unblock_prereg.md)
+runs 10 (planned 10)
+
+           id    attack  run      t_start  flood_s  block_s  unblock_s  normal_s  drop_rule_seen  reach_after  windows
+U-udp_flood-1 udp_flood    1 1.798731e+09   10.035    3.793     94.141   122.194            True         True       67
+U-udp_flood-4 udp_flood    4 1.798731e+09   11.276    3.705     92.942   120.813            True         True       67
+U-syn_flood-4 syn_flood    4 1.798731e+09   10.097    3.017     93.681   121.760            True         True       67
+U-syn_flood-5 syn_flood    5 1.798731e+09   10.053    6.543     97.780   125.867            True         True       63
+U-syn_flood-1 syn_flood    1 1.798732e+09   10.034    3.257     94.073   122.060            True         True       67
+U-syn_flood-3 syn_flood    3 1.798732e+09   10.035    3.488     94.124   122.097            True         True       67
+U-udp_flood-2 udp_flood    2 1.798732e+09   10.026    3.635     93.889   121.977            True         True       67
+U-udp_flood-3 udp_flood    3 1.798732e+09   10.028    3.919     94.141   122.074            True         True       67
+U-syn_flood-2 syn_flood    2 1.798732e+09   10.052    3.466     94.252   122.017            True         True       67
+U-udp_flood-5 udp_flood    5 1.798732e+09   10.035    3.572     93.902   122.107            True         True       67
+
+flood start to BLOCK: measured in 10 of 10 runs, median 3.6 s, range 3.0 to 6.5 s
+flood end to UNBLOCK (speed limited): measured in 10 of 10 runs, median 94.1 s, range 92.9 to 97.8 s
+flood end to fully normal: measured in 10 of 10 runs, median 122.1 s, range 120.8 to 125.9 s
+
+R1: blocked, unblocked and reaching the server afterwards in 10 of 10 runs -> PASS
+R2: median to UNBLOCK 94.1 s (rule 87 to 101) -> PASS
+R3: median to fully normal 122.1 s (rule 115 to 129) -> PASS
+drop rule seen on the switch while blocked: 10 of 10 runs
+
+NOTES ADDED BY HAND (31 Dec 2026)
+Recording: one run without restarts, 31 Dec, about 21:02 to 21:24, current settings (2 s windows), 10 of 10 runs.
+All times agree with the controller log (unblock_audit_log.jsonl) within 0.001 s. In the log, one UNLIMIT
+appears at the moment of each BLOCK (the block replaces the speed limit); fully normal is the UNLIMIT after UNBLOCK.
+Predicted before the runs: UNBLOCK 92 to 96 s, fully normal 120 to 124 s. Medians 94.1 and 122.1 s are inside.
+One run (U-syn_flood-5) was outside the predicted range (not outside a pass rule, which uses the median): block 6.5 s,
+UNBLOCK 97.8 s. Its first flood window took 5.7 s to process (unblock_windows.csv).
+Not measured here: unblock time with the faster settings of results_part31 (1 s windows).
+Flood attacks that stop completely only; limits in unblock_prereg.md still apply.

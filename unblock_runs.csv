@@ -1,0 +1,11 @@
+id,attack,run,t_start,flood_s,block_s,unblock_s,normal_s,drop_rule_seen,reach_after,windows
+U-udp_flood-1,udp_flood,1,1798731077.259,10.035,3.793,94.141,122.194,True,True,67
+U-udp_flood-4,udp_flood,4,1798731216.679,11.276,3.705,92.942,120.813,True,True,67
+U-syn_flood-4,syn_flood,4,1798731356.337,10.097,3.017,93.681,121.76,True,True,67
+U-syn_flood-5,syn_flood,5,1798731496.079,10.053,6.543,97.78,125.867,True,True,63
+U-syn_flood-1,syn_flood,1,1798731639.56,10.034,3.257,94.073,122.06,True,True,67
+U-syn_flood-3,syn_flood,3,1798731779.002,10.035,3.488,94.124,122.097,True,True,67
+U-udp_flood-2,udp_flood,2,1798731918.651,10.026,3.635,93.889,121.977,True,True,67
+U-udp_flood-3,udp_flood,3,1798732058.246,10.028,3.919,94.141,122.074,True,True,67
+U-syn_flood-2,syn_flood,2,1798732197.769,10.052,3.466,94.252,122.017,True,True,67
+U-udp_flood-5,udp_flood,5,1798732337.632,10.035,3.572,93.902,122.107,True,True,67
