@@ -1,0 +1,41 @@
+SPEED STAGE A (rules in speed_prereg.md)
+attack runs 160 | windows 554 | normal sessions 50 | capture check flows 197
+
+Time from attack start to BLOCK, s (target unchanged: 95% within 2 s)
+   attack     cfg  runs  blocked  median   p95  within_2s  ci_low  ci_high
+port_scan current    20       20    2.64  3.86      0.050   0.009    0.236
+port_scan    fast    20       20    0.88  1.89      1.000   0.839    1.000
+slowloris current    20       20    5.22  8.71      0.150   0.052    0.360
+slowloris    fast    20       20    1.58  6.08      0.700   0.481    0.855
+syn_flood current    20       19    3.30   inf      0.000   0.000    0.161
+syn_flood    fast    20       20    1.40  1.94      1.000   0.839    1.000
+udp_flood current    20       20    3.64 19.81      0.000   0.000    0.161
+udp_flood    fast    20       20    1.11  1.86      1.000   0.839    1.000
+      ALL current    80       79    3.36  8.37      0.050   0.020    0.122
+      ALL    fast    80       80    1.36  5.30      0.925   0.846    0.965
+
+H1: median difference (current - fast) 2.00 s, 95% interval 1.62 to 2.28, Mann-Whitney p = 1.3e-22 -> PASS
+E5: fast settings within 2 s 0.925 -> MISSED
+G1: attacks blocked current 79, fast 80 -> PASS
+G2: normal sessions limited or blocked current 0, fast 0 (of 50) -> PASS
+G3: single SYN flows with p < 0.5: old capture 2.1%, new 2.0% (flows seen 97 and 100) -> PASS
+G4: processing time, 95th percentile: current 1.39 s, fast 0.47 s -> PASS
+    longest window: current 18.17 s, fast 0.89 s
+
+VERDICT: fast settings ADOPTED
+
+NOTES ADDED BY HAND (31 Dec 2026)
+Recording: one run without restarts, 31 Dec, attack runs about 19:41 to 20:19, normal sessions until about 20:59.
+160 of 160 attack runs, 50 of 50 normal sessions. Check before recording passed for both settings.
+ONE RUN COUNTED AS NOT BLOCKED, AND WHY: S-syn_flood-current-06. The scorer decided to block 2.095 s after the
+attack, but the controller applied it at 2.95 s, just after the script had read the log (0.6 s wait), so block_s is
+empty in speed_attacks.csv. The controller log (speed_audit_log.jsonl) shows the BLOCK. The table above keeps the
+pre-set handling (counted as never). Counted at 2.95 s instead, G1 is 80 against 80 and no verdict changes.
+The other 159 block times agree with the controller log within 0.01 s.
+Time to block by attack: syn, udp and port scan were within 2 s in 60 of 60 fast runs. All 6 fast runs over 2 s
+were slowloris (2.15, 2.36, 5.30, 5.70, 5.93 and 6.08 s).
+Capture drops with the new capture: 286,877 of 33.6 million packets received by ztcap (under 1%), ztcap_stats.log.
+G4 passed with little room (0.47 s against 0.5 s).
+Unexplained: before the run, Mininet's pingall showed 5 of 6 because h2 printed output of another program (nping);
+that reply had arrived. No such process was running when the recording started. Cause not known.
+Scope: SDN blocking on this testbed only. The AWS part of E5 is unchanged (missed, results_part29).
