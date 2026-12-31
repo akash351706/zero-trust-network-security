@@ -1,0 +1,33 @@
+SAME    N1 first recording         n1_table.csv
+SAME    N1 first recording         n1_test_runs.csv
+SAME    N1 first recording         results_part20_n1.txt
+SAME    N1 recorded again          n12_table.csv
+SAME    N1 recorded again          n12_test_runs.csv
+SAME    N1 recorded again          results_part26_n1_again.txt
+SAME    N3/N2 live, capture 1      n7_table.csv
+SAME    N3/N2 live, capture 1      results_part21_n3_n2.txt
+SAME    Capture diagnosis          results_part22_diag.txt
+SAME    N3/N2 live, capture 2      n9_table.csv
+SAME    N3/N2 live, capture 2      results_part23_rerun.txt
+SAME    Flow timing check          results_part24_timing.txt
+SAME    N3/N2 live, capture 3      n11_table.csv
+SAME    N3/N2 live, capture 3      results_part25_continuous.txt
+SAME    Latency model              latency_model_check.csv
+SAME    Difficult normal traffic   task3_runs.csv
+SAME    Difficult normal traffic   results_part16_task3.txt
+SAME    Delay tests, first run     t8_e4_table.csv
+SAME    Delay tests, first run     t8_e5_table.csv
+SAME    Delay tests, first run     t8_window_table.csv
+SAME    Delay tests, first run     t8_e6_table.csv
+SAME    Delay tests, first run     results_part27_task8.txt
+SAME    Delay tests, repeat        t8b_e4_table.csv
+SAME    Delay tests, repeat        t8b_e5_table.csv
+SAME    Delay tests, repeat        results_part28_task8b.txt
+SAME    AWS timing                 results_part29_task8aws.txt
+SAME    Ablation, harder traffic   t9_runs.csv
+SAME    Ablation, harder traffic   t9_table.csv
+SAME    Ablation, harder traffic   results_part30_task9.txt
+
+ALL SAME
+Not rebuilt here: parts 3 to 11 and the Phase 1.5 results (they need the public datasets, which are not in the
+repository), the results read from live runs only (parts 7, 9, 12 to 15, 17 to 19), and the recordings.

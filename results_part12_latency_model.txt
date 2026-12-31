@@ -35,3 +35,9 @@ NOTES AND LIMITS (written 23 Dec 2026)
   Slow runs are NOT predicted (max error 50.7 s SYN, 20.6 s UDP). These match the earlier unexplained slow cases. Cause not found.
 - The model takes the number of windows k and the flow counts as given. It does not predict k.
 - Port scan median 15.1 s to decision: the reason is not analysed here.
+
+NOTE ADDED 31 Dec 2026 (found while building reproduce.py)
+The numbers above use the first 945 window rows and 305 run rows. 96 window rows (30 more SYN flood runs) were added
+to the same files later on 23 Dec and this check was not run again. With all rows the median absolute errors are:
+port_scan 0.35 s, slowloris 0.04 s, syn_flood 0.16 s (84 runs), udp_flood 0.46 s. reproduce.py rebuilds the saved table
+from the first rows only.
