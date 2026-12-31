@@ -12,4 +12,6 @@ The rules in task8_prereg.md are unchanged. This note fixes what they left open.
 - A cold call is checked with the Lambda log line "Init Duration". Calls without it are reported and kept.
 - Cold end-to-end = warm live time + (median cold call - median warm call). It is computed, not measured.
 - No EC2 instance is needed or started: only the Lambda call is timed, not the effect on traffic (that was Task 5).
-- Every run and call is kept. FAULT stays empty. The variables are put back as they were after the direct calls.
+- Every run and call is kept. The variables are put back as they were after the direct calls.
+- FAULT must not be "fail" or "delay" (the function ignores any other value). Changed 31 Dec before any call: the
+  first version stopped on any non-empty value and stopped on the first try without making a call.

@@ -40,8 +40,12 @@ def set_env(client, env):
 def call(client, action):
     payload = {"action": action, "ip": IP, "decision_id": "t8aws", "reason": "T8 timing"}
     t0 = time.time()
-    r = client.invoke(FunctionName=FUNCTION, Payload=json.dumps(payload).encode(), LogType="Tail")
-    body = json.loads(r["Payload"].read() or b"{}")
+    try:
+        r = client.invoke(FunctionName=FUNCTION, Payload=json.dumps(payload).encode(), LogType="Tail")
+        body = json.loads(r["Payload"].read() or b"{}")
+    except Exception as exc:                        # a failed call is kept as a row
+        return {"t_sent": round(t0, 3), "call_s": round(time.time() - t0, 3),
+                "status": "ERROR " + type(exc).__name__, "init_ms": ""}
     t1 = time.time()
     log = base64.b64decode(r.get("LogResult", "")).decode(errors="replace")
     init = re.search(r"Init Duration: ([\d.]+) ms", log)
@@ -64,8 +68,10 @@ def cold(client=None):
     env.pop("COLD", None)
     if "BUCKET" not in env or "NACL_ID" not in env:
         sys.exit("STOP: the function variables could not be read. Nothing was changed.")
-    if env.get("FAULT"):
-        sys.exit("STOP: FAULT is set on the function. Clear it first. Nothing was changed.")
+    fault = env.get("FAULT", "")
+    print(f"FAULT value on the function: {fault!r}", flush=True)
+    if fault in ("fail", "delay"):                 # the only two values the function acts on
+        sys.exit("STOP: the test fault is still switched on. Nothing was changed.")
     done = count(COLD_CSV) // 2
     print(f"{PAIRS - done} pairs to do, {done} already done", flush=True)
     try:
