@@ -1,0 +1,34 @@
+TASK 8, AWS PART OF E5 (31 Dec 2026)
+
+LIVE: 20 SYN floods from h1 (inside Mininet), 2 s windows; AWS answers: 20 | statuses {'blocked': 20} | first-try answers 20
+seconds from attack start:
+  SDN block rule                     median 3.739  p95 4.328  min 2.379  max 4.590
+  AWS block answered (warm)          median 4.041  p95 4.624  min 2.651  max 4.990
+  AWS answer minus SDN rule          median 0.327  p95 0.470  min 0.164  max 0.476
+  Lambda call time in these runs     median 0.432  p95 0.478  min 0.284  max 0.622
+  within 2 s: 0 of 20 (95% interval 0.0 to 0.161) | target 95% -> MISSED
+  load before the run: max 0.87
+
+DIRECT CALLS: 20 cold and 20 warm (seconds, measured at the caller)
+  cold                               median 9.210  p95 9.602  min 8.760  max 9.606 | with Init Duration 20 of 20 | statuses {'blocked': 20}
+  warm                               median 0.290  p95 0.319  min 0.258  max 0.327 | with Init Duration 0 of 20 | statuses {'blocked': 20}
+  median cold - median warm = 8.919 s
+
+COMPUTED, NOT MEASURED - cold end to end = warm live time + 8.919 s: median 12.96 s, max 13.91 s, within 2 s: 0 of 20
+
+NOTES ADDED BY HAND (31 Dec 2026)
+- E5 verdict for AWS: MISSED. No live run had the AWS block answered within 2 s.
+- First try of the direct-call script stopped without making a call: it stopped on any FAULT value. Changed to stop
+  only on "fail" or "delay" (commit eac9064) and run again.
+- aws/aws_bridge.py was not in the VM folder. The committed file (eac9064) was downloaded there and used.
+- Temporary permission (GetFunctionConfiguration, UpdateFunctionConfiguration on zt-block) added to zt-bridge for the
+  direct calls only. The operator reported removing it; no screenshot of the removal yet.
+- The function variables were put back by the script after the direct calls.
+- t8aws_bridge_log.csv: 62 rows belong to these runs (no errors); the 58 older rows are from Task 5 (its injected
+  failures and one closed connection).
+
+LIMITS
+- One attack type (SYN flood). Only the Lambda answer is timed, not the effect on traffic (that was Task 5).
+- Why the cold call takes about 9 s was not examined. Init Duration itself was under 0.2 s. A likely reason, not
+  tested: the function loads the AWS library and creates its clients on the first call, with the default memory size.
+- 20 runs and 20 pairs, one evening, one region (ap-south-1).

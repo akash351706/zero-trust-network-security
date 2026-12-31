@@ -1,0 +1,21 @@
+id,part,attack,cond,window_s,run,t_attack,phase,decision_s,limit_s,block_s,block_decision_s,windows,aws_s,aws_call_s,aws_attempt,aws_status,load_start,waited_s,top
+AWS-live-01,AWS,syn_flood,clean,2,1,1798694450.022,0.729,4.067,4.057,4.058,4.067,3,4.522,0.467,1,blocked,0.16,0.0,16.7 python; 2.1 python3; 1.4 gnome-shell
+AWS-live-02,AWS,syn_flood,clean,2,2,1798694469.083,1.849,2.183,2.174,2.379,2.183,3,2.651,0.424,1,blocked,0.2,0.0,13.0 python; 4.2 tcpdump; 3.4 tcpdump
+AWS-live-03,AWS,syn_flood,clean,2,3,1798694484.03,0.772,3.68,3.754,3.755,3.68,3,4.011,0.284,1,blocked,0.14,0.0,10.3 python; 2.6 tcpdump; 2.0 python3
+AWS-live-04,AWS,syn_flood,clean,2,4,1798694501.35,1.784,2.46,2.487,2.487,2.46,3,2.903,0.438,1,blocked,0.41,0.0,10.0 python; 4.0 tcpdump; 3.3 tcpdump
+AWS-live-05,AWS,syn_flood,clean,2,5,1798694517.534,1.507,2.462,2.627,2.627,2.462,3,2.924,0.425,1,blocked,0.55,0.0,9.5 python; 2.9 tcpdump; 2.1 tcpdump
+AWS-live-06,AWS,syn_flood,clean,2,6,1798694532.591,0.453,3.789,3.784,3.987,3.789,3,4.263,0.430,1,blocked,0.5,0.0,9.1 python; 3.0 tcpdump; 2.3 tcpdump
+AWS-live-07,AWS,syn_flood,clean,2,7,1798694548.991,0.556,3.926,4.106,4.107,3.926,3,4.386,0.446,1,blocked,0.49,0.0,9.2 python; 4.4 tcpdump; 3.6 tcpdump
+AWS-live-08,AWS,syn_flood,clean,2,8,1798694566.335,1.108,2.963,3.064,3.064,2.963,3,3.436,0.440,1,blocked,0.68,0.0,9.3 python; 3.5 tcpdump; 3.3 tcpdump
+AWS-live-09,AWS,syn_flood,clean,2,9,1798694582.174,0.943,3.645,3.792,3.793,3.645,3,4.089,0.421,1,blocked,0.75,0.0,9.2 python; 3.9 tcpdump; 3.2 tcpdump
+AWS-live-10,AWS,syn_flood,clean,2,10,1798694598.706,0.715,3.526,3.518,3.723,3.526,3,3.887,0.316,1,blocked,0.74,0.0,9.2 python; 3.7 tcpdump; 3.4 tcpdump
+AWS-live-11,AWS,syn_flood,clean,2,11,1798694616.617,1.662,2.565,2.747,2.748,2.565,3,2.997,0.425,1,blocked,0.6,0.0,9.1 python; 2.8 tcpdump; 2.3 tcpdump
+AWS-live-12,AWS,syn_flood,clean,2,12,1798694632.049,1.065,3.39,3.429,3.43,3.39,3,3.862,0.447,1,blocked,0.62,0.0,8.9 python; 2.7 tcpdump; 2.4 tcpdump
+AWS-live-13,AWS,syn_flood,clean,2,13,1798694648.704,0.816,3.435,3.625,3.625,3.435,3,4.071,0.622,1,blocked,0.56,0.0,8.9 python; 3.3 tcpdump; 2.5 tcpdump
+AWS-live-14,AWS,syn_flood,clean,2,14,1798694664.91,0.452,4.015,4.014,4.014,4.015,3,4.484,0.470,1,blocked,0.87,0.0,8.9 python; 3.9 tcpdump; 3.3 tcpdump
+AWS-live-15,AWS,syn_flood,clean,2,15,1798694681.496,0.459,4.102,4.104,4.109,4.102,3,4.536,0.435,1,blocked,0.67,0.0,9.0 python; 4.1 tcpdump; 3.6 tcpdump
+AWS-live-16,AWS,syn_flood,clean,2,16,1798694699.481,1.944,4.524,4.589,4.59,4.524,4,4.99,0.447,1,blocked,0.67,0.0,9.1 python; 4.1 tcpdump; 3.4 tcpdump
+AWS-live-17,AWS,syn_flood,clean,2,17,1798694717.533,1.587,2.389,2.377,2.59,2.389,3,2.858,0.429,1,blocked,0.63,0.0,9.2 python; 4.2 tcpdump; 3.5 tcpdump
+AWS-live-18,AWS,syn_flood,clean,2,18,1798694733.257,1.413,2.671,2.67,2.681,2.671,3,3.157,0.440,1,blocked,0.64,0.0,9.1 python; 3.0 tcpdump; 2.3 tcpdump
+AWS-live-19,AWS,syn_flood,clean,2,19,1798694748.383,0.499,3.949,4.051,4.052,3.949,3,4.409,0.415,1,blocked,0.49,0.0,9.0 python; 3.0 tcpdump; 2.4 tcpdump
+AWS-live-20,AWS,syn_flood,clean,2,20,1798694764.809,0.211,4.147,4.313,4.314,4.147,3,4.605,0.413,1,blocked,0.78,0.0,9.0 python; 3.9 tcpdump; 3.4 tcpdump
