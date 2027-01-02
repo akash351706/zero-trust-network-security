@@ -1,0 +1,14 @@
+CLOUD COST OF THE AWS BLOCKING PATH - ESTIMATE FROM LIST PRICES, NOT A BILL (2 Jan 2027)
+
+Idle cost of the blocking service per 30 days (cleanup timer once a minute):
+  cleanup 0.5 s (assumed): Lambda $0.054 + S3 LIST $0.216 = $0.27
+  cleanup 2.0 s (assumed): Lambda $0.189 + S3 LIST $0.216 = $0.40
+
+Extra cost of 1,000 blocked addresses (block, record, audit, expiry): $0.019
+
+Lab test servers (not part of the blocking service):
+  2 x t3.micro + 2 public IPv4 while running: $0.0324 per hour ($23.65 per 730-hour month if left on)
+  2 x 8 GiB gp3 disks, also while stopped: $1.46 per month
+
+Not included: free-tier allowances (not subtracted), CloudWatch logs, data transfer, tax.
+Network ACL rules have no charge of their own.
