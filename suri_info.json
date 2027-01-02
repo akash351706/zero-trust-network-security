@@ -1,0 +1,1 @@
+{"version": "This is Suricata version 6.0.4 RELEASE", "rules_loaded": 53754, "rules_failed": 0, "cpus": 4, "limits": {"syn1": 152, "syn10": 1160, "udp1": 100}}

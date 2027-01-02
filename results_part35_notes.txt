@@ -1,0 +1,15 @@
+NOTES on results_part35_suricata.txt (written 2 Jan 2027, after the run)
+1. Suricata-ET 0/40 must not be read as "ET rules cannot detect these attacks". The default suricata.yaml has
+   HOME_NET containing 10.0.0.0/8 and EXTERNAL_NET = !HOME_NET. Attacker and victim are both 10.0.0.x, so any
+   rule written as EXTERNAL_NET -> HOME_NET could not fire. How many ET Open rules this affects was not counted.
+   A second run with EXTERNAL_NET any is defined in suri_prereg_any.md.
+2. Severity-3 "SURICATA STREAM" messages appeared in 16/50 normal sessions and in SYN flood runs. By the rules
+   fixed before the run, only severity 1 or 2 counts as an alert.
+3. H1 passed with 0 against 0: this run does not show a difference on normal traffic.
+4. Suricata capture drops: 800273 of 36270797 packets (2.2%), from suri_capture_stats.txt (the two lines are
+   listed twice in that file). In which runs the drops happened was not recorded.
+5. CPU and memory of "ours" in NORMAL sessions are not comparable: speed_run.benign scores the capture afterwards
+   with two configurations in the same process. Use the attack-run figures for the comparison. Memory of that
+   process was higher in normal sessions (538 MB) than in attack runs (285 MB); the cause was not checked.
+6. "ours" did not block in these runs (send=False), so these are detection decisions. Normal traffic and attack
+   tools are the same kinds used in training, which favours ours.

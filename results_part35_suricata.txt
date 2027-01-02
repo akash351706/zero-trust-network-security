@@ -1,0 +1,42 @@
+SURICATA COMPARISON (rules: suri_prereg.md)
+suri_info.json: {"version": "This is Suricata version 6.0.4 RELEASE", "rules_loaded": 53754, "rules_failed": 0, "cpus": 4, "limits": {"syn1": 152, "syn10": 1160, "udp1": 100}}
+suri_thresholds.json: {"limits": {"syn1": 152, "syn10": 1160, "udp1": 100}, "sessions": [{"type": "web", "syn1": 6, "syn10": 17, "udp1": 0}, {"type": "flash", "syn1": 76, "syn10": 580, "udp1": 0}, {"type": "admin", "syn1": 5, "syn10": 15, "udp1": 0}, {"type": "backup", "syn1": 1, "syn10": 1, "udp1": 0}, {"type": "noisy", "syn1": 2, "syn10": 6, "udp1": 0}]}
+
+ATTACK RUNS DETECTED
+  ours, block        40/40 [0.912, 1.000]
+      port_scan  10/10   median 1.24 s
+      slowloris  10/10   median 1.23 s
+      syn_flood  10/10   median 1.42 s
+      udp_flood  10/10   median 1.10 s
+      all detected runs: median 1.24 s
+  ours, first flag   40/40 [0.912, 1.000]
+      port_scan  10/10   median 1.24 s
+      slowloris  10/10   median 0.90 s
+      syn_flood  10/10   median 1.42 s
+      udp_flood  10/10   median 1.10 s
+      all detected runs: median 1.17 s
+  Suricata ET        0/40 [0.000, 0.088]
+      port_scan  0/10
+      slowloris  0/10
+      syn_flood  0/10
+      udp_flood  0/10
+  Suricata ET+rate   29/40 [0.572, 0.839]
+      port_scan  10/10   median 0.18 s
+      slowloris  0/10
+      syn_flood  10/10   median 0.06 s
+      udp_flood  9/10   median 0.04 s
+      all detected runs: median 0.07 s
+
+NORMAL SESSIONS ACTED ON / ALERTED
+  ours, limit or block   0/50 [0.000, 0.071]   by type: {'admin': 0, 'backup': 0, 'flash': 0, 'noisy': 0, 'web': 0}
+  Suricata ET            0/50 [0.000, 0.071]   by type: {'admin': 0, 'backup': 0, 'flash': 0, 'noisy': 0, 'web': 0}
+  Suricata ET+rate       0/50 [0.000, 0.071]   by type: {'admin': 0, 'backup': 0, 'flash': 0, 'noisy': 0, 'web': 0}
+  Suricata any alert     16/50 [0.208, 0.458]   by type: {'admin': 0, 'backup': 3, 'flash': 3, 'noisy': 10, 'web': 0}
+
+CPU (percent of one core) and memory (MB), median over attack runs; normal sessions in brackets
+  ours  cpu 15.9 (1.6)   memory 285 (538)
+  suri  cpu 31.1 (16.2)   memory 909 (1004)
+  ctrl  cpu 0.1 (0.1)   memory 61 (61)
+
+H1 (ours acts on no more normal sessions than ET+rate alerts on): PASS
+H2 (ours blocks at least as many attack runs as ET alerts on): PASS

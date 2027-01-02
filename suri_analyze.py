@@ -1,5 +1,5 @@
 """Results of the Suricata comparison (rules: suri_prereg.md)."""
-import json
+import json, sys
 from math import sqrt
 import pandas as pd
 
@@ -8,9 +8,12 @@ def wilson(k, n, z=1.959964):
     h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return f"{k}/{n} [{max(0, c - h):.3f}, {min(1, c + h):.3f}]"
 
-a, b = pd.read_csv("suri_attacks.csv"), pd.read_csv("suri_benign.csv")
-out = ["SURICATA COMPARISON (rules: suri_prereg.md)"]
-for f in ("suri_info.json", "suri_thresholds.json"):
+ANY = "any" in sys.argv[1:]
+PRE = "suri_any_" if ANY else "suri_"
+RESULT = "results_part36_suricata_any.txt" if ANY else "results_part35_suricata.txt"
+a, b = pd.read_csv(PRE + "attacks.csv"), pd.read_csv(PRE + "benign.csv")
+out = ["SURICATA COMPARISON (rules: suri_prereg_any.md, EXTERNAL_NET any)" if ANY else "SURICATA COMPARISON (rules: suri_prereg.md)"]
+for f in (PRE + "info.json", "suri_thresholds.json"):
     out.append(f"{f}: {json.dumps(json.load(open(f)))}")
 out += ["", "ATTACK RUNS DETECTED"]
 for name, col in (("ours, block", "block_s"), ("ours, first flag", "flag_s"), ("Suricata ET", "et_seen_s"),
@@ -40,4 +43,4 @@ out += ["", f"H1 (ours acts on no more normal sessions than ET+rate alerts on): 
         f"{'PASS' if a.block_s.notna().sum() >= a.et_seen_s.notna().sum() else 'FAIL'}"]
 text = "\n".join(out) + "\n"
 print(text)
-open("results_part35_suricata.txt", "w").write(text)
+open(RESULT, "w").write(text)

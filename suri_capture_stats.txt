@@ -1,0 +1,4 @@
+capture.kernel_packets                        | Total                     | 36270797
+capture.kernel_drops                          | Total                     | 800273
+capture.kernel_packets                        | Total                     | 36270797
+capture.kernel_drops                          | Total                     | 800273

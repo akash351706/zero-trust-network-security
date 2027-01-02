@@ -1,0 +1,39 @@
+{
+ "limits": {
+  "syn1": 152,
+  "syn10": 1160,
+  "udp1": 100
+ },
+ "sessions": [
+  {
+   "type": "web",
+   "syn1": 6,
+   "syn10": 17,
+   "udp1": 0
+  },
+  {
+   "type": "flash",
+   "syn1": 76,
+   "syn10": 580,
+   "udp1": 0
+  },
+  {
+   "type": "admin",
+   "syn1": 5,
+   "syn10": 15,
+   "udp1": 0
+  },
+  {
+   "type": "backup",
+   "syn1": 1,
+   "syn10": 1,
+   "udp1": 0
+  },
+  {
+   "type": "noisy",
+   "syn1": 2,
+   "syn10": 6,
+   "udp1": 0
+  }
+ ]
+}

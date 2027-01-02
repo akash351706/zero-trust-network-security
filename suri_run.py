@@ -11,8 +11,11 @@ import t8b_run as B
 import speed_run as S
 import fast_scorer as F
 
-ATT, BEN, ALERTS, CAL = "suri_attacks.csv", "suri_benign.csv", "suri_alerts.csv", "suri_thresholds.json"
-DIR = "/tmp/zt_suri"
+ANY = "any" in sys.argv[1:]          # suri_prereg_any.md: EXTERNAL_NET any
+PRE = "suri_any_" if ANY else "suri_"
+ATT, BEN, ALERTS = PRE + "attacks.csv", PRE + "benign.csv", PRE + "alerts.csv"
+CAL = "suri_thresholds.json"         # same rate-rule limits in both variants
+DIR = "/tmp/zt_suri_any" if ANY else "/tmp/zt_suri"
 FAST = os.path.join(DIR, "log", "fast.log")
 ATTACK_S, GAP, TICK = 20, 12, os.sysconf("SC_CLK_TCK")
 LINE = re.compile(r"^(\S+)\s+\[\*\*\] \[\d+:(\d+):\d+\] (.*?) \[\*\*\].*?\[Priority: (\d+)\] \{\S+\} (\d+\.\d+\.\d+\.\d+)")
@@ -146,8 +149,9 @@ def start_suricata(lim):
     shutil.rmtree(log, ignore_errors=True)
     os.makedirs(log)
     out = open(os.path.join(DIR, "stdout.log"), "w")
+    extra = ["--set", "vars.address-groups.EXTERNAL_NET=any"] if ANY else []
     p = subprocess.Popen(["suricata", "-c", "/etc/suricata/suricata.yaml", "-i", "s1-eth1", "-i", "s1-eth3",
-                          "--set", "default-rule-path=/var/lib/suricata/rules", "-k", "none", "-s", rules, "-l", log, "--set", "outputs.1.eve-log.enabled=no"],
+                          "--set", "default-rule-path=/var/lib/suricata/rules", "-k", "none", "-s", rules, "-l", log, "--set", "outputs.1.eve-log.enabled=no"] + extra,
                          stdout=out, stderr=subprocess.STDOUT)
     print("  starting Suricata (can take 1-2 minutes)", flush=True)
     text = ""
@@ -274,6 +278,8 @@ def main():
         sys.exit("STOP: the web server on h2 does not answer. In tab 2 run:  h2 python3 -m http.server 80 > /dev/null 2>&1 &")
     H.send(f"UNBLOCK {T.H1} t8", f"UNLIMIT {T.H1} t8")
     os.makedirs(DIR, exist_ok=True)
+    if ANY and not os.path.exists(CAL):
+        sys.exit("STOP: suri_thresholds.json from the first run is missing.")
     suri = None
     try:
         print("STEP 1: limits for the rate rules, from normal traffic (about 4 minutes)", flush=True)
@@ -291,7 +297,7 @@ def main():
             sys.exit("STOP: check failed, the long run is not started. Send a photo.")
         with open(os.path.join(DIR, "info.json"), "w") as f:
             json.dump({**loaded, "cpus": os.cpu_count(), "limits": cal["limits"]}, f)
-        shutil.copy(os.path.join(DIR, "info.json"), "suri_info.json")
+        shutil.copy(os.path.join(DIR, "info.json"), PRE + "info.json")
         print("CHECK PASSED", flush=True)
         attacks, normals = plan()
         done = set(pd.read_csv(ATT)["id"]) if os.path.exists(ATT) else set()
@@ -326,7 +332,7 @@ def main():
             if os.path.exists(stats):
                 with open(stats, errors="replace") as f:
                     last = [x for x in f if x.startswith("capture.")][-4:]
-                with open("suri_capture_stats.txt", "a") as f:
+                with open(PRE + "capture_stats.txt", "a") as f:
                     f.writelines(last)
     print("ALL DONE. files:", ATT, BEN, ALERTS, CAL)
 
