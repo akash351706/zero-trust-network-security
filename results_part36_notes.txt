@@ -1,0 +1,14 @@
+NOTES on results_part36_suricata_any.txt (written 2 Jan 2027, after the run)
+1. Suricata-ET alerted in 10/40 attack runs, all port scans, through "ET SCAN Suspicious inbound to MSSQL port 1433"
+   and "... Oracle SQL port 1521" (the scan covers ports 1-2000). No ET alert of severity 1 or 2 on floods or slowloris.
+2. Suricata-ET alerted in 50/50 normal sessions. Signatures: Python-urllib user agent (web, flash, noisy), curl /
+   .bin download from a dotted-quad address (backup), SSH scan (admin, which really runs nmap -sT). These are policy
+   and hunting alerts caused by how our own test traffic is written, and the admin one reports a real scan. They
+   must not be described as "Suricata blocks normal users": Suricata here only alerts.
+3. Our slowloris block times fall in two groups, about 1 s and about 6 s, in both runs. The slow group was 3/10 in
+   the first run and 7/10 in the second (median 1.23 s and 5.84 s). Nothing in our system was changed. The cause was
+   not examined.
+4. Suricata capture drops: 567823 of 30773460 packets (1.8%).
+5. suri_any_alerts.csv keeps at most 200 alert lines per run; 19 runs reached that limit. Detection, times and the
+   per-session counts were computed from all alerts, before the cut.
+6. The variant was defined after seeing the first result (suri_prereg_any.md). Both runs are reported.
