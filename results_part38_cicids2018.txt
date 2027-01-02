@@ -1,0 +1,30 @@
+CSE-CIC-IDS2018, two days (plan: cicids2018_plan.md). scikit-learn 1.7.2
+day15: rows 1,048,575 | used 1,040,548 | dropped 8,027 | unmatched features none | rows repeating another row's 79 features and label: 15.8%
+    {'Benign': 988050, 'DoS attacks-GoldenEye': 41508, 'DoS attacks-Slowloris': 10990}
+day21: rows 1,048,575 | used 1,048,575 | dropped 0 | unmatched features none | rows repeating another row's 79 features and label: 46.5%
+    {'DDOS attack-HOIC': 686012, 'Benign': 360833, 'DDOS attack-LOIC-UDP': 1730}
+
+A1. Testbed model (live_model.joblib, unchanged) on all CSE-CIC-IDS2018 flows
+  AUROC calibrated 0.2681 (raw 0.2681) | Brier calibrated 0.3665 | flows 2,089,123
+    flag at >= 0.5: benign 17.5628% (236,902/1,348,883) | attack 0.0000% | DoS attacks-GoldenEye 0.00% ; DoS attacks-Slowloris 0.00% ; DDOS attack-LOIC-UDP 0.00% ; DDOS attack-HOIC 0.00%
+    flag at >= 0.9: benign 15.7197% (212,040/1,348,883) | attack 0.0000% | DoS attacks-GoldenEye 0.00% ; DoS attacks-Slowloris 0.00% ; DDOS attack-LOIC-UDP 0.00% ; DDOS attack-HOIC 0.00%
+  pass target (AUROC >= 0.90 and benign flagged <= 1% at 0.5): NOT MET
+
+B. Trained and tested inside CSE-CIC-IDS2018, time-ordered split: train 112,302 (capped) | calibration 416,757 | test 417,292
+  RAW: AUROC 0.99996 | Brier 0.002306 | highest score on benign 0.9467, on attack 1.0000
+    flag at >= 0.5: benign 0.0308% (83/269,577) | attack 99.4855% | DoS attacks-GoldenEye 99.99% ; DoS attacks-Slowloris 86.22% ; DDOS attack-LOIC-UDP 96.47% ; DDOS attack-HOIC 99.67%
+    flag at >= 0.9: benign 0.0059% (16/269,577) | attack 96.4459% | DoS attacks-GoldenEye 99.43% ; DoS attacks-Slowloris 57.01% ; DDOS attack-LOIC-UDP 87.18% ; DDOS attack-HOIC 96.89%
+  CAL: AUROC 0.99956 | Brier 0.002045 | highest score on benign 0.9930, on attack 1.0000
+    flag at >= 0.5: benign 0.0252% (68/269,577) | attack 99.4246% | DoS attacks-GoldenEye 99.99% ; DoS attacks-Slowloris 84.18% ; DDOS attack-LOIC-UDP 93.59% ; DDOS attack-HOIC 99.64%
+    flag at >= 0.9: benign 0.0145% (39/269,577) | attack 99.0116% | DoS attacks-GoldenEye 99.99% ; DoS attacks-Slowloris 77.36% ; DDOS attack-LOIC-UDP 93.59% ; DDOS attack-HOIC 99.30%
+  B3: AUROC 0.99988 | Brier 0.056333 | highest score on benign 0.7591, on attack 0.8171
+    flag at >= 0.5: benign 0.0364% (98/269,577) | attack 99.5139% | DoS attacks-GoldenEye 99.99% ; DoS attacks-Slowloris 87.70% ; DDOS attack-LOIC-UDP 96.79% ; DDOS attack-HOIC 99.67%
+    flag at >= 0.9: benign 0.0000% (0/269,577) | attack 0.0000% | DoS attacks-GoldenEye 0.00% ; DoS attacks-Slowloris 0.00% ; DDOS attack-LOIC-UDP 0.00% ; DDOS attack-HOIC 0.00%
+
+Comparisons at >= 0.5
+  CAL minus B3: benign flagged -0.01113% [95% -0.01521%, -0.00742%] (only CAL: 0, only B3: 30) | attack detected -0.0894%
+  CAL minus RAW: benign flagged -0.00556% [95% -0.00853%, -0.00297%] (only CAL: 0, only RAW: 15) | attack detected -0.0609%
+H1 (CAL flags less benign than B3, interval excludes 0, detects at most 1 point less): PASSED
+
+Limits: no source address in these files, so trust memory, gate and blocking are not tested; no port scan flows; flows of one session are not independent, so intervals are optimistic; both published files hold exactly 1,048,575 rows (the spreadsheet row limit); the dataset has reported labelling and flow errors; repeated rows were kept, so near-identical flows can sit in both train and test.
+Done in 38 s

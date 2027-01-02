@@ -1,0 +1,9 @@
+A2. Model trained only on the CICIDS2017 training split, tested on all CSE-CIC-IDS2018 flows used above. scikit-learn 1.7.2
+CICIDS2017: train 183,175 (capped) | calibration 562,170
+
+Results on CSE-CIC-IDS2018
+  AUROC calibrated 0.6921 (raw 0.6287) | Brier calibrated 0.3434 | flows 2,089,123
+    flag at >= 0.5: benign 0.0218% (294/1,348,883) | attack 2.4573% | DoS attacks-GoldenEye 18.28% ; DoS attacks-Slowloris 96.49% ; DDOS attack-LOIC-UDP 0.00% ; DDOS attack-HOIC 0.00%
+    flag at >= 0.9: benign 0.0151% (204/1,348,883) | attack 2.4402% | DoS attacks-GoldenEye 18.07% ; DoS attacks-Slowloris 96.12% ; DDOS attack-LOIC-UDP 0.00% ; DDOS attack-HOIC 0.00%
+  pass target (AUROC >= 0.90 and benign flagged <= 1% at 0.5): NOT MET
+Done in 58 s
