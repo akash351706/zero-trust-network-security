@@ -28,6 +28,10 @@ class Full:
         return st == "blocked", acted
 
 
+class Mixed(Full):                 # same engine and constants; it is fed every flow, not only the strong ones
+    pass
+
+
 class First:                       # B2: first flow with p >= 0.5
     def __init__(self):
         self.on = False
@@ -63,12 +67,13 @@ class Timer:                       # full decides the block; a fixed timer relea
         return blocked, acted
 
 
-def feeds(flows, nwin):
+def feeds(flows, nwin, mixed=False):
     by = {w: g.sort_values("Time")["p_cal"].values for w, g in flows.groupby("window")}
     out = []
     for w in range(nwin):
         ps = by.get(w, np.array([]))
-        strong = ps[ps >= MIN_P]
+        # mixed: every flow is evidence and one below 0.5 counts as normal (0.0)
+        strong = np.where(ps >= MIN_P, ps, 0.0) if mixed else ps[ps >= MIN_P]
         if len(strong) > MAX_FEED:
             strong = strong[np.linspace(0, len(strong) - 1, MAX_FEED).astype(int)]
         out.append(list(strong) if len(strong) else [0.0])
@@ -88,11 +93,11 @@ def main(folder):
         g = flows.get(s["session"], none)
         if not len(g):
             empty.append(s["session"])
-        fd = feeds(g, len(t))
+        fd, fm = feeds(g, len(t)), feeds(g, len(t), mixed=True)
         if s["part"] != "recovery":
             ps = g["p_cal"]
-            for name, e in (("full", Full()), ("B2", First()), ("B4", Gate())):
-                res = [e.window(f, t[i]) for i, f in enumerate(fd)]
+            for name, e in (("full", Full()), ("mixed", Mixed()), ("B2", First()), ("B4", Gate())):
+                res = [e.window(f, t[i]) for i, f in enumerate(fm if name == "mixed" else fd)]
                 first = next((i for i, (b, _) in enumerate(res) if b), None)
                 rows.append({"session": s["session"], "part": s["part"], "type": s["type"], "level": s["level"],
                              "net": s["net"], "rule": name, "blocked": int(first is not None),
@@ -101,8 +106,8 @@ def main(folder):
                              "share_p90": float((ps >= 0.9).mean()) if len(ps) else 0.0})
         else:
             start, stop = s["attack_start"], s["attack_end"]
-            for name, e in (("full", Full()), ("timer60", Timer(60)), ("timer120", Timer(120))):
-                state = [e.window(f, t[i])[0] for i, f in enumerate(fd)]
+            for name, e in (("full", Full()), ("mixed", Mixed()), ("timer60", Timer(60)), ("timer120", Timer(120))):
+                state = [e.window(f, t[i])[0] for i, f in enumerate(fm if name == "mixed" else fd)]
                 first = next((i for i, b in enumerate(state) if b and t[i] >= start), None)
                 let, total, release = 0.0, 0.0, None
                 if first is not None:
@@ -130,37 +135,39 @@ def main(folder):
     ben = N.pivot(index="session", columns="rule", values="blocked")
     act = N.pivot(index="session", columns="rule", values="acted")
     say(f"\nPART A, noisy normal sessions: {len(ben)}")
-    for r in ("full", "B2", "B4"):
+    rules = ("full", "mixed", "B2", "B4")
+    for r in rules:
         k = int(ben[r].sum())
         ci = binomtest(k, len(ben)).proportion_ci(method="wilson")
         say(f"  {r:5s} blocked {k}/{len(ben)} [{ci.low:.3f}, {ci.high:.3f}] | any action {int(act[r].sum())}")
     tests = []
-    for r in ("B2", "B4"):
-        only_r = int(((ben[r] == 1) & (ben.full == 0)).sum()); only_f = int(((ben.full == 1) & (ben[r] == 0)).sum())
-        p = binomtest(only_f, only_f + only_r, 0.5).pvalue if only_f + only_r else 1.0
-        tests.append([r, p, only_r, only_f])
-    order = sorted(range(2), key=lambda i: tests[i][1])
-    adj = [0.0, 0.0]
-    adj[order[0]] = min(1.0, 2 * tests[order[0]][1])
-    adj[order[1]] = max(adj[order[0]], tests[order[1]][1])
-    for (r, p, only_r, only_f), a in zip(tests, adj):
-        if ben.full.sum() == 0 and ben[r].sum() == 0:
+    for x, r in (("full", "B2"), ("full", "B4"), ("mixed", "B2"), ("mixed", "full")):
+        only_r = int(((ben[r] == 1) & (ben[x] == 0)).sum()); only_x = int(((ben[x] == 1) & (ben[r] == 0)).sum())
+        p = binomtest(only_x, only_x + only_r, 0.5).pvalue if only_x + only_r else 1.0
+        tests.append([x, r, p, only_r, only_x])
+    adj, prev = [0.0] * len(tests), 0.0
+    for rank, i in enumerate(sorted(range(len(tests)), key=lambda i: tests[i][2])):
+        prev = max(prev, min(1.0, (len(tests) - rank) * tests[i][2]))
+        adj[i] = prev
+    verdict = {}
+    for (x, r, p, only_r, only_x), a in zip(tests, adj):
+        if ben[x].sum() == 0 and ben[r].sum() == 0:
             v = "NOT TESTABLE"
-        elif ben.full.sum() < ben[r].sum() and a < 0.05:
+        elif ben[x].sum() < ben[r].sum() and a < 0.05:
             v = "PASS"
         else:
             v = "NOT SHOWN"
-        say(f"  full against {r}: only {r} blocked {only_r}, only full blocked {only_f}, p {p:.3g}, Holm {a:.3g} -> {v}")
+        verdict[(x, r)] = v
+        say(f"  {x} against {r}: only {r} blocked {only_r}, only {x} blocked {only_x}, p {p:.3g}, Holm {a:.3g} -> {v}")
     say("\n  by habit (sessions blocked; share of saved flows scoring >= 0.5 / >= 0.9)")
     for (typ, level, net), g in N.groupby(["type", "level", "net"]):
         f = g[g.rule == "full"]
-        say(f"  {typ:7s} {level:5s} {net:8s} " + " | ".join(f"{r} {int(g[g.rule == r].blocked.sum())}/{len(f)}" for r in ("full", "B2", "B4"))
+        say(f"  {typ:7s} {level:5s} {net:8s} " + " | ".join(f"{r} {int(g[g.rule == r].blocked.sum())}/{len(f)}" for r in rules)
             + f"   p>=0.5 {f.share_p50.mean():.3f}  p>=0.9 {f.share_p90.mean():.3f}")
-    say("\n  cost side, light attacks (sessions blocked)")
-    for (typ, net), g in R[R.part == "light_attack"].groupby(["type", "net"]):
-        n = g.session.nunique()
+    say("\n  cost side, light and hidden attacks (sessions blocked)")
+    for (typ, level, net), g in R[R.part != "normal"].groupby(["type", "level", "net"]):
         f = g[g.rule == "full"]
-        say(f"  {typ:8s} {net:8s} " + " | ".join(f"{r} {int(g[g.rule == r].blocked.sum())}/{n}" for r in ("full", "B2", "B4"))
+        say(f"  {typ:8s} {level:5s} {net:8s} " + " | ".join(f"{r} {int(g[g.rule == r].blocked.sum())}/{len(f)}" for r in rules)
             + f"   p>=0.5 {f.share_p50.mean():.3f}  p>=0.9 {f.share_p90.mean():.3f}")
     say("\nPART B, release after a block (seconds)")
     say(Q.drop(columns=["type"]).to_string(index=False))
@@ -169,6 +176,11 @@ def main(folder):
     r2 = bool(f.release_after_stop_s.notna().all() and (f.release_after_stop_s <= 101).all())
     say(f"\n  R1 (held at least 95% of the remaining attack time in all {len(f)} sessions): {'PASS' if r1 else 'FAIL'}")
     say(f"  R2 (released within 101 s of the stop in all {len(f)} sessions): {'PASS' if r2 else 'FAIL'}")
+    m = Q[Q.rule == "mixed"]
+    m1 = bool((m.held_share >= 0.95).all())
+    better = verdict[("mixed", "full")] == "PASS" and m1
+    say(f"  mixed held at least 95% in all {len(m)} sessions: {'yes' if m1 else 'no'}")
+    say(f"\n  IMPROVEMENT OF THE NEW RULE OVER full (fewer normal blocks, attackers held): {'SHOWN' if better else 'NOT SHOWN'}")
     say("\nLimits: as listed in t10_prereg.md.")
     with open(path("results_part40_item10.txt"), "w") as fh:
         fh.write("\n".join(out) + "\n")

@@ -51,3 +51,19 @@ Failed and unexplained sessions stay in the raw files.
 One VM, emulated traffic, one tester; odd habits are simple scripts chosen because they resemble attacks, so the
 share blocked is not a rate for real networks; replay, not live blocking (a really blocked TCP client would behave
 differently); flows within a session are not independent; at most 200 flows per window are saved.
+
+## Added later on 2 Jan 2027, before any recording: a changed rule ("mixed")
+Reason: the engine is fed only flows with p >= 0.5 (plus one 0.0 for a window with none), so a host's ordinary flows
+are thrown away whenever one odd flow is in the same window. "mixed" is the same engine with the same constants, fed
+every flow (at most 50, evenly in time); a flow below 0.5 counts as 0.0. No new constant.
+Chosen using OLD recordings only (t10_dev_mixed.py, results_part40a_mixed_dev.txt): it blocked the same 128 of 128
+attack sessions and 0 of 128 normal ones, 3 attacks one window later. That is development, not evidence.
+The traffic of Part A was committed (73b3871) before this rule was thought of.
+
+Added traffic (20 sessions, 126 in all): "hidden" attacker on h1, ordinary web requests plus a probe of a random
+port, light (one per 5 s) or heavy (one per 1 s), both networks, 5 repeats. This is where the rule is expected to pay.
+Tests are now four, with Holm correction over all four: full against B2 and B4, mixed against B2 and full.
+"IMPROVEMENT SHOWN" needs: mixed blocks fewer normal sessions than full (Holm p < 0.05) AND keeps the attacker
+blocked for at least 95% of the remaining attack time in all 6 long sessions. Hidden attacks are reported beside it.
+Known costs of "mixed": an attacker who sends several ordinary flows for each attack flow is not blocked; release
+after a block gets faster when the host sends much ordinary-looking traffic, so it no longer depends on time alone.

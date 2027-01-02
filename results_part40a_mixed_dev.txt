@@ -1,0 +1,31 @@
+Development only: old recordings, used to choose the rule. NOT evidence for the paper.
+
+== t9 sessions 160
+attack n 80 | current blocks 80 | mixed blocks 80
+normal n 80 | current blocks 0 | mixed blocks 0
+            n  cur  mixed  share  cur_w  mix_w
+type                                          
+admin      20    0      0  0.000    NaN    NaN
+backup     20    0      0  0.000    NaN    NaN
+flash      20    0      0  0.000    NaN    NaN
+scan       20   20     20  0.996    0.0    0.0
+slowloris  20   20     20  0.486    2.0    2.0
+syn        20   20     20  0.332    0.0    0.0
+udp        20   20     20  0.967    0.0    0.0
+web        20    0      0  0.000    NaN    NaN
+attack windows later with mixed: 1 of 80 | earlier: 0
+
+== n12 sessions 96
+attack n 48 | current blocks 48 | mixed blocks 48
+normal n 48 | current blocks 0 | mixed blocks 0
+            n  cur  mixed  share  cur_w  mix_w
+type                                          
+admin       8    0      0  0.000    NaN    NaN
+backup      8    0      0  0.000    NaN    NaN
+flash       8    0      0  0.000    NaN    NaN
+scan       12   12     12  0.735    0.0    0.0
+slowloris  12   12     12  0.630    2.0    2.0
+syn        12   12     12  0.640    0.0    0.0
+udp        12   12     12  0.984    0.0    0.0
+web        24    0      0  0.000    NaN    NaN
+attack windows later with mixed: 2 of 48 | earlier: 0

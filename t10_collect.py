@@ -1,6 +1,6 @@
 """Item 10 recording (VM). Rules: t10_prereg.md. Passive: no trust engine runs, nothing is blocked.
 Needs tabs 1 and 2 running (controller, Mininet with the web server on h2). Live scorer and bridge STOPPED.
-    sudo ~/score-env/bin/python t10_collect.py      (check first, then 106 sessions, about 2 hours; run again to resume)"""
+    sudo ~/score-env/bin/python t10_collect.py      (check first, then 126 sessions, about 2 and a quarter hours; run again to resume)"""
 import gzip, os, random, shutil, subprocess, sys, time
 from subprocess import DEVNULL
 import joblib, pandas as pd
@@ -40,6 +40,8 @@ BODY = {
     "retry": '''        s = socket.socket(); s.settimeout(3)
         s.connect_ex(("10.0.0.2", 8080)); s.close()''',
     "health": '''        s = socket.create_connection(("10.0.0.2", 80), timeout=3); s.close()''',
+    "hidden": '''        s = socket.socket(); s.settimeout(3)
+        s.connect_ex(("10.0.0.2", random.randint(20, 1000))); s.close()''',
     "reset": '''        s = socket.create_connection(("10.0.0.2", 80), timeout=3)
         s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0)); s.close()''',
 }
@@ -93,6 +95,9 @@ def run(s, bundle, pids):
         script, cls = NORMAL % {"gap": gap, "body": BODY[typ]}, "benign"
     elif kind == "light_attack":
         script, cls = LIGHT[typ], "attack"
+    elif kind == "hidden_attack":                     # port probes mixed into ordinary web requests, from h1
+        gap = {"light": 5.0, "heavy": 1.0}[s["level"]]
+        script, cls = NORMAL % {"gap": gap, "body": BODY["hidden"]}, "attack"
     else:
         script, cls = PHASE % {"quiet": s["quiet"], "secs": s["secs"], "mark": mark, "cmd": ATTACK_CMD[typ]}, "attack"
     C.GEN = {typ: script}
@@ -124,6 +129,9 @@ def plan():
             for typ in LIGHT_ATTACKS:
                 jobs.append({"session": f"{net}-{typ}-{k}", "part": "light_attack", "type": typ,
                              "level": "light", "net": net, "windows": 20})
+            for level in ("light", "heavy"):
+                jobs.append({"session": f"{net}-hidden-{level}-{k}", "part": "hidden_attack", "type": "hidden",
+                             "level": level, "net": net, "windows": 20})
     random.Random(10).shuffle(jobs)
     for k in (1, 2):
         for typ in RECOVERY:
