@@ -1,0 +1,7 @@
+PART 34 - GATE ONLY, NO TRUST MEMORY (exploratory, rules in gate_only_prereg.md)
+check: proposed engine same as t9_runs.csv in 160 of 160 sessions
+full normal sessions blocked 0/80 [0.000, 0.046] | attacks blocked 80/80 | time to block median 3.79 s, p95 6.97 s
+B4   normal sessions blocked 0/80 [0.000, 0.046] | attacks blocked 80/80 | time to block median 3.77 s, p95 6.97 s
+normal sessions: only B4 blocked 0, only proposed blocked 0, exact sign test p = 1
+attack sessions: B4 earlier in 3, same in 77, later in 0
+types of normal sessions blocked by B4: {}
